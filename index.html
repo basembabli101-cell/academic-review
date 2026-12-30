@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>������� | ��������� ��������� ������� �������</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #b08968;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.6rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.92;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: -2rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      background-color: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .prompt-preview {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #374151;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.9rem 1.2rem;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.15s, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-claude {
+      background-color: #d97757;
+      color: #fff;
+    }
+
+    .btn-gemini {
+      background-color: #1a73e8;
+      color: #fff;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .step-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">أداة تحكيم أكاديمي متخصصة</div>
+    <h1>مِيزَان التحكيم العلمي</h1>
+    <p>منصة ذكية لتحكيم خطط البحث والرسائل الجامعية في تخصصات اللغة العربية والدراسات الإسلامية وفق المعايير الأكاديمية الرصينة</p>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="section-title">١. إعدادات التحكيم التخصصي</div>
+      <div class="grid-3">
+        <div>
+          <label for="specialty">التخصص الدقيق</label>
+          <select id="specialty" onchange="updatePrompt()">
+            <option value="اللغة العربية (النحو والصرف)">اللغة العربية (النحو والصرف)</option>
+            <option value="اللغة العربية (البلاغة والنقد الأدبي)">اللغة العربية (البلاغة والنقد الأدبي)</option>
+            <option value="اللغة العربية (الأدب القديم والحديث)">اللغة العربية (الأدب القديم والحديث)</option>
+            <option value="الدراسات الإسلامية (التفسير وعلوم القرآن)">الدراسات الإسلامية (التفسير وعلوم القرآن)</option>
+            <option value="الدراسات الإسلامية (الحديث وعلومه)">الدراسات الإسلامية (الحديث وعلومه)</option>
+            <option value="الدراسات الإسلامية (الفقه وأصوله)">الدراسات الإسلامية (الفقه وأصوله)</option>
+            <option value="الدراسات الإسلامية (العقيدة والفكر الإسلامي)">الدراسات الإسلامية (العقيدة والفكر الإسلامي)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="docType">نوع الملف المراد تحكيمه</label>
+          <select id="docType" onchange="updatePrompt()">
+            <option value="خطة بحث (ماجستير أو دكتوراه)">خطة بحث (ماجستير أو دكتوراه)</option>
+            <option value="فصل أو مبحث من رسالة علمية">فصل أو مبحث من رسالة علمية</option>
+            <option value="مقدمة وخاتمة ونتائج رسالة">مقدمة وخاتمة ونتائج رسالة</option>
+            <option value="رسالة علمية كاملة أو بحث محكّم">رسالة علمية كاملة أو بحث محكّم</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="strictness">مستوى صرامة المحكّم</label>
+          <select id="strictness" onchange="updatePrompt()">
+            <option value="نقدي صارم (يحاكي لجان المناقشة والسمنار لكشف أدق الثغرات)">نقدي صارم (محاكاة لجنة المناقشة)</option>
+            <option value="أكاديمي قياسي (متوازن بين النقد والتوجيه)">أكاديمي قياسي (متوازن)</option>
+            <option value="توجيهي بنّاء (مناسب للباحثين في المراحل الأولى)">توجيهي بنّاء (للمبتدئين)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>معاينة الموجه البرمجي المولّد تلقائيًا:</label>
+      <div id="promptPreview" class="prompt-preview"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="copyPrompt()">📋 نسخ أمر التحكيم</button>
+        <button class="btn btn-claude" onclick="openPlatform('https://claude.ai')">🚀 نسخ وفتح في Claude</button>
+        <button class="btn btn-gemini" onclick="openPlatform('https://google.com')">✨ نسخ وفتح في Gemini</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">٢. طريقة الاستخدام في ثلاث خطوات</div>
+      <div class="steps">
+        <div class="step-box">
+          <div class="step-num">١</div>
+          <strong>اختر الإعدادات</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">حدد تخصصك الدقيق، ونوع الملف المرفوع، ومستوى الصرامة المطلوب.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">٢</div>
+          <strong>انسخ وافتح المنصة</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">اضغط على زر Claude أو Gemini؛ سيُنسخ الأمر تلقائيًا وتُفتح صفحة المحادثة.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">٣</div>
+          <strong>ألصق وأرفق ملفك</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">ألصق الأمر في مربع المحادثة، وأرفق ملفك (Word أو PDF)، ثم أرسله لتستلم التقرير.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    مِيزَان التحكيم العلمي &copy; 2026 — أداة مفتوحة لخدمة طلاب الدراسات العليا والباحثين
+  </footer>
+
+  <div id="toast" class="toast">تم نسخ أمر التحكيم بنجاح! ألصقه الآن وأرفق ملفك.</div>
+
+  <script>
+    function generatePromptText() {
+      const specialty = document.getElementById('specialty').value;
+      const docType = document.getElementById('docType').value;
+      const strictness = document.getElementById('strictness').value;
+
+      let docSpecificRules = "";
+      if (docType.includes("خطة بحث")) {
+        docSpecificRules = `
+- **مسار فحص خطة البحث (إلزامي):**
+  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).
+  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟
+  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة.`;
+      } else {
+        docSpecificRules = `
+- **مسار فحص الفصول والرسالة (إلزامي):**
+  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.
+  2. التمييز بين «النقل والسرد المجرد» وبين «التحليل والموازنة والنقد وإبراز شخصية الباحث».
+  3. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث.`;
+      }
+
+      return `أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **${specialty}**، متمرس في مناقشة رسائل الماجستير والدكتوراه وتحكيم الأبحاث المحكّمة في الجامعات العربية.
+
+مهمتك: إجراء تحكيم علمي ومنهجي شامل ودقيق للملف المرفق، علماً بأن نوع الملف هو: **${docType}**، ومستوى التحكيم المطلوب هو: **${strictness}**.
+
+### أولًا: معايير التحكيم التخصصية
+1. **البناء المنهجي والهيكلي:**
+   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.
+   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.
+${docSpecificRules}
+
+2. **العمق العلمي والتعامل مع التراث والمصادر:**
+   - دقة توظيف المصطلحات التراثية والحديثة وعدم الخلط بينها.
+   - **فحص المصادر الأساسية:** التحقق من وجود المصدر الأم أو الكتاب المدروس في قائمة المصادر، والاعتماد على أمهات الكتب الأصيلة قبل المراجع الثانوية.
+   - **منهج التوثيق:** اتساق التوثيق في الحواشي وقائمة المصادر، والتحقق من سلامة الضبط النحوي لأسماء المؤلفين (الرفع لا الجر) واستكمال بيانات النشر.
+
+3. **ضبط النصوص الشرعية والأدبية:**
+   - **القرآن الكريم:** التحقق من رسم الآيات ووضعها بين قوسين مزهرين ﴿ ﴾ وعزوها (السورة: رقم الآية).
+   - **الحديث النبوي:** التحقق من ألفاظ الأحاديث وتخريجها من مصادرها الأصلية مع بيان درجتها عند الحاجة.
+   - **الشعر والأمثال:** التحقق من صحة نسبة الأبيات وضبطها وعزوها إلى دواوينها.
+
+4. **السلامة اللغوية والأسلوبية وعلامات الترقيم:**
+   - رصد الأخطاء النحوية والصرفية والإملائية (خاصة همزتي القطع والوصل والتاء المربوطة والألف اللينة).
+   - **فحص علامات الترقيم والطباعة:** رصد استخدام الفاصلة الإنجليزية (,) بدل العربية (،) أو علامات التنصيص غير المنضبطة، ونقد الركاكة والحشو وضعف الربط.
+
+### ثانيًا: هيكل تقرير التحكيم المطلوب
+نظّم ردك في الأقسام الخمسة التالية بدقة:
+1. **بطاقة التقييم الموجزة:** ملخص عام للقيمة العلمية + جدول درجات تقديري من 100 يشمل: (أصالة الفكرة ومنهجيتها – العمق العلمي والتحليل – جودة المصادر والتوثيق – السلامة اللغوية والترقيم – التقييم العام).
+2. **أبرز مواطن القوة:** نقاط محددة تبرز الجوانب المتميزة في عمل الباحث.
+3. **مصفوفة الملاحظات التفصيلية:** جدول يضم الأعمدة: [المحور | موضع الملاحظة أو الصفحة | وصف الخلل العلمي أو اللغوي | المقترح التطويري أو التصويب].
+4. **أسئلة المناقشة المتوقعة:** صياغة 5 إلى 7 أسئلة نقدية عميقة قد يطرحها أعضاء لجنة المناقشة.
+5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات الواجب تعديلها قبل التسليم.
+
+### قيود صارمة:
+- استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.
+- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.`;
+    }
+
+    function updatePrompt() {
+      document.getElementById('promptPreview').textContent = generatePromptText();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function copyPrompt() {
+      const text = generatePromptText();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("تم نسخ أمر التحكيم بنجاح! ألصقه الآن وأرفق ملفك.");
+      });
+    }
+
+    function openPlatform(url) {
+      const text = generatePromptText();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("تم نسخ الأمر! جاري فتح المنصة... ألصقه وأرفق ملفك.");
+        setTimeout(() => {
+          window.open(url, '_blank');
+        }, 600);
+      });
+    }
+
+    // تشغيل المعاينة عند تحميل الصفحة
+    updatePrompt();
+  </script>
+</body>
+</html>
