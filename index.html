@@ -80,7 +80,6 @@
       opacity: 0.9;
     }
 
-    /* عدادات الزوار وطلبات التحكيم الرأسية */
     .live-counters {
       display: flex;
       flex-direction: column;
@@ -173,6 +172,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
     }
 
     body.dark .section-title { color: #6ee7b7; }
@@ -287,6 +287,7 @@
     .btn-gemini { background-color: #1a73e8; color: #fff; }
     .btn-primary { background-color: var(--primary); color: #fff; }
     .btn-whatsapp { background-color: #16a34a; color: #fff; }
+    .btn-word { background-color: #1e40af; color: #fff; }
 
     .note-box {
       font-size: 0.81rem;
@@ -432,6 +433,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.42rem;
+      margin-bottom: 0.75rem;
     }
 
     .check-item {
@@ -449,6 +451,29 @@
     body.dark .check-item { background: var(--bg); }
 
     .check-item input { accent-color: var(--primary); width: 15px; height: 15px; }
+
+    /* نافذة تصدير التقرير إلى ملف Word */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 2px solid var(--accent);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
 
     .feedback-bar {
       max-width: 1240px;
@@ -605,7 +630,7 @@
         </div>
 
         <div class="note-box">
-          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب أمر التحكيم تلقائيًا وعليك إرفاق ملفك (📎) ثم الإرسال؛ أما في <strong>Gemini</strong> فيُنسخ الأمر تلقائيًا وعليك الضغط على <strong>لصق (Ctrl+V)</strong> ثم إرفاق ملفك.
+          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب أمر التحكيم تلقائيًا ويصدر لك التقرير مع ملف Word جاهز للتنزيل؛ أما في <strong>Gemini</strong> فألصق الأمر (Ctrl+V) ثم استخدم زر التصدير الجانبي لتحويل التقرير إلى Word.
         </div>
 
         <button type="button" class="toggle-prompt-btn" onclick="togglePromptPreview()">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
@@ -613,7 +638,7 @@
       </div>
     </div>
 
-    <!-- العمود الأيسر: الفاحص الأولي + قائمة الجاهزية -->
+    <!-- العمود الأيسر: الفاحص الأولي + قائمة الجاهزية + التصدير لـ Word -->
     <div>
       <div class="card">
         <div class="section-title">٢. الفاحص الأولي لملف Word (سحب وإفلات)</div>
@@ -642,7 +667,7 @@
 
       <div class="card">
         <div class="section-title">
-          <span>٣. مقياس الجاهزية الذاتي</span>
+          <span>٣. مقياس الجاهزية وتصدير التقرير</span>
           <span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -654,9 +679,35 @@
           <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وضبط الهمزات.</span></label>
           <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
         </div>
+
+        <button type="button" class="btn btn-word" style="width:100%;" onclick="openWordModal()">📄 تحويل التقرير الناتج إلى ملف Word منسق</button>
       </div>
     </div>
   </main>
+
+  <!-- نافذة تصدير التقرير إلى ملف Word -->
+  <div id="wordModal" class="modal-overlay" onclick="if(event.target===this) closeWordModal()">
+    <div class="modal-box">
+      <div class="section-title" style="margin-bottom:0.7rem;">
+        <span>📄 تصدير تقرير التحكيم إلى ملف Word</span>
+        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeWordModal()">✕ إغلاق</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.8rem;">انسخ نص التقرير الذي أخرجه لك Gemini أو Claude وألصقه أدناه لتنزيله في ملف Word عربي منسق من اليمين إلى اليسار وجاهز للطباعة:</p>
+      
+      <div style="margin-bottom:0.7rem;">
+        <label for="reportDocTitle">عنوان التقرير / اسم الباحث (اختياري)</label>
+        <input type="text" id="reportDocTitle" placeholder="مثال: تقرير تحكيم خطة ماجستير - الباحث فلان الفلاني">
+      </div>
+      <div style="margin-bottom:0.9rem;">
+        <label for="reportTextContent">نص التقرير المنسوخ</label>
+        <textarea id="reportTextContent" rows="7" placeholder="ألصق هنا كامل تقرير التحكيم (Ctrl+V)..."></textarea>
+      </div>
+      <div class="actions" style="margin-bottom:0;">
+        <button type="button" class="btn btn-word" onclick="downloadWordReport()">⬇️ تنزيل ملف Word الآن</button>
+        <button type="button" class="btn" style="background:var(--border); color:var(--text);" onclick="closeWordModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
 
   <section class="feedback-bar">
     <div class="card" style="padding:0.95rem 1.2rem; margin-bottom:0;">
@@ -721,6 +772,73 @@
         localStorage.setItem('mizan_reviews', localR);
         document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
       }
+    }
+
+    function openWordModal() {
+      document.getElementById('wordModal').style.display = 'flex';
+    }
+
+    function closeWordModal() {
+      document.getElementById('wordModal').style.display = 'none';
+    }
+
+    function downloadWordReport() {
+      const title = document.getElementById('reportDocTitle').value.trim() || "تقرير التحكيم العلمي الأكاديمي";
+      const rawText = document.getElementById('reportTextContent').value.trim();
+      if (!rawText) {
+        showToast("يرجى لصق نص التقرير أولًا.");
+        return;
+      }
+
+      const formattedBody = rawText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .split(/\n+/)
+        .map(line => {
+          const clean = line.replace(/\*\*/g, '').replace(/^#+\s*/, '');
+          if (line.trim().startsWith('#') || line.trim().startsWith('أولًا') || line.trim().startsWith('ثانيًا') || line.trim().startsWith('ثالثًا') || line.trim().startsWith('رابعًا') || line.trim().startsWith('خامسًا')) {
+            return `<h3 style="color:#143628; border-bottom:1px solid #c59b27; padding-bottom:4px; margin-top:16px;">${clean}</h3>`;
+          }
+          return `<p style="margin-bottom:8px; text-align:justify;">${clean}</p>`;
+        })
+        .join("");
+
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
+        <head><meta charset='utf-8'><title>${title}</title>
+        <style>
+          body { font-family: 'Traditional Arabic', 'Sakkal Majalla', 'Arial', sans-serif; direction: rtl; text-align: right; font-size: 15pt; line-height: 1.6; color: #1f2937; }
+          .header-box { text-align: center; border-bottom: 2px solid #143628; padding-bottom: 10px; margin-bottom: 20px; }
+          .header-box h1 { color: #143628; font-size: 20pt; margin: 0; }
+          .header-box p { color: #555; font-size: 12pt; margin: 4px 0 0; }
+          .footer-box { margin-top: 30px; border-top: 1px solid #ccc; padding-top: 8px; font-size: 11pt; color: #666; text-align: center; }
+        </style>
+        </head>
+        <body>
+          <div class="header-box">
+            <h1>مِيزَان التحكيم العلمي</h1>
+            <p>${title}</p>
+            <p>التاريخ: ${new Date().toLocaleDateString('ar-EG')}</p>
+          </div>
+          ${formattedBody}
+          <div class="footer-box">
+            صادر عبر منصة مِيزَان التحكيم العلمي — إعداد وتصميم: د. باسم عبد الرحمن البابلي (الجامعة الإسلامية بغزة)
+          </div>
+        </body>
+        </html>`;
+
+      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = title.replace(/[\\/:*?"<>|]/g, '_') + '.doc';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("تم تنزيل ملف Word بنجاح!");
+      closeWordModal();
     }
 
     function toggleDark() {
@@ -909,9 +1027,10 @@ ${roleInstruction}
 4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.
 5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).
 
-### قيود صارمة:
+### قيود ومخرجات إضافية:
 - إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.
-- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.`;
+- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.
+- **تصدير Word:** بعد عرض التقرير كاملًا في المحادثة، قم بإنشاء ملف Word (.docx) منسق من اليمين إلى اليسار يضم كامل التقرير والجداول وقدّم رابط تنزيله مباشرة للمستخدم.`;
       }
 
       let docSpecificRules = "";
@@ -964,10 +1083,11 @@ ${docSpecificRules}
 4. **أسئلة المناقشة المتوقعة:** صياغة 5 إلى 7 أسئلة نقدية عميقة ومباشرة.
 5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات وحكم الجاهزية.
 
-### قيود صارمة:
+### قيود ومخرجات إضافية:
 - إذا لم تجد ملفًا مرفقًا مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق ملف البحث (Word أو PDF) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ التحكيم فورًا.
 - استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.
-- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.`;
+- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.
+- **تصدير Word:** بعد عرض التقرير كاملًا في المحادثة، قم بإنشاء ملف Word (.docx) منسق من اليمين إلى اليسار يضم كامل التقرير والجداول وقدّم رابط تنزيله مباشرة للمستخدم.`;
     }
 
     function updatePrompt() {
