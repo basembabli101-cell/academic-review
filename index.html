@@ -124,7 +124,6 @@
       gap: 0.5rem;
     }
 
-    /* أزرار اختيار صفة المستخدم (4 أدوار) */
     .role-selector {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -165,7 +164,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* صندوق مقارنة الجهة المشرفة */
     .compare-panel {
       display: none;
       background: #f8fafc;
@@ -532,7 +530,7 @@
 
       <div class="actions">
         <button class="btn btn-primary" onclick="copyPrompt()">📋 نسخ أمر التحكيم</button>
-        <button class="btn btn-claude" onclick="openPlatform('https://claude.ai')">🚀 نسخ وفتح في Claude</button>
+        <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح في Claude جاهزًا</button>
         <button class="btn btn-gemini" onclick="openPlatform('https://google.com')">✨ نسخ وفتح في Gemini</button>
       </div>
     </div>
@@ -561,13 +559,13 @@
         </div>
         <div class="step-box">
           <div class="step-num">٢</div>
-          <strong>انسخ وافتح المنصة</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">اضغط على زر Claude أو Gemini؛ سيُنسخ الأمر تلقائيًا وتُفتح صفحة المحادثة.</p>
+          <strong>افتح المنصة الذكية</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">اضغط «افتح في Claude جاهزًا» ليُكتب الأمر تلقائيًا، أو اختر Gemini وألصق الأمر.</p>
         </div>
         <div class="step-box">
           <div class="step-num">٣</div>
-          <strong>ألصق وأرفق ملفك</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">ألصق الأمر، وأرفق ملفك (أو ملفي قبل وبعد للجهة المشرفة)، ثم أرسله.</p>
+          <strong>أرفق ملفك وأرسله</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">أرفق ملف البحث (Word أو PDF) في المحادثة واضغط إرسال لتستلم التقرير.</p>
         </div>
       </div>
     </div>
@@ -712,7 +710,6 @@
       const strictness = document.getElementById('strictness').value;
       const roleInstruction = roleConfigs[currentRole].promptNote;
 
-      // مسار خاص بالجهة المشرفة للمقارنة بين نسختين (قبل وبعد)
       if (currentRole === 'authority') {
         return `أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي معتمد لدى مجالس الدراسات العليا في تخصص: **${specialty}**.
 
@@ -811,10 +808,18 @@ ${docSpecificRules}
       });
     }
 
+    function openClaudeDirect() {
+      const text = generatePromptText();
+      navigator.clipboard.writeText(text).catch(() => {});
+      showToast("جاري فتح Claude وتجهيز أمر التحكيم تلقائيًا...");
+      const claudeUrl = "https://claude.ai" + encodeURIComponent(text);
+      setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
+    }
+
     function openPlatform(url) {
       const text = generatePromptText();
       navigator.clipboard.writeText(text).then(() => {
-        showToast("تم نسخ الأمر! جاري فتح المنصة... ألصقه وأرفق ملفك.");
+        showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
         setTimeout(() => { window.open(url, '_blank'); }, 600);
       });
     }
