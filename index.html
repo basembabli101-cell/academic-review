@@ -74,11 +74,24 @@
     }
 
     /* عدادات الزوار وطلبات التحكيم في الترويسة */
-    .live-counters {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
+ .live-counters {
+   display: flex;
+   flex-direction: column;
+   gap: 0.35rem;
+ }
+
+ .live-counters .counter-pill {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.6rem;
+   padding: 0.25rem 0.75rem;
+   min-width: 125px;
+ }
+
+ .live-counters .counter-pill .c-num {
+   font-size: 0.98rem;
+ }
 
     .counter-pill {
       background: rgba(0, 0, 0, 0.22);
