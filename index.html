@@ -16,12 +16,26 @@
       --primary: #143628;
       --primary-light: #22543d;
       --accent: #c59b27;
-      --bg: #f4f5f7;
-      --card: #ffffff;
+      --bg: #f7f4ee;
+      --card: rgba(255, 255, 255, 0.96);
       --text: #1f2937;
       --muted: #6b7280;
-      --border: #e2e8f0;
+      --border: #e5dec9;
       --soft-green: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #f7f4ee;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(20, 54, 40, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.1) 0px, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23143628' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
     }
 
     body.dark {
@@ -31,16 +45,8 @@
       --muted: #94a3b8;
       --border: #334155;
       --soft-green: #064e3b;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      transition: background 0.25s, color 0.25s;
+      background-color: #0f172a;
+      background-image: none;
     }
 
     header {
@@ -48,6 +54,7 @@
       color: #fff;
       padding: 1rem 1.5rem;
       border-bottom: 3px solid var(--accent);
+      box-shadow: 0 4px 20px rgba(20, 54, 40, 0.15);
     }
 
     .header-inner {
@@ -73,46 +80,35 @@
       opacity: 0.9;
     }
 
-    /* عدادات الزوار وطلبات التحكيم في الترويسة */
- .live-counters {
-   display: flex;
-   flex-direction: column;
-   gap: 0.35rem;
- }
-
- .live-counters .counter-pill {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 0.6rem;
-   padding: 0.25rem 0.75rem;
-   min-width: 125px;
- }
-
- .live-counters .counter-pill .c-num {
-   font-size: 0.98rem;
- }
+    /* عدادات الزوار وطلبات التحكيم الرأسية */
+    .live-counters {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
 
     .counter-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
       background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(253, 230, 138, 0.35);
-      padding: 0.4rem 0.85rem;
-      border-radius: 10px;
-      text-align: center;
-      min-width: 92px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      min-width: 128px;
     }
 
     .counter-pill .c-num {
-      display: block;
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #fde68a;
       line-height: 1.2;
     }
 
     .counter-pill .c-lbl {
-      font-size: 0.75rem;
-      opacity: 0.9;
+      font-size: 0.76rem;
+      opacity: 0.92;
     }
 
     .author-bar {
@@ -121,7 +117,7 @@
       align-items: center;
       gap: 0.6rem;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.3);
       padding: 0.5rem 0.9rem;
       border-radius: 12px;
       font-size: 0.84rem;
@@ -162,9 +158,10 @@
     .card {
       background: var(--card);
       border-radius: 14px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 20px rgba(20, 54, 40, 0.05);
       padding: 1.3rem;
       border: 1px solid var(--border);
+      border-top: 3px solid rgba(197, 155, 39, 0.45);
       margin-bottom: 1rem;
     }
 
@@ -195,7 +192,7 @@
       padding: 0.58rem 0.4rem;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      background: var(--bg);
+      background: rgba(247, 244, 238, 0.65);
       font-family: inherit;
       font-size: 0.87rem;
       font-weight: 700;
@@ -205,10 +202,13 @@
       text-align: center;
     }
 
+    body.dark .role-btn { background: var(--bg); }
+
     .role-btn.active {
       background: var(--soft-green);
       border-color: var(--primary);
       color: var(--primary);
+      box-shadow: 0 2px 8px rgba(20, 54, 40, 0.1);
     }
 
     body.dark .role-btn.active { color: #a7f3d0; border-color: #10b981; }
@@ -291,12 +291,14 @@
     .note-box {
       font-size: 0.81rem;
       color: var(--muted);
-      background: var(--bg);
+      background: rgba(247, 244, 238, 0.75);
       padding: 0.5rem 0.75rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       margin-bottom: 0.7rem;
     }
+
+    body.dark .note-box { background: var(--bg); }
 
     .toggle-prompt-btn {
       background: none;
@@ -324,15 +326,17 @@
     }
 
     .upload-box {
-      border: 2px dashed #9ca3af;
+      border: 2px dashed #b0a695;
       border-radius: 10px;
       padding: 0.95rem;
       text-align: center;
-      background: var(--bg);
+      background: rgba(247, 244, 238, 0.65);
       cursor: pointer;
       transition: all 0.2s;
       font-size: 0.88rem;
     }
+
+    body.dark .upload-box { background: var(--bg); border-color: #475569; }
 
     .upload-box:hover, .upload-box.dragover {
       border-color: var(--primary);
@@ -371,12 +375,14 @@
 
     .compare-panel {
       display: none;
-      background: var(--bg);
+      background: rgba(247, 244, 238, 0.75);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.85rem;
       margin-bottom: 0.9rem;
     }
+
+    body.dark .compare-panel { background: var(--bg); }
 
     .compare-grid {
       display: grid;
@@ -386,7 +392,7 @@
     }
 
     .mini-upload {
-      border: 1.5px dashed #94a3b8;
+      border: 1.5px dashed #b0a695;
       border-radius: 8px;
       padding: 0.6rem;
       text-align: center;
@@ -432,13 +438,15 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--bg);
+      background: rgba(247, 244, 238, 0.65);
       padding: 0.48rem 0.7rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
       font-size: 0.83rem;
     }
+
+    body.dark .check-item { background: var(--bg); }
 
     .check-item input { accent-color: var(--primary); width: 15px; height: 15px; }
 
@@ -483,7 +491,7 @@
       color: var(--muted);
       font-size: 0.83rem;
       padding: 0.9rem;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid rgba(197, 155, 39, 0.35);
       background: var(--card);
     }
   </style>
@@ -497,15 +505,15 @@
         <p>منصة ذكية لتحكيم الرسائل العلمية ومتابعة التعديلات في اللغة العربية والدراسات الإسلامية</p>
       </div>
 
-      <!-- عدادات الزوار وطلبات التحكيم الحية -->
+      <!-- عدادات الزوار وطلبات التحكيم الرأسية -->
       <div class="live-counters">
         <div class="counter-pill">
-          <span class="c-num" id="reviewCounter">...</span>
           <span class="c-lbl">طلب تحكيم</span>
+          <span class="c-num" id="reviewCounter">...</span>
         </div>
         <div class="counter-pill">
-          <span class="c-num" id="visitCounter">...</span>
           <span class="c-lbl">زيارة</span>
+          <span class="c-num" id="visitCounter">...</span>
         </div>
       </div>
 
@@ -674,12 +682,10 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
-    // نظام العدادات الحية (الزيارات وطلبات التحكيم)
     const counterBase = ["https:", "", "api." + "counterapi.dev", "v1", "mizan-babli-iug"].join("/");
 
     async function initCounters() {
       try {
-        // تسجيل زيارة جديدة وجلب العدد
         const vRes = await fetch(counterBase + "/visits/up");
         const vData = await vRes.json();
         const visits = vData.count || 1;
@@ -692,7 +698,6 @@
       }
 
       try {
-        // جلب عدد طلبات التحكيم الحالي دون زيادته إلا عند التنفيذ
         const rRes = await fetch(counterBase + "/reviews");
         const rData = await rRes.json();
         const reviews = rData.count || 0;
