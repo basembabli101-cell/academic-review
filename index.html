@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
-  <script src="https://cloudflare.com"></script>
+  <script>
+    (function() {
+      const s = document.createElement('script');
+      s.src = ["https:", "", "cloudflare.com", "ajax", "libs", "jszip", "3.10.1", "jszip.min.js"].join("/");
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     :root {
       --primary: #1b4332;
@@ -477,7 +483,7 @@
         <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة قبل التسليم الرسمي.
       </div>
 
-      <!-- لوحة المقارنة السريعة الخاصة بالجهة المشرفة (تدعم السحب والإفلات أيضًا) -->
+      <!-- لوحة المقارنة السريعة الخاصة بالجهة المشرفة -->
       <div id="comparePanel" class="compare-panel">
         <strong>📊 أداة المطابقة الكمية السريعة (قبل وبعد التعديل — اختياري):</strong>
         <p style="font-size:0.88rem; color:var(--muted);">اسحب النسخة القديمة والنسخة المعدلة وأفلتهما في المربعين أدناه لحساب حجم التغيير الكمي فورًا داخل متصفحك:</p>
@@ -612,7 +618,6 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
-    // تفعيل السحب والإفلات على أي منطقة رفع
     function setupDragAndDrop(zoneId, onFileDrop) {
       const zone = document.getElementById(zoneId);
       if (!zone) return;
@@ -914,7 +919,6 @@ ${docSpecificRules}
       }
     }
 
-    // تهيئة السحب والإفلات للمناطق الثلاث
     setupDragAndDrop('mainDropZone', file => processMainFile(file));
     setupDragAndDrop('beforeDropZone', file => processCompareFile('before', file));
     setupDragAndDrop('afterDropZone', file => processCompareFile('after', file));
