@@ -526,7 +526,7 @@
 
       <div class="actions">
         <button class="btn btn-primary" onclick="copyPrompt()">📋 نسخ أمر التحكيم</button>
-        <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح في Claude جاهزًا</button>
+        <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (ثم أرفق ملفك)</button>
         <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ وفتح في Gemini</button>
       </div>
     </div>
@@ -556,12 +556,12 @@
         <div class="step-box">
           <div class="step-num">٢</div>
           <strong>افتح المنصة الذكية</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">اضغط «افتح في Claude جاهزًا» ليُكتب الأمر تلقائيًا، أو اختر Gemini وألصق الأمر.</p>
+          <p style="font-size:0.9rem; color:var(--muted);">اضغط «افتح Claude (ثم أرفق ملفك)» ليُكتب الأمر تلقائيًا، أو اختر Gemini وألصق الأمر.</p>
         </div>
         <div class="step-box">
           <div class="step-num">٣</div>
           <strong>أرفق ملفك وأرسله</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">أرفق ملف البحث (Word أو PDF) في المحادثة واضغط إرسال لتستلم التقرير.</p>
+          <p style="font-size:0.9rem; color:var(--muted);">اضغط أيقونة المشبك (📎) في المحادثة لإرفاق ملف البحث (Word أو PDF) ثم اضغط إرسال.</p>
         </div>
       </div>
     </div>
@@ -603,7 +603,6 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
-    // دالة استخراج النص من ملف Word بدقة عالية
     async function extractWordsFromFile(file) {
       if (file.name.toLowerCase().endsWith('.txt')) {
         const text = await file.text();
@@ -691,7 +690,7 @@
           resBox.innerHTML = `<strong>نتيجة المطابقة الكمية الأولية:</strong><br>
           • قبل التعديل: <strong>${wordsBefore.toLocaleString('ar-EG')}</strong> كلمة | بعد التعديل: <strong>${wordsAfter.toLocaleString('ar-EG')}</strong> كلمة.<br>
           • صافي الفارق الكمي: <strong>${diffSign}</strong> كلمة (نسبة التغيير الحجمي: <strong>${percent}%</strong>).<br>
-          <em>لإجراء المقارنة العلمية الدقيقة بين محتوى الملفين، اضغط على زر Claude أو Gemini أدناه وأرفق النسختين معًا.</em>`;
+          <em>لإجراء المقارنة العلمية الدقيقة بين محتوى الملفين، اضغط على زر Claude أو Gemini أدناه وأرفق النسختين معًا عبر أيقونة المشبك (📎).</em>`;
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
@@ -717,9 +716,9 @@
         const banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
         if (res.words > 12000) {
-          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + res.words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.";
+          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + res.words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.<br>📌 <em>ملاحظة: بعد فتح Claude أو Gemini أدناه، أرفق ملفك يدويًا عبر أيقونة المشبك (📎).</em>";
         } else {
-          banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة في Claude أو Gemini للحصول على تقرير تفصيلي شامل.";
+          banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة للحصول على تقرير تفصيلي شامل.<br>📌 <em>ملاحظة: احتفظ بالملف جاهزًا لإرفاقه عبر أيقونة المشبك (📎) بمجرد فتح Claude أو Gemini في الخطوة التالية.</em>";
         }
       } catch (e) {
         document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
@@ -755,6 +754,7 @@ ${roleInstruction}
 5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).
 
 ### قيود صارمة:
+- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.
 - استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.`;
       }
 
@@ -809,6 +809,7 @@ ${docSpecificRules}
 5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات وحكم الجاهزية.
 
 ### قيود صارمة:
+- إذا لم تجد ملفًا مرفقًا مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق ملف البحث (Word أو PDF) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ التحكيم فورًا.
 - استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.
 - التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.`;
     }
@@ -834,7 +835,7 @@ ${docSpecificRules}
     function openClaudeDirect() {
       const text = generatePromptText();
       navigator.clipboard.writeText(text).catch(() => {});
-      showToast("جاري فتح Claude وتجهيز أمر التحكيم تلقائيًا...");
+      showToast("جاري فتح Claude... أرفق ملفك عبر أيقونة المشبك (📎) ثم أرسل.");
       const base = ["https:", "", "claude.ai", "new"].join("/");
       const claudeUrl = base + "?q=" + encodeURIComponent(text);
       setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
