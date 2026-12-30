@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary: #1b4332;
@@ -410,7 +411,7 @@
       <span class="name">إعداد وتصميم: د. باسم عبد الرحمن البابلي</span>
       <span class="title">أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين</span>
       <div class="contact-links">
-        <a class="contact-btn" href="https://wa.me" target="_blank" rel="noopener">
+        <a class="contact-btn" href="#" onclick="openWhatsAppDirect(event)">
           <span>💬 واتساب:</span>
           <span dir="ltr">00970598996030</span>
         </a>
@@ -423,13 +424,13 @@
   </header>
 
   <main class="container">
-    <!-- القسم الأول: فاحص ملفات Word الأولي المدمج -->
+    <!-- القسم الأول: فاحص ملفات Word الأولي -->
     <div class="card">
       <div class="section-title">١. الفاحص الأولي لملف البحث (اختياري)</div>
       <p style="font-size:0.92rem; color:var(--muted); margin-bottom:1rem;">ارفع ملف Word (<code>.docx</code>) لحساب عدد الكلمات والصفحات التقديرية داخل متصفحك بخصوصية تامة دون رفع الملف لأي خادم خارجي:</p>
       
       <div class="upload-box" onclick="document.getElementById('docxInput').click()">
-        <input type="file" id="docxInput" accept=".docx" style="display:none" onchange="analyzeDocx(event)" />
+        <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
         <div style="font-size:1.8rem; margin-bottom:0.3rem;">📄</div>
         <strong>اضغط هنا لاختيار ملف Word (.docx)</strong>
         <p id="fileNameDisplay" style="font-size:0.85rem; color:var(--muted); margin-top:0.2rem;">لم يتم اختيار ملف بعد</p>
@@ -473,12 +474,12 @@
         <p style="font-size:0.88rem; color:var(--muted);">يمكنك رفع النسخة القديمة والنسخة المعدلة هنا لحساب حجم التغيير الكمي فورًا داخل متصفحك، ثم إرفاقهما معًا في Claude أو Gemini للمقارنة النصية والمنهجية الشاملة:</p>
         <div class="compare-grid">
           <div class="mini-upload" onclick="document.getElementById('fileBefore').click()">
-            <input type="file" id="fileBefore" accept=".docx" style="display:none" onchange="compareFiles('before', event)">
+            <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
             <div>📁 <strong>النسخة الأولى (قبل المناقشة)</strong></div>
             <div id="beforeLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اضغط لاختيار الملف</div>
           </div>
           <div class="mini-upload" onclick="document.getElementById('fileAfter').click()">
-            <input type="file" id="fileAfter" accept=".docx" style="display:none" onchange="compareFiles('after', event)">
+            <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
             <div>📁 <strong>النسخة المعدلة (بعد المناقشة)</strong></div>
             <div id="afterLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اضغط لاختيار الملف</div>
           </div>
@@ -526,7 +527,7 @@
       <div class="actions">
         <button class="btn btn-primary" onclick="copyPrompt()">📋 نسخ أمر التحكيم</button>
         <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح في Claude جاهزًا</button>
-        <button class="btn btn-gemini" onclick="openPlatform('https://google.com')">✨ نسخ وفتح في Gemini</button>
+        <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ وفتح في Gemini</button>
       </div>
     </div>
 
@@ -589,7 +590,7 @@
     <p><strong>مِيزَان التحكيم العلمي</strong> — مبادرة أكاديمية مجانية لخدمة الباحثين والمشرفين والمناقشين والجهات الأكاديمية</p>
     <p style="margin-top:0.35rem;">إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين &copy; 2026</p>
     <div class="footer-contact">
-      <a href="https://wa.me" target="_blank" rel="noopener">واتساب: <span dir="ltr">00970598996030</span></a>
+      <a href="#" onclick="openWhatsAppDirect(event)">واتساب: <span dir="ltr">00970598996030</span></a>
       <span>|</span>
       <a href="mailto:basem_babli@hotmail.com">البريد الإلكتروني: <span dir="ltr">basem_babli@hotmail.com</span></a>
     </div>
@@ -602,52 +603,41 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
-    // قارئ ملفات Word (.docx) مدمج 100% داخل المتصفح بدون أي مكتبات خارجية
-    async function extractDocxTextNative(arrayBuffer) {
-      const view = new DataView(arrayBuffer);
-      const uint8 = new Uint8Array(arrayBuffer);
-      const decoder = new TextDecoder('utf-8');
-      let offset = 0;
+    // دالة استخراج النص من ملف Word بدقة عالية
+    async function extractWordsFromFile(file) {
+      if (file.name.toLowerCase().endsWith('.txt')) {
+        const text = await file.text();
+        const paras = text.split(/\n+/).filter(p => p.trim().length > 0);
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        return { words, paras: paras.length };
+      }
 
-      while (offset + 30 < uint8.length) {
-        const signature = view.getUint32(offset, true);
-        if (signature !== 0x04034b50) break;
-
-        const compression = view.getUint16(offset + 8, true);
-        const compressedSize = view.getUint32(offset + 18, true);
-        const fileNameLen = view.getUint16(offset + 26, true);
-        const extraLen = view.getUint16(offset + 28, true);
-
-        const nameBytes = uint8.slice(offset + 30, offset + 30 + fileNameLen);
-        const fileName = decoder.decode(nameBytes);
-        const dataStart = offset + 30 + fileNameLen + extraLen;
-
-        if (fileName === 'word/document.xml') {
-          let xmlBytes = uint8.slice(dataStart, dataStart + compressedSize);
-          if (compression === 8) {
-            const ds = new DecompressionStream('deflate-raw');
-            const stream = new Blob([xmlBytes]).stream().pipeThrough(ds);
-            const buf = await new Response(stream).arrayBuffer();
-            xmlBytes = new Uint8Array(buf);
-          }
-          const xmlText = decoder.decode(xmlBytes);
+      if (typeof JSZip !== 'undefined') {
+        const buffer = await file.arrayBuffer();
+        const zip = await JSZip.loadAsync(buffer);
+        const docXmlFile = zip.file('word/document.xml');
+        if (docXmlFile) {
+          const xmlText = await docXmlFile.async('string');
           const parser = new DOMParser();
           const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-          const paragraphs = xmlDoc.getElementsByTagName('w:p');
-          let out = [];
-          for (let i = 0; i < paragraphs.length; i++) {
-            const texts = paragraphs[i].getElementsByTagName('w:t');
-            let line = '';
-            for (let j = 0; j < texts.length; j++) {
-              line += texts[j].textContent;
+          const pNodes = xmlDoc.getElementsByTagName('w:p');
+          let fullText = [];
+          for (let i = 0; i < pNodes.length; i++) {
+            const tNodes = pNodes[i].getElementsByTagName('w:t');
+            let pText = '';
+            for (let j = 0; j < tNodes.length; j++) {
+              pText += tNodes[j].textContent;
             }
-            if (line.trim()) out.push(line.trim());
+            if (pText.trim().length > 0) {
+              fullText.push(pText.trim());
+            }
           }
-          return { text: out.join('\n'), paraCount: out.length };
+          const joined = fullText.join(' ');
+          const words = joined.trim() ? joined.trim().split(/\s+/).length : 0;
+          return { words, paras: fullText.length };
         }
-        offset = dataStart + compressedSize;
       }
-      throw new Error('Invalid docx');
+      throw new Error("Unsupported file");
     }
 
     const roleConfigs = {
@@ -683,16 +673,13 @@
       if (!file) return;
 
       try {
-        const buffer = await file.arrayBuffer();
-        const res = await extractDocxTextNative(buffer);
-        const words = res.text ? res.text.split(/\s+/).length : 0;
-
+        const res = await extractWordsFromFile(file);
         if (type === 'before') {
-          wordsBefore = words;
-          document.getElementById('beforeLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
+          wordsBefore = res.words;
+          document.getElementById('beforeLabel').textContent = `${file.name} (${res.words.toLocaleString('ar-EG')} كلمة)`;
         } else {
-          wordsAfter = words;
-          document.getElementById('afterLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
+          wordsAfter = res.words;
+          document.getElementById('afterLabel').textContent = `${file.name} (${res.words.toLocaleString('ar-EG')} كلمة)`;
         }
 
         if (wordsBefore !== null && wordsAfter !== null) {
@@ -715,29 +702,28 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
+      document.getElementById('fileNameDisplay').textContent = "جاري فحص الملف: " + file.name + "...";
 
       try {
-        const buffer = await file.arrayBuffer();
-        const res = await extractDocxTextNative(buffer);
-        const words = res.text ? res.text.split(/\s+/).length : 0;
-        const paragraphs = res.paraCount;
-        const pages = Math.max(1, Math.ceil(words / 250));
+        const res = await extractWordsFromFile(file);
+        document.getElementById('fileNameDisplay').textContent = "تم فحص الملف: " + file.name;
+        const pages = Math.max(1, Math.ceil(res.words / 250));
 
-        document.getElementById('wordCount').textContent = words.toLocaleString('ar-EG');
+        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
         document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
-        document.getElementById('paraCount').textContent = paragraphs.toLocaleString('ar-EG');
+        document.getElementById('paraCount').textContent = res.paras.toLocaleString('ar-EG');
         document.getElementById('statsGrid').style.display = 'grid';
 
         const banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
-        if (words > 12000) {
-          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.";
+        if (res.words > 12000) {
+          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + res.words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.";
         } else {
           banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة في Claude أو Gemini للحصول على تقرير تفصيلي شامل.";
         }
       } catch (e) {
-        showToast("تعذرت قراءة الملف، تأكد أنه بصيغة .docx صالحة.");
+        document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
+        showToast("يرجى التأكد أن الملف محفوظ بصيغة Word (.docx) وليس (.doc) قديم.");
       }
     }
 
@@ -854,13 +840,19 @@ ${docSpecificRules}
       setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
     }
 
-    function openPlatform(url) {
+    function openGeminiDirect() {
       const text = generatePromptText();
       navigator.clipboard.writeText(text).then(() => {
         showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
         const gemUrl = ["https:", "", "google.com", "app"].join("/");
         setTimeout(() => { window.open(gemUrl, '_blank'); }, 600);
       });
+    }
+
+    function openWhatsAppDirect(e) {
+      e.preventDefault();
+      const waUrl = ["https:", "", "wa.me", "970598996030"].join("/");
+      window.open(waUrl, '_blank');
     }
 
     function sendFeedback(type) {
