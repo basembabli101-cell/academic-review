@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary: #1b4332;
@@ -24,7 +20,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Tajawal', sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
@@ -39,15 +35,15 @@
     }
 
     header h1 {
-      font-family: 'Amiri', serif;
-      font-size: 2.7rem;
+      font-size: 2.5rem;
       margin-bottom: 0.5rem;
+      font-weight: 800;
     }
 
     header p {
       max-width: 740px;
       margin: 0 auto 1.2rem;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       opacity: 0.92;
     }
 
@@ -69,7 +65,6 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 0.9rem 1.8rem;
       border-radius: 16px;
-      backdrop-filter: blur(4px);
     }
 
     .author-pill .name { font-weight: 800; font-size: 1.12rem; color: #fff; }
@@ -92,7 +87,7 @@
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 500;
+      font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.3);
       transition: background 0.2s, transform 0.15s;
     }
@@ -136,7 +131,7 @@
       border: 2px solid var(--border);
       border-radius: 12px;
       background: #f9fafb;
-      font-family: 'Tajawal', sans-serif;
+      font-family: inherit;
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
@@ -223,7 +218,7 @@
       padding: 0.75rem 1rem;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-family: 'Tajawal', sans-serif;
+      font-family: inherit;
       font-size: 1rem;
       background-color: #fff;
       color: var(--text);
@@ -295,7 +290,7 @@
       padding: 0.9rem 1.2rem;
       border: none;
       border-radius: 10px;
-      font-family: 'Tajawal', sans-serif;
+      font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -428,7 +423,7 @@
   </header>
 
   <main class="container">
-    <!-- القسم الأول: فاحص ملفات Word الأولي -->
+    <!-- القسم الأول: فاحص ملفات Word الأولي المدمج -->
     <div class="card">
       <div class="section-title">١. الفاحص الأولي لملف البحث (اختياري)</div>
       <p style="font-size:0.92rem; color:var(--muted); margin-bottom:1rem;">ارفع ملف Word (<code>.docx</code>) لحساب عدد الكلمات والصفحات التقديرية داخل متصفحك بخصوصية تامة دون رفع الملف لأي خادم خارجي:</p>
@@ -607,6 +602,54 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
+    // قارئ ملفات Word (.docx) مدمج 100% داخل المتصفح بدون أي مكتبات خارجية
+    async function extractDocxTextNative(arrayBuffer) {
+      const view = new DataView(arrayBuffer);
+      const uint8 = new Uint8Array(arrayBuffer);
+      const decoder = new TextDecoder('utf-8');
+      let offset = 0;
+
+      while (offset + 30 < uint8.length) {
+        const signature = view.getUint32(offset, true);
+        if (signature !== 0x04034b50) break;
+
+        const compression = view.getUint16(offset + 8, true);
+        const compressedSize = view.getUint32(offset + 18, true);
+        const fileNameLen = view.getUint16(offset + 26, true);
+        const extraLen = view.getUint16(offset + 28, true);
+
+        const nameBytes = uint8.slice(offset + 30, offset + 30 + fileNameLen);
+        const fileName = decoder.decode(nameBytes);
+        const dataStart = offset + 30 + fileNameLen + extraLen;
+
+        if (fileName === 'word/document.xml') {
+          let xmlBytes = uint8.slice(dataStart, dataStart + compressedSize);
+          if (compression === 8) {
+            const ds = new DecompressionStream('deflate-raw');
+            const stream = new Blob([xmlBytes]).stream().pipeThrough(ds);
+            const buf = await new Response(stream).arrayBuffer();
+            xmlBytes = new Uint8Array(buf);
+          }
+          const xmlText = decoder.decode(xmlBytes);
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+          const paragraphs = xmlDoc.getElementsByTagName('w:p');
+          let out = [];
+          for (let i = 0; i < paragraphs.length; i++) {
+            const texts = paragraphs[i].getElementsByTagName('w:t');
+            let line = '';
+            for (let j = 0; j < texts.length; j++) {
+              line += texts[j].textContent;
+            }
+            if (line.trim()) out.push(line.trim());
+          }
+          return { text: out.join('\n'), paraCount: out.length };
+        }
+        offset = dataStart + compressedSize;
+      }
+      throw new Error('Invalid docx');
+    }
+
     const roleConfigs = {
       researcher: {
         desc: "<strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة قبل التسليم الرسمي.",
@@ -635,73 +678,67 @@
       updatePrompt();
     }
 
-    function compareFiles(type, event) {
+    async function compareFiles(type, event) {
       const file = event.target.files[0];
       if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = function(loadEvent) {
-        mammoth.extractRawText({ arrayBuffer: loadEvent.target.result })
-          .then(function(result) {
-            const words = result.value.trim() ? result.value.trim().split(/\s+/).length : 0;
-            if (type === 'before') {
-              wordsBefore = words;
-              document.getElementById('beforeLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
-            } else {
-              wordsAfter = words;
-              document.getElementById('afterLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
-            }
+      try {
+        const buffer = await file.arrayBuffer();
+        const res = await extractDocxTextNative(buffer);
+        const words = res.text ? res.text.split(/\s+/).length : 0;
 
-            if (wordsBefore !== null && wordsAfter !== null) {
-              const diff = wordsAfter - wordsBefore;
-              const diffSign = diff > 0 ? `+${diff.toLocaleString('ar-EG')}` : diff.toLocaleString('ar-EG');
-              const percent = wordsBefore > 0 ? ((Math.abs(diff) / wordsBefore) * 100).toFixed(1) : 0;
-              const resBox = document.getElementById('compareResult');
-              resBox.style.display = 'block';
-              resBox.innerHTML = `<strong>نتيجة المطابقة الكمية الأولية:</strong><br>
-              • قبل التعديل: <strong>${wordsBefore.toLocaleString('ar-EG')}</strong> كلمة | بعد التعديل: <strong>${wordsAfter.toLocaleString('ar-EG')}</strong> كلمة.<br>
-              • صافي الفارق الكمي: <strong>${diffSign}</strong> كلمة (نسبة التغيير الحجمي: <strong>${percent}%</strong>).<br>
-              <em>لإجراء المقارنة العلمية الدقيقة بين محتوى الملفين، اضغط على زر Claude أو Gemini أدناه وأرفق النسختين معًا.</em>`;
-            }
-          });
-      };
-      reader.readAsArrayBuffer(file);
+        if (type === 'before') {
+          wordsBefore = words;
+          document.getElementById('beforeLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
+        } else {
+          wordsAfter = words;
+          document.getElementById('afterLabel').textContent = `${file.name} (${words.toLocaleString('ar-EG')} كلمة)`;
+        }
+
+        if (wordsBefore !== null && wordsAfter !== null) {
+          const diff = wordsAfter - wordsBefore;
+          const diffSign = diff > 0 ? `+${diff.toLocaleString('ar-EG')}` : diff.toLocaleString('ar-EG');
+          const percent = wordsBefore > 0 ? ((Math.abs(diff) / wordsBefore) * 100).toFixed(1) : 0;
+          const resBox = document.getElementById('compareResult');
+          resBox.style.display = 'block';
+          resBox.innerHTML = `<strong>نتيجة المطابقة الكمية الأولية:</strong><br>
+          • قبل التعديل: <strong>${wordsBefore.toLocaleString('ar-EG')}</strong> كلمة | بعد التعديل: <strong>${wordsAfter.toLocaleString('ar-EG')}</strong> كلمة.<br>
+          • صافي الفارق الكمي: <strong>${diffSign}</strong> كلمة (نسبة التغيير الحجمي: <strong>${percent}%</strong>).<br>
+          <em>لإجراء المقارنة العلمية الدقيقة بين محتوى الملفين، اضغط على زر Claude أو Gemini أدناه وأرفق النسختين معًا.</em>`;
+        }
+      } catch (e) {
+        showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
+      }
     }
 
-    function analyzeDocx(event) {
+    async function analyzeDocx(event) {
       const file = event.target.files[0];
       if (!file) return;
 
       document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
 
-      const reader = new FileReader();
-      reader.onload = function(loadEvent) {
-        const arrayBuffer = loadEvent.target.result;
-        mammoth.extractRawText({ arrayBuffer: arrayBuffer })
-          .then(function(result) {
-            const text = result.value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            const paragraphs = text ? text.split(/\n+/).filter(p => p.trim().length > 0).length : 0;
-            const pages = Math.max(1, Math.ceil(words / 250));
+      try {
+        const buffer = await file.arrayBuffer();
+        const res = await extractDocxTextNative(buffer);
+        const words = res.text ? res.text.split(/\s+/).length : 0;
+        const paragraphs = res.paraCount;
+        const pages = Math.max(1, Math.ceil(words / 250));
 
-            document.getElementById('wordCount').textContent = words.toLocaleString('ar-EG');
-            document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
-            document.getElementById('paraCount').textContent = paragraphs.toLocaleString('ar-EG');
-            document.getElementById('statsGrid').style.display = 'grid';
+        document.getElementById('wordCount').textContent = words.toLocaleString('ar-EG');
+        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
+        document.getElementById('paraCount').textContent = paragraphs.toLocaleString('ar-EG');
+        document.getElementById('statsGrid').style.display = 'grid';
 
-            const banner = document.getElementById('adviceBanner');
-            banner.style.display = 'block';
-            if (words > 12000) {
-              banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.";
-            } else {
-              banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة في Claude أو Gemini للحصول على تقرير تفصيلي شامل.";
-            }
-          })
-          .catch(function() {
-            showToast("تعذرت قراءة الملف، تأكد أنه بصيغة .docx صالحة.");
-          });
-      };
-      reader.readAsArrayBuffer(file);
+        const banner = document.getElementById('adviceBanner');
+        banner.style.display = 'block';
+        if (words > 12000) {
+          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.";
+        } else {
+          banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة في Claude أو Gemini للحصول على تقرير تفصيلي شامل.";
+        }
+      } catch (e) {
+        showToast("تعذرت قراءة الملف، تأكد أنه بصيغة .docx صالحة.");
+      }
     }
 
     function generatePromptText() {
@@ -812,7 +849,8 @@ ${docSpecificRules}
       const text = generatePromptText();
       navigator.clipboard.writeText(text).catch(() => {});
       showToast("جاري فتح Claude وتجهيز أمر التحكيم تلقائيًا...");
-      const claudeUrl = "https://claude.ai" + encodeURIComponent(text);
+      const base = ["https:", "", "claude.ai", "new"].join("/");
+      const claudeUrl = base + "?q=" + encodeURIComponent(text);
       setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
     }
 
@@ -820,7 +858,8 @@ ${docSpecificRules}
       const text = generatePromptText();
       navigator.clipboard.writeText(text).then(() => {
         showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
-        setTimeout(() => { window.open(url, '_blank'); }, 600);
+        const gemUrl = ["https:", "", "google.com", "app"].join("/");
+        setTimeout(() => { window.open(gemUrl, '_blank'); }, 600);
       });
     }
 
@@ -833,9 +872,10 @@ ${docSpecificRules}
       }
       const fullText = `مقترح حول أداة مِيزَان التحكيم العلمي:\nالمرسل: ${name}\nالمحتوى: ${msg}`;
       if (type === 'whatsapp') {
-        window.open(`https://wa.me{encodeURIComponent(fullText)}`, '_blank');
+        const waUrl = ["https:", "", "wa.me", "970598996030"].join("/") + "?text=" + encodeURIComponent(fullText);
+        window.open(waUrl, '_blank');
       } else {
-        window.location.href = `mailto:basem_babli@hotmail.com{encodeURIComponent("مقترح تطويري لأداة ميزان التحكيم العلمي")}&body=${encodeURIComponent(fullText)}`;
+        window.location.href = "mailto:basem_babli@hotmail.com" + encodeURIComponent("مقترح تطويري لأداة ميزان التحكيم العلمي") + "&body=" + encodeURIComponent(fullText);
       }
     }
 
