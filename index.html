@@ -13,15 +13,24 @@
   </script>
   <style>
     :root {
-      --primary: #1b4332;
-      --primary-light: #2d6a4f;
-      --accent: #b08968;
-      --bg: #f8f9fa;
+      --primary: #143628;
+      --primary-light: #22543d;
+      --accent: #c59b27;
+      --bg: #f4f5f7;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
-      --border: #e5e7eb;
+      --border: #e2e8f0;
       --soft-green: #ecfdf5;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --soft-green: #064e3b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,358 +39,404 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
     }
 
+    /* شريط علوي مدمج يجمع الهوية والتعريف والتواصل */
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 3rem 1.5rem 4.5rem;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
+      padding: 1.1rem 1.5rem;
+      border-bottom: 3px solid var(--accent);
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: 800;
-    }
-
-    header p {
-      max-width: 740px;
-      margin: 0 auto 1.2rem;
-      font-size: 1.08rem;
-      opacity: 0.92;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
-
-    .author-pill {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.9rem 1.8rem;
-      border-radius: 16px;
-    }
-
-    .author-pill .name { font-weight: 800; font-size: 1.12rem; color: #fff; }
-    .author-pill .title { font-size: 0.92rem; color: #e5e7eb; margin-bottom: 0.65rem; }
-
-    .contact-links {
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-    }
-
-    .contact-btn {
-      display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      transition: background 0.2s, transform 0.15s;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
-    .contact-btn:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-1px); }
-
-    .container {
-      max-width: 960px;
-      margin: -2.2rem auto 3rem;
-      padding: 0 1rem;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 1.25rem;
+    .brand h1 {
+      font-size: 1.65rem;
       font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 1.2rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
+    .brand p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .author-info strong { color: #fde68a; font-size: 0.92rem; }
+    .author-info span { display: block; font-size: 0.8rem; opacity: 0.9; }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.32rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .mini-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+    /* لوحة التحكم الرئيسية من عمودين لتظهر أغلب الخدمات في شاشة واحدة */
+    .dashboard {
+      max-width: 1240px;
+      margin: 1.2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .dashboard { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    body.dark .section-title { color: #6ee7b7; }
+
+    /* أزرار الصفات الأربعة مدمجة */
     .role-selector {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.2rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .role-selector { grid-template-columns: repeat(2, 1fr); }
     }
 
     .role-btn {
-      padding: 0.9rem 0.6rem;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: #f9fafb;
+      padding: 0.6rem 0.4rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
       transition: all 0.2s;
       text-align: center;
     }
-
-    .role-btn:hover { border-color: var(--primary-light); }
 
     .role-btn.active {
       background: var(--soft-green);
       border-color: var(--primary);
       color: var(--primary);
-      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.12);
     }
+
+    body.dark .role-btn.active { color: #a7f3d0; border-color: #10b981; }
 
     .role-desc {
       background: var(--soft-green);
-      border-right: 4px solid var(--primary);
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      font-size: 0.94rem;
+      border-right: 3px solid var(--primary);
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
       color: var(--primary);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
 
-    .compare-panel {
-      display: none;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 1.3rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 0.8rem;
-    }
-
-    .mini-upload {
-      border: 2px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-      background: #fff;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-    }
-
-    .mini-upload:hover, .mini-upload.dragover {
-      border-color: var(--primary);
-      background: var(--soft-green);
-      transform: scale(1.01);
-    }
-
-    .compare-result {
-      display: none;
-      margin-top: 1rem;
-      padding: 0.9rem;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      color: #065f46;
-    }
+    body.dark .role-desc { color: #d1fae5; border-color: #10b981; }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .grid-3 { grid-template-columns: 1fr; }
     }
 
     label {
       display: block;
       font-weight: 700;
-      margin-bottom: 0.45rem;
-      color: var(--text);
-      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.85rem;
     }
 
     select, input[type="text"], textarea {
       width: 100%;
-      padding: 0.75rem 1rem;
+      padding: 0.58rem 0.75rem;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 1rem;
-      background-color: #fff;
+      font-size: 0.9rem;
+      background-color: var(--card);
       color: var(--text);
-      transition: border-color 0.2s;
     }
 
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
+    /* أزرار التنفيذ الرئيسية */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 550px) {
+      .actions { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      padding: 0.75rem 0.9rem;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-claude { background-color: #d97757; color: #fff; }
+    .btn-gemini { background-color: #1a73e8; color: #fff; }
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-whatsapp { background-color: #16a34a; color: #fff; }
+
+    .note-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    /* معاينة الأمر قابلة للطي لتوفير مساحة الشاشة */
+    .toggle-prompt-btn {
+      background: none;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      width: 100%;
+      padding: 0.45rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .prompt-preview {
+      display: none;
+      margin-top: 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+      font-size: 0.84rem;
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* الفاحص الأولي المدمج */
     .upload-box {
       border: 2px dashed #9ca3af;
-      border-radius: 12px;
-      padding: 1.6rem;
+      border-radius: 10px;
+      padding: 1rem;
       text-align: center;
-      background: #f9fafb;
+      background: var(--bg);
       cursor: pointer;
       transition: all 0.2s;
-      margin-bottom: 1rem;
+      font-size: 0.9rem;
     }
 
     .upload-box:hover, .upload-box.dragover {
       border-color: var(--primary);
       background: var(--soft-green);
-      transform: scale(1.01);
     }
 
     .stats-grid {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.8rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
     }
 
     .stat-item {
       background: var(--soft-green);
       border: 1px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 0.9rem;
+      border-radius: 8px;
+      padding: 0.55rem;
       text-align: center;
     }
 
-    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
-    .stat-label { font-size: 0.85rem; color: var(--muted); }
+    .stat-num { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    body.dark .stat-num { color: #6ee7b7; }
+    .stat-label { font-size: 0.76rem; color: var(--muted); }
 
     .advice-banner {
       display: none;
-      margin-top: 0.9rem;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
       background: #fffbeb;
       border: 1px solid #fde68a;
       color: #92400e;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
     }
 
-    .prompt-preview {
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
+    /* لوحة المقارنة للجهة المشرفة */
+    .compare-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
-      font-size: 0.9rem;
-      color: #374151;
-      max-height: 210px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      margin-bottom: 1.5rem;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
 
-    .btn {
-      flex: 1;
-      min-width: 190px;
-      padding: 0.9rem 1.2rem;
-      border: none;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
+    .mini-upload {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.65rem;
+      text-align: center;
+      background: var(--card);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      transition: transform 0.15s, opacity 0.2s;
-      text-decoration: none;
+      font-size: 0.82rem;
     }
 
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-primary { background-color: var(--primary); color: #fff; }
-    .btn-claude { background-color: #d97757; color: #fff; }
-    .btn-gemini { background-color: #1a73e8; color: #fff; }
-    .btn-whatsapp { background-color: #16a34a; color: #fff; }
+    .mini-upload.dragover { border-color: var(--primary); background: var(--soft-green); }
+
+    .compare-result {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.6rem;
+      background: var(--soft-green);
+      border-radius: 6px;
+      font-size: 0.83rem;
+    }
+
+    /* قائمة التحقق مع شريط التقدم */
+    .progress-wrap {
+      background: var(--bg);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s;
+    }
 
     .checklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
     }
 
     .check-item {
       display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      background: #f9fafb;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
-      font-size: 0.93rem;
+      font-size: 0.84rem;
     }
 
-    .check-item input { margin-top: 0.3rem; accent-color: var(--primary); width: 17px; height: 17px; }
+    .check-item input { accent-color: var(--primary); width: 15px; height: 15px; }
 
-    .steps {
+    /* شريط المقترحات السفلي المدمج */
+    .feedback-bar {
+      max-width: 1240px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .feedback-flex {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .step-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 28px;
-      height: 28px;
-      background: var(--primary);
-      color: #fff;
-      border-radius: 50%;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 0.6rem;
       align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 0.6rem;
+    }
+
+    @media (max-width: 800px) {
+      .feedback-flex { grid-template-columns: 1fr; }
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
       color: #fff;
-      padding: 0.8rem 1.5rem;
+      padding: 0.7rem 1.4rem;
       border-radius: 999px;
-      font-size: 0.95rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
@@ -391,229 +446,184 @@
     .toast.show { opacity: 1; }
 
     footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
-      padding: 2rem 1rem;
-      margin-top: 2rem;
+      font-size: 0.84rem;
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
     }
-
-    footer strong { color: var(--primary); }
-
-    .footer-contact {
-      margin-top: 0.6rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-contact a { color: var(--primary-light); text-decoration: none; font-weight: 700; }
-    .footer-contact a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
+  <!-- ترويسة مدمجة -->
   <header>
-    <div class="badge">أداة تحكيم ومتابعة أكاديمية متكاملة</div>
-    <h1>مِيزَان التحكيم العلمي</h1>
-    <p>منصة ذكية لتحكيم خطط البحث والرسائل الجامعية، ومتابعة التعديلات قبل المناقشة وبعدها في تخصصات اللغة العربية والدراسات الإسلامية</p>
-    
-    <div class="author-pill">
-      <span class="name">إعداد وتصميم: د. باسم عبد الرحمن البابلي</span>
-      <span class="title">أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين</span>
-      <div class="contact-links">
-        <a class="contact-btn" href="#" onclick="openWhatsAppDirect(event)">
-          <span>💬 واتساب:</span>
-          <span dir="ltr">00970598996030</span>
-        </a>
-        <a class="contact-btn" href="mailto:basem_babli@hotmail.com">
-          <span>✉️ البريد:</span>
-          <span dir="ltr">basem_babli@hotmail.com</span>
-        </a>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>⚖️ مِيزَان التحكيم العلمي</h1>
+        <p>منصة ذكية لتحكيم الرسائل العلمية ومتابعة التعديلات في اللغة العربية والدراسات الإسلامية</p>
+      </div>
+
+      <div class="author-bar">
+        <div class="author-info">
+          <strong>د. باسم عبد الرحمن البابلي</strong>
+          <span>أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة</span>
+        </div>
+        <a class="mini-btn" href="#" onclick="openWhatsAppDirect(event)">💬 واتساب</a>
+        <a class="mini-btn" href="mailto:basem_babli@hotmail.com">✉️ بريد</a>
+        <button class="mini-btn" onclick="toggleDark()" title="تبديل الوضع الليلي">🌙</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- القسم الأول: فاحص ملفات Word الأولي بالسحب والإفلات -->
-    <div class="card">
-      <div class="section-title">١. الفاحص الأولي لملف البحث (اختياري)</div>
-      <p style="font-size:0.92rem; color:var(--muted); margin-bottom:1rem;">اسحب ملف Word (<code>.docx</code>) وأفلته هنا، أو اضغط لاختياره لحساب عدد الكلمات والصفحات التقديرية داخل متصفحك بخصوصية تامة:</p>
-      
-      <div class="upload-box" id="mainDropZone" onclick="document.getElementById('docxInput').click()">
-        <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
-        <div style="font-size:1.9rem; margin-bottom:0.3rem;">📄</div>
-        <strong>اسحب ملف Word (.docx) وأفلته هنا أو اضغط لاختياره</strong>
-        <p id="fileNameDisplay" style="font-size:0.85rem; color:var(--muted); margin-top:0.2rem;">لم يتم اختيار ملف بعد</p>
-      </div>
-
-      <div id="statsGrid" class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-num" id="wordCount">0</div>
-          <div class="stat-label">إجمالي الكلمات</div>
+  <!-- لوحة التحكم الرئيسية في شاشة واحدة -->
+  <main class="dashboard">
+    <!-- العمود الأيمن: محرك التحكيم الأساسي -->
+    <div>
+      <div class="card">
+        <div class="section-title">
+          <span>١. إعدادات التحكيم والتشغيل الفوري</span>
+          <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="copyPrompt()">📋 نسخ الأمر</button>
         </div>
-        <div class="stat-item">
-          <div class="stat-num" id="pageCount">0</div>
-          <div class="stat-label">الصفحات التقديرية</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" id="paraCount">0</div>
-          <div class="stat-label">عدد الفقرات</div>
-        </div>
-      </div>
-      <div id="adviceBanner" class="advice-banner"></div>
-    </div>
 
-    <!-- القسم الثاني: إعدادات التحكيم التخصصي -->
-    <div class="card">
-      <div class="section-title">٢. حدد صفتك الأكاديمية وإعدادات التحكيم</div>
-      
-      <label>صفة المستخدم:</label>
-      <div class="role-selector">
-        <button type="button" class="role-btn active" id="role-researcher" onclick="setRole('researcher')">🎓 باحث</button>
-        <button type="button" class="role-btn" id="role-examiner" onclick="setRole('examiner')">⚖️ مُناقش / مُحكّم</button>
-        <button type="button" class="role-btn" id="role-supervisor" onclick="setRole('supervisor')">👨‍🏫 مُشرف علمي</button>
-        <button type="button" class="role-btn" id="role-authority" onclick="setRole('authority')">🏛️ الجهة المشرفة (قبل/بعد)</button>
-      </div>
-      <div id="roleDesc" class="role-desc">
-        <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة قبل التسليم الرسمي.
-      </div>
+        <div class="role-selector">
+          <button type="button" class="role-btn active" id="role-researcher" onclick="setRole('researcher')">🎓 باحث</button>
+          <button type="button" class="role-btn" id="role-examiner" onclick="setRole('examiner')">⚖️ مُناقش / مُحكّم</button>
+          <button type="button" class="role-btn" id="role-supervisor" onclick="setRole('supervisor')">👨‍🏫 مُشرف علمي</button>
+          <button type="button" class="role-btn" id="role-authority" onclick="setRole('authority')">🏛️ الجهة المشرفة</button>
+        </div>
+        <div id="roleDesc" class="role-desc">
+          <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.
+        </div>
 
-      <!-- لوحة المقارنة السريعة الخاصة بالجهة المشرفة -->
-      <div id="comparePanel" class="compare-panel">
-        <strong>📊 أداة المطابقة الكمية السريعة (قبل وبعد التعديل — اختياري):</strong>
-        <p style="font-size:0.88rem; color:var(--muted);">اسحب النسخة القديمة والنسخة المعدلة وأفلتهما في المربعين أدناه لحساب حجم التغيير الكمي فورًا داخل متصفحك:</p>
-        <div class="compare-grid">
-          <div class="mini-upload" id="beforeDropZone" onclick="document.getElementById('fileBefore').click()">
-            <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
-            <div>📁 <strong>النسخة الأولى (قبل المناقشة)</strong></div>
-            <div id="beforeLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اسحب الملف هنا أو اضغط</div>
+        <!-- لوحة مقارنة الجهة المشرفة -->
+        <div id="comparePanel" class="compare-panel">
+          <strong style="font-size:0.86rem;">📊 المطابقة الكمية السريعة (قبل وبعد التعديل):</strong>
+          <div class="compare-grid">
+            <div class="mini-upload" id="beforeDropZone" onclick="document.getElementById('fileBefore').click()">
+              <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
+              <div>📁 <strong>قبل المناقشة</strong></div>
+              <div id="beforeLabel" style="font-size:0.78rem; color:var(--muted);">اسحب الملف أو اضغط</div>
+            </div>
+            <div class="mini-upload" id="afterDropZone" onclick="document.getElementById('fileAfter').click()">
+              <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
+              <div>📁 <strong>بعد المناقشة</strong></div>
+              <div id="afterLabel" style="font-size:0.78rem; color:var(--muted);">اسحب الملف أو اضغط</div>
+            </div>
           </div>
-          <div class="mini-upload" id="afterDropZone" onclick="document.getElementById('fileAfter').click()">
-            <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
-            <div>📁 <strong>النسخة المعدلة (بعد المناقشة)</strong></div>
-            <div id="afterLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اسحب الملف هنا أو اضغط</div>
+          <div id="compareResult" class="compare-result"></div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="specialty">التخصص الدقيق</label>
+            <select id="specialty" onchange="updatePrompt()">
+              <option value="اللغة العربية (النحو والصرف)">النحو والصرف</option>
+              <option value="اللغة العربية (البلاغة والنقد الأدبي)">البلاغة والنقد الأدبي</option>
+              <option value="اللغة العربية (الأدب القديم والحديث)">الأدب القديم والحديث</option>
+              <option value="الدراسات الإسلامية (التفسير وعلوم القرآن)">التفسير وعلوم القرآن</option>
+              <option value="الدراسات الإسلامية (الحديث وعلومه)">الحديث وعلومه</option>
+              <option value="الدراسات الإسلامية (الفقه وأصوله)">الفقه وأصوله</option>
+              <option value="الدراسات الإسلامية (العقيدة والفكر الإسلامي)">العقيدة والفكر الإسلامي</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="docType">نوع الملف</label>
+            <select id="docType" onchange="updatePrompt()">
+              <option value="خطة بحث (ماجستير أو دكتوراه)">خطة بحث</option>
+              <option value="فصل أو مبحث من رسالة علمية">فصل أو مبحث</option>
+              <option value="مقدمة وخاتمة ونتائج رسالة">مقدمة وخاتمة</option>
+              <option value="رسالة علمية كاملة أو بحث محكّم">رسالة كاملة / بحث</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="strictness">صرامة التحكيم</label>
+            <select id="strictness" onchange="updatePrompt()">
+              <option value="نقدي صارم (يحاكي لجان المناقشة والسمنار لكشف أدق الثغرات)">نقدي صارم (مناقشة)</option>
+              <option value="أكاديمي قياسي (متوازن بين النقد والتوجيه)">أكاديمي قياسي</option>
+              <option value="توجيهي بنّاء (مناسب للمراحل الأولى)">توجيهي بنّاء</option>
+            </select>
           </div>
         </div>
-        <div id="compareResult" class="compare-result"></div>
-      </div>
 
-      <div class="grid-3">
-        <div>
-          <label for="specialty">التخصص الدقيق</label>
-          <select id="specialty" onchange="updatePrompt()">
-            <option value="اللغة العربية (النحو والصرف)">اللغة العربية (النحو والصرف)</option>
-            <option value="اللغة العربية (البلاغة والنقد الأدبي)">اللغة العربية (البلاغة والنقد الأدبي)</option>
-            <option value="اللغة العربية (الأدب القديم والحديث)">اللغة العربية (الأدب القديم والحديث)</option>
-            <option value="الدراسات الإسلامية (التفسير وعلوم القرآن)">الدراسات الإسلامية (التفسير وعلوم القرآن)</option>
-            <option value="الدراسات الإسلامية (الحديث وعلومه)">الدراسات الإسلامية (الحديث وعلومه)</option>
-            <option value="الدراسات الإسلامية (الفقه وأصوله)">الدراسات الإسلامية (الفقه وأصوله)</option>
-            <option value="الدراسات الإسلامية (العقيدة والفكر الإسلامي)">الدراسات الإسلامية (العقيدة والفكر الإسلامي)</option>
-          </select>
+        <div class="actions">
+          <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (ثم أرفق ملفك 📎)</button>
+          <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ الأمر وفتح Gemini (ألصق Ctrl+V)</button>
         </div>
 
-        <div>
-          <label for="docType">نوع الملف المراد تحكيمه</label>
-          <select id="docType" onchange="updatePrompt()">
-            <option value="خطة بحث (ماجستير أو دكتوراه)">خطة بحث (ماجستير أو دكتوراه)</option>
-            <option value="فصل أو مبحث من رسالة علمية">فصل أو مبحث من رسالة علمية</option>
-            <option value="مقدمة وخاتمة ونتائج رسالة">مقدمة وخاتمة ونتائج رسالة</option>
-            <option value="رسالة علمية كاملة أو بحث محكّم">رسالة علمية كاملة أو بحث محكّم</option>
-          </select>
+        <div class="note-box">
+          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب أمر التحكيم تلقائيًا وعليك إرفاق ملفك (📎) ثم الإرسال؛ أما في <strong>Gemini</strong> فيُنسخ الأمر تلقائيًا وعليك الضغط على <strong>لصق (Ctrl+V)</strong> ثم إرفاق ملفك.
         </div>
 
-        <div>
-          <label for="strictness">مستوى صرامة التحكيم</label>
-          <select id="strictness" onchange="updatePrompt()">
-            <option value="نقدي صارم (يحاكي لجان المناقشة والسمنار لكشف أدق الثغرات)">نقدي صارم (محاكاة لجنة المناقشة)</option>
-            <option value="أكاديمي قياسي (متوازن بين النقد والتوجيه)">أكاديمي قياسي (متوازن)</option>
-            <option value="توجيهي بنّاء (مناسب للمراحل الأولى)">توجيهي بنّاء (للمبتدئين)</option>
-          </select>
-        </div>
-      </div>
-
-      <label>معاينة الموجه البرمجي المولّد تلقائيًا:</label>
-      <div id="promptPreview" class="prompt-preview"></div>
-
-      <div class="actions">
-        <button class="btn btn-primary" onclick="copyPrompt()">📋 نسخ أمر التحكيم</button>
-        <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (ثم أرفق ملفك)</button>
-<button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ الأمر وفتح Gemini (ثم ألصق Ctrl+V)</button>
-   </div>
-   <p style="font-size:0.86rem; color:var(--muted); margin-top:0.85rem; background:#f8fafc; padding:0.6rem 0.9rem; border-radius:8px; border:1px solid var(--border);">
-     💡 <strong>تنبيه تقني:</strong> في <strong>Claude</strong> يُكتب أمر التحكيم تلقائيًا عند الفتح، أما في <strong>Gemini</strong> فيُنسخ الأمر في حافظتك تلقائيًا وعليك الضغط على <strong>لصق (Ctrl+V)</strong> داخل مربع المحادثة، ثم إرفاق ملفك.
-   </p>
-
-              </div>
-    </div>
-
-    <!-- القسم الثالث: مقياس الجاهزية السريع -->
-    <div class="card">
-      <div class="section-title">٣. قائمة التحقق الذاتي قبل التسليم</div>
-      <div class="checklist-grid">
-        <label class="check-item"><input type="checkbox"><span>وضوح إشكالية البحث وأسئلته وترابطها مع العنوان.</span></label>
-        <label class="check-item"><input type="checkbox"><span>بيان الفجوة البحثية والفرق الدقيق عن الدراسات السابقة.</span></label>
-        <label class="check-item"><input type="checkbox"><span>إدراج المصدر الأم للرسالة في مقدمة قائمة المصادر.</span></label>
-        <label class="check-item"><input type="checkbox"><span>وضع الآيات بين قوسين مزهرين ﴿ ﴾ وعزوها بدقة.</span></label>
-        <label class="check-item"><input type="checkbox"><span>استخدام الفاصلة العربية (،) بدل الإنجليزية (,) وضبط الهمزات.</span></label>
-        <label class="check-item"><input type="checkbox"><span>مراجعة الترجمة الإنجليزية للعنوان على صفحة الغلاف.</span></label>
+        <button type="button" class="toggle-prompt-btn" onclick="togglePromptPreview()">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
+        <div id="promptPreview" class="prompt-preview"></div>
       </div>
     </div>
 
-    <!-- القسم الرابع: طريقة الاستخدام -->
-    <div class="card">
-      <div class="section-title">٤. خطوات الحصول على التقرير</div>
-      <div class="steps">
-        <div class="step-box">
-          <div class="step-num">١</div>
-          <strong>اختر صفتك وإعداداتك</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">حدد دورك (باحث / مناقش / مشرف / جهة مشرفة)، والتخصص، ونوع الملف.</p>
+    <!-- العمود الأيسر: الفاحص الأولي + قائمة الجاهزية -->
+    <div>
+      <div class="card">
+        <div class="section-title">٢. الفاحص الأولي لملف Word (سحب وإفلات)</div>
+        <div class="upload-box" id="mainDropZone" onclick="document.getElementById('docxInput').click()">
+          <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
+          <div>📄 <strong>اسحب ملف (.docx) وأفلته هنا أو اضغط</strong></div>
+          <p id="fileNameDisplay" style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">يعمل داخل متصفحك بخصوصية تامة</p>
         </div>
-        <div class="step-box">
-          <div class="step-num">٢</div>
-          <strong>افتح المنصة الذكية</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">اضغط «افتح Claude (ثم أرفق ملفك)» ليُكتب الأمر تلقائيًا، أو اختر Gemini وألصق الأمر.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">٣</div>
-          <strong>أرفق ملفك وأرسله</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">اضغط أيقونة المشبك (📎) في المحادثة لإرفاق ملف البحث (Word أو PDF) ثم اضغط إرسال.</p>
-        </div>
-      </div>
-    </div>
 
-    <!-- القسم الخامس: مقترحات الباحثين -->
-    <div class="card">
-      <div class="section-title">٥. شارك برأيك أو مقترحك لتطوير الأداة</div>
-      <div class="grid-3" style="margin-bottom:0.8rem;">
-        <div>
-          <label for="visitorName">الاسم والصفة الأكاديمية (اختياري)</label>
-          <input type="text" id="visitorName" placeholder="مثال: عمادة الدراسات العليا / أستاذ دكتور / باحث">
+        <div id="statsGrid" class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="wordCount">0</div>
+            <div class="stat-label">كلمة</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="pageCount">0</div>
+            <div class="stat-label">صفحة تقديرية</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="paraCount">0</div>
+            <div class="stat-label">فقرة</div>
+          </div>
         </div>
+        <div id="adviceBanner" class="advice-banner"></div>
       </div>
-      <div style="margin-bottom:1rem;">
-        <label for="visitorMsg">ملاحظتك أو مقترحك التطويري</label>
-        <textarea id="visitorMsg" rows="3" placeholder="اكتب هنا تجربتك مع الأداة أو أي ميزة تقترح إضافتها..."></textarea>
-      </div>
-      <div class="actions">
-        <button class="btn btn-whatsapp" onclick="sendFeedback('whatsapp')">💬 إرسال المقترح عبر واتساب</button>
-        <button class="btn btn-primary" onclick="sendFeedback('email')">✉️ إرسال عبر البريد الإلكتروني</button>
+
+      <div class="card">
+        <div class="section-title">
+          <span>٣. مقياس الجاهزية الذاتي</span>
+          <span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>إدراج المصدر الأم للرسالة في مقدمة المصادر.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وضبط الهمزات.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer>
-    <p><strong>مِيزَان التحكيم العلمي</strong> — مبادرة أكاديمية مجانية لخدمة الباحثين والمشرفين والمناقشين والجهات الأكاديمية</p>
-    <p style="margin-top:0.35rem;">إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين &copy; 2026</p>
-    <div class="footer-contact">
-      <a href="#" onclick="openWhatsAppDirect(event)">واتساب: <span dir="ltr">00970598996030</span></a>
-      <span>|</span>
-      <a href="mailto:basem_babli@hotmail.com">البريد الإلكتروني: <span dir="ltr">basem_babli@hotmail.com</span></a>
+  <!-- شريط المقترحات المدمج -->
+  <section class="feedback-bar">
+    <div class="card" style="padding:1rem 1.3rem; margin-bottom:0;">
+      <div class="feedback-flex">
+        <input type="text" id="visitorName" placeholder="الاسم والصفة (اختياري)">
+        <input type="text" id="visitorMsg" placeholder="شارك بملاحظتك أو مقترحك لتطوير أداة مِيزَان...">
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-whatsapp" style="padding:0.58rem 0.9rem; font-size:0.88rem;" onclick="sendFeedback('whatsapp')">💬 واتساب</button>
+          <button class="btn btn-primary" style="padding:0.58rem 0.9rem; font-size:0.88rem;" onclick="sendFeedback('email')">✉️ بريد</button>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <footer>
+    <strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026
   </footer>
 
   <div id="toast" class="toast">تم النسخ بنجاح!</div>
@@ -622,6 +632,23 @@
     let currentRole = 'researcher';
     let wordsBefore = null;
     let wordsAfter = null;
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+    }
+
+    function togglePromptPreview() {
+      const box = document.getElementById('promptPreview');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll('.ready-chk');
+      const checked = document.querySelectorAll('.ready-chk:checked').length;
+      const pct = Math.round((checked / checks.length) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('readinessPercent').textContent = pct + '%';
+    }
 
     function setupDragAndDrop(zoneId, onFileDrop) {
       const zone = document.getElementById(zoneId);
@@ -645,9 +672,7 @@
 
       zone.addEventListener('drop', e => {
         const files = e.dataTransfer.files;
-        if (files && files.length > 0) {
-          onFileDrop(files[0]);
-        }
+        if (files && files.length > 0) onFileDrop(files[0]);
       });
     }
 
@@ -672,12 +697,8 @@
           for (let i = 0; i < pNodes.length; i++) {
             const tNodes = pNodes[i].getElementsByTagName('w:t');
             let pText = '';
-            for (let j = 0; j < tNodes.length; j++) {
-              pText += tNodes[j].textContent;
-            }
-            if (pText.trim().length > 0) {
-              fullText.push(pText.trim());
-            }
+            for (let j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
+            if (pText.trim().length > 0) fullText.push(pText.trim());
           }
           const joined = fullText.join(' ');
           const words = joined.trim() ? joined.trim().split(/\s+/).length : 0;
@@ -689,19 +710,19 @@
 
     const roleConfigs = {
       researcher: {
-        desc: "<strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة قبل التسليم الرسمي.",
+        desc: "<strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.",
         promptNote: "المستخدم هو **الباحث (مُعدّ الدراسة)**؛ لذا اجعل خطابك موجّهًا إليه بأسلوب أكاديمي توجيهي دقيق يساعده على تلافي الأخطاء، وتقوية الحجج العلمية، والاستعداد للدفاع عن رسالته أمام لجنة المناقشة."
       },
       examiner: {
-        desc: "<strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي» الجاهز للاعتماد، مع تكثيف النقد العلمي واستخراج المسائل الجدلية وأرقام الصفحات.",
+        desc: "<strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي» مع تكثيف النقد وأرقام الصفحات.",
         promptNote: "المستخدم هو **عضو لجنة المناقشة والحكم (مُحكّم علمي)**؛ لذا صُغ التقرير بلغة «تقرير المناقشة الرسمي» الجاهز للاعتماد في مجالس الدراسات العليا، مع التركيز على المسائل الجدلية، والثغرات المنهجية الدقيقة، وتزويد المناقش بأسئلة نقدية عميقة مدعومة بأرقام الصفحات أو المواضع."
       },
       supervisor: {
-        desc: "<strong>وضع المُشرف العلمي:</strong> يركز على مراجعة سلامة البناء الهيكلي، وتحديد المواضع التي تحتاج إعادة صياغة من الطالب، وتقييم مدى جاهزية الرسالة للإجازة.",
+        desc: "<strong>وضع المُشرف العلمي:</strong> يركز على مراجعة البناء الهيكلي وتحديد المواضع التي تحتاج إعادة صياغة قبل الإجازة.",
         promptNote: "المستخدم هو **الأستاذ المُشرف على الرسالة**؛ لذا ركّز في تقريرك على تقييم نضج العمل العلمي، وتحديد الفجوات المنهجية واللغوية التي يجب توجيه الطالب لإصلاحها قبل تشكيل لجنة المناقشة، مع تقديم حكم واضح حول مدى جاهزية النص للإجازة."
       },
       authority: {
-        desc: "<strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> مخصص لعمادات الدراسات العليا والأقسام العلمية لمقارنة نسختي الرسالة (قبل التحكيم/المناقشة وبعده) وإصدار تقرير مطابقة يثبت جدية التعديلات وتنفيذ توصيات اللجنة.",
+        desc: "<strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وإصدار تقرير مطابقة رسمي.",
         promptNote: "المستخدم هو **الجهة المشرفة على الدراسات العليا (عمادة الدراسات العليا / رئاسة القسم / لجنة المتابعة)**، وسيرفق لك نسختين من الملف (النسخة قبل التحكيم/المناقشة، والنسخة المعدلة بعدها، مع ملاحظات اللجنة إن وُجدت)."
       }
     };
@@ -733,27 +754,22 @@
           const percent = wordsBefore > 0 ? ((Math.abs(diff) / wordsBefore) * 100).toFixed(1) : 0;
           const resBox = document.getElementById('compareResult');
           resBox.style.display = 'block';
-          resBox.innerHTML = `<strong>نتيجة المطابقة الكمية الأولية:</strong><br>
-          • قبل التعديل: <strong>${wordsBefore.toLocaleString('ar-EG')}</strong> كلمة | بعد التعديل: <strong>${wordsAfter.toLocaleString('ar-EG')}</strong> كلمة.<br>
-          • صافي الفارق الكمي: <strong>${diffSign}</strong> كلمة (نسبة التغيير الحجمي: <strong>${percent}%</strong>).<br>
-          <em>لإجراء المقارنة العلمية الدقيقة بين محتوى الملفين، اضغط على زر Claude أو Gemini أدناه وأرفق النسختين معًا عبر أيقونة المشبك (📎).</em>`;
+          resBox.innerHTML = `<strong>المطابقة الكمية:</strong> قبل (${wordsBefore.toLocaleString('ar-EG')}) | بعد (${wordsAfter.toLocaleString('ar-EG')}) | الفارق: <strong>${diffSign}</strong> كلمة (${percent}%). أرفق النسختين في المنصة للمقارنة العلمية.`;
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
       }
     }
 
-    function compareFiles(type, event) {
-      processCompareFile(type, event.target.files[0]);
-    }
+    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
 
     async function processMainFile(file) {
       if (!file) return;
-      document.getElementById('fileNameDisplay').textContent = "جاري فحص الملف: " + file.name + "...";
+      document.getElementById('fileNameDisplay').textContent = "جاري الفحص: " + file.name + "...";
 
       try {
         const res = await extractWordsFromFile(file);
-        document.getElementById('fileNameDisplay').textContent = "تم فحص الملف: " + file.name;
+        document.getElementById('fileNameDisplay').textContent = "تم فحص: " + file.name;
         const pages = Math.max(1, Math.ceil(res.words / 250));
 
         document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
@@ -764,19 +780,17 @@
         const banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
         if (res.words > 12000) {
-          banner.innerHTML = "⚠️ <strong>تنبيه أكاديمي:</strong> حجم الملف كبير نسبيًا (" + res.words.toLocaleString('ar-EG') + " كلمة). للحصول على تحكيم عميق لكل صفحة دون اختصار، يُنصح بتقسيم الرسالة وتحكيم كل فصل على حدة.<br>📌 <em>ملاحظة: بعد فتح Claude أو Gemini أدناه، أرفق ملفك يدويًا عبر أيقونة المشبك (📎).</em>";
+          banner.innerHTML = "⚠️ حجم الملف كبير (" + res.words.toLocaleString('ar-EG') + " كلمة)؛ يُنصح بتقسيمه فصولًا. تذكّر إرفاق الملف يدويًا (📎) بعد فتح المنصة.";
         } else {
-          banner.innerHTML = "✅ <strong>حجم مثالي للتحكيم:</strong> يمكن رفع هذا الملف دفعة واحدة للحصول على تقرير تفصيلي شامل.<br>📌 <em>ملاحظة: احتفظ بالملف جاهزًا لإرفاقه عبر أيقونة المشبك (📎) بمجرد فتح Claude أو Gemini في الخطوة التالية.</em>";
+          banner.innerHTML = "✅ حجم مثالي للتحكيم دفعة واحدة. أرفق الملف يدويًا (📎) بعد فتح Claude أو Gemini.";
         }
       } catch (e) {
-        document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
-        showToast("يرجى التأكد أن الملف محفوظ بصيغة Word (.docx) وليس (.doc) قديم.");
+        document.getElementById('fileNameDisplay').textContent = file.name;
+        showToast("يرجى التأكد أن الملف بصيغة Word (.docx).");
       }
     }
 
-    function analyzeDocx(event) {
-      processMainFile(event.target.files[0]);
-    }
+    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
 
     function generatePromptText() {
       const specialty = document.getElementById('specialty').value;
@@ -880,27 +894,25 @@ ${docSpecificRules}
     function copyPrompt() {
       const text = generatePromptText();
       navigator.clipboard.writeText(text).then(() => {
-        showToast("تم نسخ أمر التحكيم بنجاح! ألصقه الآن وأرفق ملفك.");
+        showToast("تم نسخ أمر التحكيم بنجاح!");
       });
     }
 
     function openClaudeDirect() {
       const text = generatePromptText();
-      navigator.clipboard.writeText(text).catch(() => {});
-      showToast("جاري فتح Claude... أرفق ملفك عبر أيقونة المشبك (📎) ثم أرسل.");
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast("جاري فتح Claude... أرفق ملفك (📎) ثم أرسل.");
       const base = ["https:", "", "claude.ai", "new"].join("/");
       const claudeUrl = base + "?q=" + encodeURIComponent(text);
-      setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
+      setTimeout(() => { window.open(claudeUrl, '_blank'); }, 400);
     }
 
     function openGeminiDirect() {
       const text = generatePromptText();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast("تم نسخ الأمر! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
       const a = document.createElement('a');
-     a.href = "https://" + "gemini" + "." + "google" + ".com/app";
+      a.href = ["https:", "", "gemini." + "google.com", "app"].join("/");
       a.target = "_blank";
       a.rel = "noopener";
       document.body.appendChild(a);
