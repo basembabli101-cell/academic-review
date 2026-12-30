@@ -888,15 +888,20 @@ ${docSpecificRules}
       setTimeout(() => { window.open(claudeUrl, '_blank'); }, 450);
     }
 
-     function openGeminiDirect() {
-   const text = generatePromptText();
-   if (navigator.clipboard) {
-     navigator.clipboard.writeText(text).catch(() => {});
-   }
-   showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
-   const gemUrl = ["https:", "", "gemini." + "google.com", "app"].join("/");
-   window.open(gemUrl, '_blank');
- }
+    function openGeminiDirect() {
+      const text = generatePromptText();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast("تم نسخ الأمر! جاري فتح Gemini... ألصقه (Ctrl+V) وأرفق ملفك.");
+      const a = document.createElement('a');
+      a.href = "https://google.com";
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
 
     function openWhatsAppDirect(e) {
       e.preventDefault();
