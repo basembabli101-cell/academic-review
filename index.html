@@ -184,9 +184,14 @@
       background: #fff;
       cursor: pointer;
       font-size: 0.9rem;
+      transition: all 0.2s;
     }
 
-    .mini-upload:hover { border-color: var(--primary); background: var(--soft-green); }
+    .mini-upload:hover, .mini-upload.dragover {
+      border-color: var(--primary);
+      background: var(--soft-green);
+      transform: scale(1.01);
+    }
 
     .compare-result {
       display: none;
@@ -231,15 +236,19 @@
     .upload-box {
       border: 2px dashed #9ca3af;
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.6rem;
       text-align: center;
       background: #f9fafb;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: all 0.2s;
       margin-bottom: 1rem;
     }
 
-    .upload-box:hover { border-color: var(--primary); background: var(--soft-green); }
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--primary);
+      background: var(--soft-green);
+      transform: scale(1.01);
+    }
 
     .stats-grid {
       display: none;
@@ -424,15 +433,15 @@
   </header>
 
   <main class="container">
-    <!-- القسم الأول: فاحص ملفات Word الأولي -->
+    <!-- القسم الأول: فاحص ملفات Word الأولي بالسحب والإفلات -->
     <div class="card">
       <div class="section-title">١. الفاحص الأولي لملف البحث (اختياري)</div>
-      <p style="font-size:0.92rem; color:var(--muted); margin-bottom:1rem;">ارفع ملف Word (<code>.docx</code>) لحساب عدد الكلمات والصفحات التقديرية داخل متصفحك بخصوصية تامة دون رفع الملف لأي خادم خارجي:</p>
+      <p style="font-size:0.92rem; color:var(--muted); margin-bottom:1rem;">اسحب ملف Word (<code>.docx</code>) وأفلته هنا، أو اضغط لاختياره لحساب عدد الكلمات والصفحات التقديرية داخل متصفحك بخصوصية تامة:</p>
       
-      <div class="upload-box" onclick="document.getElementById('docxInput').click()">
+      <div class="upload-box" id="mainDropZone" onclick="document.getElementById('docxInput').click()">
         <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
-        <div style="font-size:1.8rem; margin-bottom:0.3rem;">📄</div>
-        <strong>اضغط هنا لاختيار ملف Word (.docx)</strong>
+        <div style="font-size:1.9rem; margin-bottom:0.3rem;">📄</div>
+        <strong>اسحب ملف Word (.docx) وأفلته هنا أو اضغط لاختياره</strong>
         <p id="fileNameDisplay" style="font-size:0.85rem; color:var(--muted); margin-top:0.2rem;">لم يتم اختيار ملف بعد</p>
       </div>
 
@@ -468,20 +477,20 @@
         <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة قبل التسليم الرسمي.
       </div>
 
-      <!-- لوحة المقارنة السريعة الخاصة بالجهة المشرفة -->
+      <!-- لوحة المقارنة السريعة الخاصة بالجهة المشرفة (تدعم السحب والإفلات أيضًا) -->
       <div id="comparePanel" class="compare-panel">
         <strong>📊 أداة المطابقة الكمية السريعة (قبل وبعد التعديل — اختياري):</strong>
-        <p style="font-size:0.88rem; color:var(--muted);">يمكنك رفع النسخة القديمة والنسخة المعدلة هنا لحساب حجم التغيير الكمي فورًا داخل متصفحك، ثم إرفاقهما معًا في Claude أو Gemini للمقارنة النصية والمنهجية الشاملة:</p>
+        <p style="font-size:0.88rem; color:var(--muted);">اسحب النسخة القديمة والنسخة المعدلة وأفلتهما في المربعين أدناه لحساب حجم التغيير الكمي فورًا داخل متصفحك:</p>
         <div class="compare-grid">
-          <div class="mini-upload" onclick="document.getElementById('fileBefore').click()">
+          <div class="mini-upload" id="beforeDropZone" onclick="document.getElementById('fileBefore').click()">
             <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
             <div>📁 <strong>النسخة الأولى (قبل المناقشة)</strong></div>
-            <div id="beforeLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اضغط لاختيار الملف</div>
+            <div id="beforeLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اسحب الملف هنا أو اضغط</div>
           </div>
-          <div class="mini-upload" onclick="document.getElementById('fileAfter').click()">
+          <div class="mini-upload" id="afterDropZone" onclick="document.getElementById('fileAfter').click()">
             <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
             <div>📁 <strong>النسخة المعدلة (بعد المناقشة)</strong></div>
-            <div id="afterLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اضغط لاختيار الملف</div>
+            <div id="afterLabel" style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">اسحب الملف هنا أو اضغط</div>
           </div>
         </div>
         <div id="compareResult" class="compare-result"></div>
@@ -603,6 +612,35 @@
     let wordsBefore = null;
     let wordsAfter = null;
 
+    // تفعيل السحب والإفلات على أي منطقة رفع
+    function setupDragAndDrop(zoneId, onFileDrop) {
+      const zone = document.getElementById(zoneId);
+      if (!zone) return;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        zone.addEventListener(evtName, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        zone.addEventListener(evtName, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.remove('dragover');
+        });
+      });
+
+      zone.addEventListener('drop', e => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          onFileDrop(files[0]);
+        }
+      });
+    }
+
     async function extractWordsFromFile(file) {
       if (file.name.toLowerCase().endsWith('.txt')) {
         const text = await file.text();
@@ -667,10 +705,8 @@
       updatePrompt();
     }
 
-    async function compareFiles(type, event) {
-      const file = event.target.files[0];
+    async function processCompareFile(type, file) {
       if (!file) return;
-
       try {
         const res = await extractWordsFromFile(file);
         if (type === 'before') {
@@ -697,10 +733,12 @@
       }
     }
 
-    async function analyzeDocx(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+    function compareFiles(type, event) {
+      processCompareFile(type, event.target.files[0]);
+    }
 
+    async function processMainFile(file) {
+      if (!file) return;
       document.getElementById('fileNameDisplay').textContent = "جاري فحص الملف: " + file.name + "...";
 
       try {
@@ -724,6 +762,10 @@
         document.getElementById('fileNameDisplay').textContent = "الملف المختار: " + file.name;
         showToast("يرجى التأكد أن الملف محفوظ بصيغة Word (.docx) وليس (.doc) قديم.");
       }
+    }
+
+    function analyzeDocx(event) {
+      processMainFile(event.target.files[0]);
     }
 
     function generatePromptText() {
@@ -871,6 +913,11 @@ ${docSpecificRules}
         window.location.href = "mailto:basem_babli@hotmail.com" + encodeURIComponent("مقترح تطويري لأداة ميزان التحكيم العلمي") + "&body=" + encodeURIComponent(fullText);
       }
     }
+
+    // تهيئة السحب والإفلات للمناطق الثلاث
+    setupDragAndDrop('mainDropZone', file => processMainFile(file));
+    setupDragAndDrop('beforeDropZone', file => processCompareFile('before', file));
+    setupDragAndDrop('afterDropZone', file => processCompareFile('after', file));
 
     updatePrompt();
   </script>
