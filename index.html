@@ -34,7 +34,7 @@
         radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.1) 0px, transparent 50%),
         url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23143628' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.52;
       transition: background 0.25s, color 0.25s;
     }
 
@@ -52,38 +52,41 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 0.95rem 1.5rem;
+      padding: 0.9rem 1.4rem;
       border-bottom: 3px solid var(--accent);
       box-shadow: 0 4px 20px rgba(20, 54, 40, 0.15);
     }
 
     .header-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.7rem;
     }
 
     .brand h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
-    .brand p {
-      font-size: 0.85rem;
-      opacity: 0.9;
+    .brand p { font-size: 0.83rem; opacity: 0.9; }
+
+    .top-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
     .live-counters {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .counter-pill {
@@ -93,60 +96,52 @@
       gap: 0.6rem;
       background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(253, 230, 138, 0.35);
-      padding: 0.22rem 0.75rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 8px;
-      min-width: 128px;
+      min-width: 124px;
     }
 
-    .counter-pill .c-num {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #fde68a;
-      line-height: 1.2;
-    }
-
-    .counter-pill .c-lbl {
-      font-size: 0.75rem;
-      opacity: 0.92;
-    }
+    .counter-pill .c-num { font-size: 0.94rem; font-weight: 800; color: #fde68a; line-height: 1.2; }
+    .counter-pill .c-lbl { font-size: 0.74rem; opacity: 0.92; }
 
     .author-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(253, 230, 138, 0.3);
-      padding: 0.48rem 0.9rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
-    .author-info strong { color: #fde68a; font-size: 0.9rem; }
-    .author-info span { display: block; font-size: 0.77rem; opacity: 0.9; }
+    .author-info strong { color: #fde68a; font-size: 0.88rem; }
+    .author-info span { display: block; font-size: 0.76rem; opacity: 0.9; }
 
     .mini-btn {
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.3rem 0.7rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.2s;
+      font-family: inherit;
     }
 
     .mini-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
     .dashboard {
-      max-width: 1240px;
-      margin: 1rem auto;
+      max-width: 1260px;
+      margin: 0.95rem auto;
       padding: 0 1rem;
       display: grid;
       grid-template-columns: 1.48fr 1fr;
-      gap: 1.1rem;
+      gap: 1rem;
       align-items: start;
     }
 
@@ -158,21 +153,22 @@
       background: var(--card);
       border-radius: 14px;
       box-shadow: 0 6px 20px rgba(20, 54, 40, 0.05);
-      padding: 1.25rem;
+      padding: 1.15rem;
       border: 1px solid var(--border);
       border-top: 3px solid rgba(197, 155, 39, 0.45);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 800;
       color: var(--primary);
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     body.dark .section-title { color: #6ee7b7; }
@@ -180,8 +176,8 @@
     .role-selector {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
     }
 
     @media (max-width: 600px) {
@@ -189,12 +185,12 @@
     }
 
     .role-btn {
-      padding: 0.55rem 0.4rem;
+      padding: 0.52rem 0.35rem;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: rgba(247, 244, 238, 0.65);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -216,11 +212,11 @@
     .role-desc {
       background: var(--soft-green);
       border-right: 3px solid var(--primary);
-      padding: 0.48rem 0.8rem;
+      padding: 0.45rem 0.75rem;
       border-radius: 6px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--primary);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     body.dark .role-desc { color: #d1fae5; border-color: #10b981; }
@@ -228,74 +224,70 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.7rem;
-      margin-bottom: 0.85rem;
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
     }
 
     @media (max-width: 650px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
 
-    label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-      font-size: 0.83rem;
-    }
+    label { display: block; font-weight: 700; margin-bottom: 0.22rem; font-size: 0.82rem; }
 
     select, input[type="text"], textarea {
       width: 100%;
-      padding: 0.52rem 0.75rem;
+      padding: 0.5rem 0.72rem;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       background-color: var(--card);
       color: var(--text);
     }
 
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-    .actions {
+    .actions-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.65rem;
+      grid-template-columns: 1.1fr 1.1fr 0.9fr;
+      gap: 0.55rem;
+      margin-bottom: 0.6rem;
     }
 
-    @media (max-width: 550px) {
-      .actions { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .actions-3 { grid-template-columns: 1fr; }
     }
 
     .btn {
-      padding: 0.7rem 0.9rem;
+      padding: 0.68rem 0.75rem;
       border: none;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 0.89rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       transition: transform 0.15s, opacity 0.2s;
     }
 
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn-claude { background-color: #d97757; color: #fff; }
     .btn-gemini { background-color: #1a73e8; color: #fff; }
+    .btn-plag { background-color: #7c3aed; color: #fff; }
     .btn-primary { background-color: var(--primary); color: #fff; }
     .btn-whatsapp { background-color: #16a34a; color: #fff; }
 
     .note-box {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       background: rgba(247, 244, 238, 0.75);
-      padding: 0.48rem 0.75rem;
+      padding: 0.45rem 0.7rem;
       border-radius: 8px;
       border: 1px solid var(--border);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     body.dark .note-box { background: var(--bg); }
@@ -305,72 +297,76 @@
       border: 1px dashed var(--border);
       color: var(--muted);
       width: 100%;
-      padding: 0.4rem;
+      padding: 0.38rem;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       cursor: pointer;
     }
 
     .prompt-preview {
       display: none;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.8rem;
-      font-size: 0.82rem;
-      max-height: 170px;
+      padding: 0.75rem;
+      font-size: 0.81rem;
+      max-height: 165px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
 
+    /* الفاحص الأولي الشامل */
     .upload-box {
       border: 2px dashed #b0a695;
       border-radius: 10px;
-      padding: 0.85rem;
+      padding: 0.8rem;
       text-align: center;
       background: rgba(247, 244, 238, 0.65);
       cursor: pointer;
       transition: all 0.2s;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
     }
 
     body.dark .upload-box { background: var(--bg); border-color: #475569; }
+    .upload-box:hover, .upload-box.dragover { border-color: var(--primary); background: var(--soft-green); }
 
-    .upload-box:hover, .upload-box.dragover {
-      border-color: var(--primary);
-      background: var(--soft-green);
+    .stats-grid-5 {
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.6rem;
     }
 
-    .stats-grid {
-      display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin-top: 0.65rem;
+    @media (max-width: 550px) {
+      .stats-grid-5 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .stat-item {
       background: var(--soft-green);
       border: 1px solid #a7f3d0;
       border-radius: 8px;
-      padding: 0.45rem;
+      padding: 0.42rem 0.25rem;
       text-align: center;
     }
 
-    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .stat-item.warn { background: #fef2f2; border-color: #fecaca; }
+    .stat-item.warn .stat-num { color: #dc2626; }
+
+    .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
     body.dark .stat-num { color: #6ee7b7; }
-    .stat-label { font-size: 0.74rem; color: var(--muted); }
+    .stat-label { font-size: 0.7rem; color: var(--muted); line-height: 1.2; }
 
     .advice-banner {
       display: none;
-      margin-top: 0.55rem;
-      padding: 0.5rem 0.7rem;
+      margin-top: 0.5rem;
+      padding: 0.48rem 0.65rem;
       border-radius: 8px;
       background: #fffbeb;
       border: 1px solid #fde68a;
       color: #92400e;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .compare-panel {
@@ -378,8 +374,8 @@
       background: rgba(247, 244, 238, 0.75);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.8rem;
-      margin-bottom: 0.85rem;
+      padding: 0.75rem;
+      margin-bottom: 0.8rem;
     }
 
     body.dark .compare-panel { background: var(--bg); }
@@ -387,29 +383,29 @@
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      margin-top: 0.45rem;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
     }
 
     .mini-upload {
       border: 1.5px dashed #b0a695;
       border-radius: 8px;
-      padding: 0.55rem;
+      padding: 0.5rem;
       text-align: center;
       background: var(--card);
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .mini-upload.dragover { border-color: var(--primary); background: var(--soft-green); }
 
     .compare-result {
       display: none;
-      margin-top: 0.55rem;
+      margin-top: 0.5rem;
       padding: 0.5rem;
       background: var(--soft-green);
       border-radius: 6px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
     }
 
     .progress-wrap {
@@ -417,7 +413,7 @@
       height: 7px;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
       border: 1px solid var(--border);
     }
 
@@ -431,26 +427,25 @@
     .checklist-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.38rem;
+      gap: 0.36rem;
     }
 
     .check-item {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       background: rgba(247, 244, 238, 0.65);
-      padding: 0.44rem 0.7rem;
+      padding: 0.4rem 0.65rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
     body.dark .check-item { background: var(--bg); }
+    .check-item input { accent-color: var(--primary); width: 14px; height: 14px; }
 
-    .check-item input { accent-color: var(--primary); width: 15px; height: 15px; }
-
-    /* نافذة منبثقة لتصدير التقرير إلى ملف Word */
+    /* النوافذ المنبثقة */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -467,15 +462,32 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 14px;
-      max-width: 650px;
+      max-width: 680px;
       width: 100%;
-      padding: 1.5rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.4rem;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
 
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: right;
+    }
+
+    .guide-table th { background: var(--soft-green); color: var(--primary); }
+
     .feedback-bar {
-      max-width: 1240px;
-      margin: 0 auto 1.1rem;
+      max-width: 1260px;
+      margin: 0 auto 1rem;
       padding: 0 1rem;
     }
 
@@ -512,8 +524,8 @@
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
-      padding: 0.85rem;
+      font-size: 0.81rem;
+      padding: 0.8rem;
       border-top: 2px solid rgba(197, 155, 39, 0.35);
       background: var(--card);
     }
@@ -525,7 +537,14 @@
     <div class="header-inner">
       <div class="brand">
         <h1>⚖️ مِيزَان التحكيم العلمي</h1>
-        <p>منصة ذكية لتحكيم الرسائل العلمية ومتابعة التعديلات في اللغة العربية والدراسات الإسلامية</p>
+        <p>منصة ذكية لتحكيم الرسائل العلمية، وفحص المتشابهات والتعديلات في اللغة العربية والدراسات الإسلامية</p>
+      </div>
+
+      <!-- أدوات سريعة في الترويسة -->
+      <div class="top-tools">
+        <button class="mini-btn" onclick="openModal('abstractModal')">📝 مولّد المستخلص</button>
+        <button class="mini-btn" onclick="openModal('guideModal')">📖 دليل الباحث</button>
+        <button class="mini-btn" onclick="openModal('wordModal')">📄 تصدير Word</button>
       </div>
 
       <div class="live-counters">
@@ -557,10 +576,7 @@
       <div class="card">
         <div class="section-title">
           <span>١. مسار التحكيم التخصصي والتشغيل الفوري</span>
-          <div style="display:flex; gap:0.4rem;">
-            <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="openWordModal()">📄 تصدير إلى Word</button>
-            <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="copyPrompt()">📋 نسخ الأمر</button>
-          </div>
+          <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="copyPrompt()">📋 نسخ الأمر</button>
         </div>
 
         <div class="role-selector">
@@ -574,23 +590,22 @@
         </div>
 
         <div id="comparePanel" class="compare-panel">
-          <strong style="font-size:0.84rem;">📊 المطابقة الكمية السريعة (قبل وبعد التعديل):</strong>
+          <strong style="font-size:0.84rem;">📊 مطابقة التشابه والتعديلات (قبل وبعد / بين ملفين):</strong>
           <div class="compare-grid">
             <div class="mini-upload" id="beforeDropZone" onclick="document.getElementById('fileBefore').click()">
               <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
-              <div>📁 <strong>قبل المناقشة</strong></div>
-              <div id="beforeLabel" style="font-size:0.77rem; color:var(--muted);">اسحب الملف أو اضغط</div>
+              <div>📁 <strong>الملف الأول (قبل المناقشة)</strong></div>
+              <div id="beforeLabel" style="font-size:0.76rem; color:var(--muted);">اسحب الملف أو اضغط</div>
             </div>
             <div class="mini-upload" id="afterDropZone" onclick="document.getElementById('fileAfter').click()">
               <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
-              <div>📁 <strong>بعد المناقشة</strong></div>
-              <div id="afterLabel" style="font-size:0.77rem; color:var(--muted);">اسحب الملف أو اضغط</div>
+              <div>📁 <strong>الملف الثاني (بعد المناقشة)</strong></div>
+              <div id="afterLabel" style="font-size:0.76rem; color:var(--muted);">اسحب الملف أو اضغط</div>
             </div>
           </div>
           <div id="compareResult" class="compare-result"></div>
         </div>
 
-        <!-- 4 إعدادات منظمة في صفين مزدوجين للحفاظ على مساحة الشاشة -->
         <div class="grid-2">
           <div>
             <label for="specialty">التخصص الدقيق</label>
@@ -639,13 +654,14 @@
           </div>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (ثم أرفق ملفك 📎)</button>
-          <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ الأمر وفتح Gemini (ألصق Ctrl+V)</button>
+        <div class="actions-3">
+          <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (أرفق 📎)</button>
+          <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ لـ Gemini (Ctrl+V)</button>
+          <button class="btn btn-plag" onclick="openPlagiarismCheck()">🔍 فحص الاستلال</button>
         </div>
 
         <div class="note-box">
-          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب أمر التحكيم تلقائيًا وعليك إرفاق ملفك (📎) ثم الإرسال؛ أما في <strong>Gemini</strong> فيُنسخ الأمر تلقائيًا وعليك الضغط على <strong>لصق (Ctrl+V)</strong> ثم إرفاق ملفك.
+          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب الأمر تلقائيًا وأرفق ملفك (📎)؛ في <strong>Gemini</strong> ألصق (<strong>Ctrl+V</strong>) وأرفق ملفك؛ وزر <strong>فحص الاستلال</strong> يكشف الاقتباسات غير الموثقة والتكرار.
         </div>
 
         <button type="button" class="toggle-prompt-btn" onclick="togglePromptPreview()">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
@@ -653,28 +669,36 @@
       </div>
     </div>
 
-    <!-- العمود الأيسر: الفاحص الأولي + قائمة الجاهزية -->
+    <!-- العمود الأيسر: الفاحص الشامل + قائمة الجاهزية -->
     <div>
       <div class="card">
-        <div class="section-title">٢. الفاحص الأولي لملف Word (سحب وإفلات)</div>
+        <div class="section-title">٢. الفاحص الأولي الشامل (الحجم + التكرار + الترقيم)</div>
         <div class="upload-box" id="mainDropZone" onclick="document.getElementById('docxInput').click()">
           <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
-          <div>📄 <strong>اسحب ملف (.docx) وأفلته هنا أو اضغط</strong></div>
-          <p id="fileNameDisplay" style="font-size:0.78rem; color:var(--muted); margin-top:0.2rem;">يعمل داخل متصفحك بخصوصية تامة</p>
+          <div>📄 <strong>اسحب ملف (.docx) وأفلته هنا أو اضغط للفحص الفوري</strong></div>
+          <p id="fileNameDisplay" style="font-size:0.77rem; color:var(--muted); margin-top:0.15rem;">يكشف التكرار الداخلي والفواصل الإنجليزية داخل متصفحك بخصوصية تامة</p>
         </div>
 
-        <div id="statsGrid" class="stats-grid">
+        <div id="statsGrid" class="stats-grid-5">
           <div class="stat-item">
             <div class="stat-num" id="wordCount">0</div>
             <div class="stat-label">كلمة</div>
           </div>
           <div class="stat-item">
             <div class="stat-num" id="pageCount">0</div>
-            <div class="stat-label">صفحة تقديرية</div>
+            <div class="stat-label">صفحة</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-num" id="paraCount">0</div>
-            <div class="stat-label">فقرة</div>
+          <div class="stat-item" id="dupBox">
+            <div class="stat-num" id="dupRate">0%</div>
+            <div class="stat-label">تكرار داخلي</div>
+          </div>
+          <div class="stat-item" id="commaBox">
+            <div class="stat-num" id="badCommas">0</div>
+            <div class="stat-label">فاصلة (,)</div>
+          </div>
+          <div class="stat-item" id="spaceBox">
+            <div class="stat-num" id="extraSpaces">0</div>
+            <div class="stat-label">مسافة زائدة</div>
           </div>
         </div>
         <div id="adviceBanner" class="advice-banner"></div>
@@ -699,32 +723,71 @@
   </main>
 
   <section class="feedback-bar">
-    <div class="card" style="padding:0.9rem 1.2rem; margin-bottom:0;">
+    <div class="card" style="padding:0.85rem 1.2rem; margin-bottom:0;">
       <div class="feedback-flex">
         <input type="text" id="visitorName" placeholder="الاسم والصفة (اختياري)">
         <input type="text" id="visitorMsg" placeholder="شارك بملاحظتك أو مقترحك لتطوير أداة مِيزَان...">
         <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-whatsapp" style="padding:0.52rem 0.9rem; font-size:0.85rem;" onclick="sendFeedback('whatsapp')">💬 واتساب</button>
-          <button class="btn btn-primary" style="padding:0.52rem 0.9rem; font-size:0.85rem;" onclick="sendFeedback('email')">✉️ بريد</button>
+          <button class="btn btn-whatsapp" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('whatsapp')">💬 واتساب</button>
+          <button class="btn btn-primary" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('email')">✉️ بريد</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- نافذة تصدير التقرير إلى ملف Word -->
+  <!-- نافذة تصدير التقرير إلى Word -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-box">
       <div class="section-title">
         <span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeWordModal()">✖ إغلاق</button>
+        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('wordModal')">✖ إغلاق</button>
       </div>
-      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.75rem;">
-        انسخ تقرير التحكيم الذي حصلت عليه من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه في المربع أدناه لتحميله فورًا كملف Word (<code>.doc</code>) عربي مروّس وجاهز للطباعة:
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">
+        انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:
       </p>
-      <textarea id="reportPasteArea" rows="9" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
-      <div style="display:flex; gap:0.6rem; margin-top:0.9rem;">
-        <button class="btn btn-primary" style="flex:1;" onclick="downloadReportAsWord()">⬇️ تحميل ملف Word الآن</button>
+      <textarea id="reportPasteArea" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
+      <div style="margin-top:0.8rem;">
+        <button class="btn btn-primary" style="width:100%;" onclick="downloadReportAsWord()">⬇️ تحميل ملف Word الآن</button>
       </div>
+    </div>
+  </div>
+
+  <!-- نافذة مولّد المستخلص الأكاديمي -->
+  <div class="modal-backdrop" id="abstractModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>📝 مولّد المستخلص الأكاديمي (عربي / إنجليزي)</span>
+        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('abstractModal')">✖ إغلاق</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">
+        تُجهّز هذه الأداة أمرًا احترافيًا لاستخلاص <strong>المستخلص العربي (Abstract)</strong> وترجمته ترجمة أكاديمية رصينة إلى الإنجليزية مع <strong>الكلمات المفتاحية (Keywords)</strong> فور إرفاق ملف رسالتك:
+      </p>
+      <div class="actions-3" style="grid-template-columns: 1fr 1fr;">
+        <button class="btn btn-claude" onclick="launchAbstractTool('claude')">🚀 افتح Claude لتوليد المستخلص</button>
+        <button class="btn btn-gemini" onclick="launchAbstractTool('gemini')">✨ نسخ الأمر لـ Gemini</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة دليل الباحث السريع -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>📖 دليل الباحث السريع للتوثيق والضبط اللغوي</span>
+        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('guideModal')">✖ إغلاق</button>
+      </div>
+      <table class="guide-table">
+        <thead>
+          <tr><th>نوع المصدر / القاعدة</th><th>الصيغة الأكاديمية الصحيحة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>الكتاب المطبوع (أول مرة)</strong></td><td>اسم المؤلف بالرفع، <strong>عنوان الكتاب</strong>، تحقيق: فلان، دار النشر، المدينة، الطبعة، السنة، الجزء/الصفحة.</td></tr>
+          <tr><td><strong>المخطوط</strong></td><td>اسم المؤلف، <strong>عنوان المخطوط</strong>، اسم المكتبة، رقم الحفظ، الورقة (أ أو ب).</td></tr>
+          <tr><td><strong>الرسالة الجامعية</strong></td><td>اسم الباحث، <strong>عنوان الرسالة</strong> (رسالة ماجستير/دكتوراه غير منشورة)، الجامعة، الكلية، السنة، ص...</td></tr>
+          <tr><td><strong>الآيات القرآنية</strong></td><td>تُكتب بالرسم العثماني بين قوسين مزهرين ﴿...﴾ وتُعزى في المتن: (اسم السورة: رقم الآية).</td></tr>
+          <tr><td><strong>علامات الترقيم</strong></td><td>استخدام الفاصلة العربية (،) لا الإنجليزية (,)، وعدم ترك مسافة قبل علامة الترقيم وتركها بعدها.</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
@@ -736,8 +799,8 @@
 
   <script>
     let currentRole = 'researcher';
-    let wordsBefore = null;
-    let wordsAfter = null;
+    let docDataBefore = null;
+    let docDataAfter = null;
 
     const counterBase = ["https:", "", "api." + "counterapi.dev", "v1", "mizan-babli-iug"].join("/");
 
@@ -781,14 +844,13 @@
     }
 
     function toggleDark() { document.body.classList.toggle('dark'); }
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     function togglePromptPreview() {
       const box = document.getElementById('promptPreview');
       box.style.display = (box.style.display === 'block') ? 'none' : 'block';
     }
-
-    function openWordModal() { document.getElementById('wordModal').style.display = 'flex'; }
-    function closeWordModal() { document.getElementById('wordModal').style.display = 'none'; }
 
     function downloadReportAsWord() {
       const raw = document.getElementById('reportPasteArea').value.trim();
@@ -824,7 +886,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast("تم تحميل تقرير التحكيم بصيغة Word بنجاح!");
-      closeWordModal();
+      closeModal('wordModal');
     }
 
     function updateProgress() {
@@ -861,36 +923,57 @@
       });
     }
 
-    async function extractWordsFromFile(file) {
+    // استخراج النص وتحليل التكرار الداخلي والأخطاء الطباعية
+    async function analyzeFileMetrics(file) {
+      let paragraphs = [];
       if (file.name.toLowerCase().endsWith('.txt')) {
         const text = await file.text();
-        const paras = text.split(/\n+/).filter(p => p.trim().length > 0);
-        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-        return { words, paras: paras.length };
-      }
-
-      if (typeof JSZip !== 'undefined') {
+        paragraphs = text.split(/\n+/).map(p => p.trim()).filter(p => p.length > 0);
+      } else if (typeof JSZip !== 'undefined') {
         const buffer = await file.arrayBuffer();
         const zip = await JSZip.loadAsync(buffer);
         const docXmlFile = zip.file('word/document.xml');
-        if (docXmlFile) {
-          const xmlText = await docXmlFile.async('string');
-          const parser = new DOMParser();
-          const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-          const pNodes = xmlDoc.getElementsByTagName('w:p');
-          let fullText = [];
-          for (let i = 0; i < pNodes.length; i++) {
-            const tNodes = pNodes[i].getElementsByTagName('w:t');
-            let pText = '';
-            for (let j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
-            if (pText.trim().length > 0) fullText.push(pText.trim());
-          }
-          const joined = fullText.join(' ');
-          const words = joined.trim() ? joined.trim().split(/\s+/).length : 0;
-          return { words, paras: fullText.length };
+        if (!docXmlFile) throw new Error("Invalid docx");
+        const xmlText = await docXmlFile.async('string');
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+        const pNodes = xmlDoc.getElementsByTagName('w:p');
+        for (let i = 0; i < pNodes.length; i++) {
+          const tNodes = pNodes[i].getElementsByTagName('w:t');
+          let pText = '';
+          for (let j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
+          if (pText.trim().length > 0) paragraphs.push(pText.trim());
         }
+      } else {
+        throw new Error("Library not ready");
       }
-      throw new Error("Unsupported file");
+
+      const fullText = paragraphs.join(' ');
+      const wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
+      const words = wordsArr.length;
+
+      // حساب التكرار الداخلي للجمل (8 كلمات فأكثر)
+      const sentences = fullText.split(/[.؟!\n]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(s => s.split(' ').length >= 8);
+      const seen = new Set();
+      let dupWords = 0;
+      sentences.forEach(s => {
+        if (seen.has(s)) {
+          dupWords += s.split(' ').length;
+        } else {
+          seen.add(s);
+        }
+      });
+      const dupRate = words > 0 ? Math.min(100, ((dupWords / words) * 100)).toFixed(1) : 0;
+
+      // رصد الفواصل الإنجليزية وسط النص العربي
+      const badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
+      // رصد المسافات المزدوجة
+      const extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
+
+      // توليد بصمة جمل للمقارنة بين ملفين
+      const sentenceSet = new Set(sentences);
+
+      return { words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas, extraSpaces, sentenceSet };
     }
 
     const roleConfigs = {
@@ -907,7 +990,7 @@
         promptNote: "المستخدم هو **الأستاذ المُشرف على الرسالة**؛ لذا ركّز في تقريرك على تقييم نضج العمل العلمي، وتحديد الفجوات المنهجية واللغوية التي يجب توجيه الطالب لإصلاحها قبل تشكيل لجنة المناقشة، مع تقديم حكم واضح حول مدى جاهزية النص للإجازة."
       },
       authority: {
-        desc: "<strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وإصدار تقرير مطابقة رسمي.",
+        desc: "<strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وحساب نسبة التشابه والتعديل.",
         promptNote: "المستخدم هو **الجهة المشرفة على الدراسات العليا (عمادة الدراسات العليا / رئاسة القسم / لجنة المتابعة)**، وسيرفق لك نسختين من الملف (النسخة قبل التحكيم/المناقشة، والنسخة المعدلة بعدها، مع ملاحظات اللجنة إن وُجدت)."
       }
     };
@@ -955,22 +1038,31 @@
     async function processCompareFile(type, file) {
       if (!file) return;
       try {
-        const res = await extractWordsFromFile(file);
+        const res = await analyzeFileMetrics(file);
         if (type === 'before') {
-          wordsBefore = res.words;
+          docDataBefore = res;
           document.getElementById('beforeLabel').textContent = `${file.name} (${res.words.toLocaleString('ar-EG')} كلمة)`;
         } else {
-          wordsAfter = res.words;
+          docDataAfter = res;
           document.getElementById('afterLabel').textContent = `${file.name} (${res.words.toLocaleString('ar-EG')} كلمة)`;
         }
 
-        if (wordsBefore !== null && wordsAfter !== null) {
-          const diff = wordsAfter - wordsBefore;
+        if (docDataBefore && docDataAfter) {
+          const diff = docDataAfter.words - docDataBefore.words;
           const diffSign = diff > 0 ? `+${diff.toLocaleString('ar-EG')}` : diff.toLocaleString('ar-EG');
-          const percent = wordsBefore > 0 ? ((Math.abs(diff) / wordsBefore) * 100).toFixed(1) : 0;
+
+          // حساب نسبة التشابه النصي الحقيقية بين الملفين
+          let common = 0;
+          docDataBefore.sentenceSet.forEach(s => { if (docDataAfter.sentenceSet.has(s)) common++; });
+          const maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
+          const similarityPct = ((common / maxLen) * 100).toFixed(1);
+          const changePct = (100 - parseFloat(similarityPct)).toFixed(1);
+
           const resBox = document.getElementById('compareResult');
           resBox.style.display = 'block';
-          resBox.innerHTML = `<strong>المطابقة الكمية:</strong> قبل (${wordsBefore.toLocaleString('ar-EG')}) | بعد (${wordsAfter.toLocaleString('ar-EG')}) | الفارق: <strong>${diffSign}</strong> كلمة (${percent}%). أرفق النسختين في المنصة للمقارنة العلمية.`;
+          resBox.innerHTML = `<strong>نتيجة المطابقة والتشابه:</strong><br>
+          • نسبة التشابه النصي بين الملفين: <strong>${similarityPct}%</strong> (نسبة التعديل والتغيير الفعلي: <strong>${changePct}%</strong>).<br>
+          • الفارق الكمي: <strong>${diffSign}</strong> كلمة. أرفق النسختين في المنصة لإصدار تقرير المطابقة التفصيلي.`;
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
@@ -981,25 +1073,33 @@
 
     async function processMainFile(file) {
       if (!file) return;
-      document.getElementById('fileNameDisplay').textContent = "جاري الفحص: " + file.name + "...";
+      document.getElementById('fileNameDisplay').textContent = "جاري الفحص الشامل: " + file.name + "...";
 
       try {
-        const res = await extractWordsFromFile(file);
+        const res = await analyzeFileMetrics(file);
         document.getElementById('fileNameDisplay').textContent = "تم فحص: " + file.name;
         const pages = Math.max(1, Math.ceil(res.words / 250));
 
         document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
         document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
         document.getElementById('paraCount').textContent = res.paras.toLocaleString('ar-EG');
+        document.getElementById('dupRate').textContent = res.dupRate + "%";
+        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
+        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
+
+        document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
+        document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
+        document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
         document.getElementById('statsGrid').style.display = 'grid';
 
         const banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
-        if (res.words > 12000) {
-          banner.innerHTML = "⚠️ حجم الملف كبير (" + res.words.toLocaleString('ar-EG') + " كلمة)؛ يُنصح بتقسيمه فصولًا. تذكّر إرفاق الملف يدويًا (📎) بعد فتح المنصة.";
-        } else {
-          banner.innerHTML = "✅ حجم مثالي للتحكيم دفعة واحدة. أرفق الملف يدويًا (📎) بعد فتح Claude أو Gemini.";
-        }
+        let notes = [];
+        if (res.words > 12000) notes.push("⚠️ حجم الملف كبير؛ يُنصح بتقسيمه فصولًا.");
+        if (res.dupRate > 5) notes.push(`⚠️ وُجد تكرار داخلي بنسبة ${res.dupRate}% بين فقرات الملف.`);
+        if (res.badCommas > 0) notes.push(`⚠️ رُصدت (${res.badCommas}) فاصلة إنجليزية (,) بدل العربية (،).`);
+        if (notes.length === 0) notes.push("✅ الملف متوازن وخالٍ من التكرار الداخلي والفواصل الخاطئة.");
+        banner.innerHTML = notes.join(" ") + " <strong>(أرفق الملف 📎 بعد فتح Claude أو Gemini)</strong>.";
       } catch (e) {
         document.getElementById('fileNameDisplay').textContent = file.name;
         showToast("يرجى التأكد أن الملف بصيغة Word (.docx).");
@@ -1032,96 +1132,8 @@ ${roleInstruction}
 
 ### ثانيًا: هيكل «تقرير المطابقة الرسمي» للجهة المشرفة
 نظّم ردك في الأقسام الخمسة التالية بدقة:
-1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100) يشمل: (تنفيذ التعديلات المنهجية – عمق التعديلات العلمية – تطوير المصادر والتوثيق – السلامة اللغوية والترقيم – نسبة الالتزام الكلية).
+1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100).
 2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.
-3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل (مُنفّذ بدقة / منفّذ جزئيًا / لم يُعدّل)].
+3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].
 4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.
-5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).
-
-### قيود صارمة:
-- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.
-- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.`;
-      }
-
-      let docSpecificRules = "";
-      if (docType.includes("خطة بحث")) {
-        docSpecificRules = `
-- **مسار فحص خطة البحث (إلزامي):**
-  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).
-  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟
-  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة.`;
-      } else {
-        docSpecificRules = `
-- **مسار فحص الفصول والرسالة (إلزامي):**
-  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.
-  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث.`;
-      }
-
-      return `أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **${specialty}**، متمرس في مناقشة رسائل الماجستير والدكتوراه وتحكيم الأبحاث المحكّمة في الجامعات العربية.
-
-مهمتك: إجراء تحكيم علمي ومنهجي شامل ودقيق للملف المرفق، وفق المعطيات الآتية:
-- **المسار المنهجي للدراسة:** ${trackText}
-- **نوع الملف المرفوع:** ${docType}
-- **مستوى الصرامة المطلوب:** ${strictness}
-
-### توجيه الدور الأكاديمي:
-${roleInstruction}
-
-### أولًا: معايير التحكيم التخصصية والمنهجية
-1. **البناء المنهجي والهيكلي:**
-   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.
-   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.
-${docSpecificRules}
-
-2. **العمق التخصصي وفق مسار الدراسة (${trackText}):**
-${trackSpecificRules}
-   - **فحص المصادر الأساسية:** التحقق من وجود المصدر الأم أو الكتاب المدروس في قائمة المصادر، والاعتماد على أمهات الكتب الأصيلة قبل المراجع الثانوية.
-   - **منهج التوثيق:** اتساق التوثيق في الحواشي وقائمة المصادر، والتحقق من سلامة الضبط النحوي لأسماء المؤلفين (الرفع لا الجر) واستكمال بيانات النشر.
-
-3. **ضبط النصوص الشرعية والأدبية:**
-   - **القرآن الكريم:** التحقق من رسم الآيات ووضعها بين قوسين مزهرين ﴿ ﴾ وعزوها (السورة: رقم الآية).
-   - **الحديث النبوي:** التحقق من ألفاظ الأحاديث وتخريجها من مصادرها الأصلية مع بيان درجتها عند الحاجة.
-   - **الشعر والأمثال:** التحقق من صحة نسبة الأبيات وضبطها وعزوها إلى دواوينها.
-
-4. **السلامة اللغوية والأسلوبية وعلامات الترقيم:**
-   - رصد الأخطاء النحوية والصرفية والإملائية (خاصة همزتي القطع والوصل والتاء المربوطة والألف اللينة).
-   - **فحص علامات الترقيم والطباعة:** رصد استخدام الفاصلة الإنجليزية (,) بدل العربية (،) أو علامات التنصيص غير المنضبطة، ونقد الركاكة والحشو وضعف الربط.
-
-### ثانيًا: هيكل تقرير التحكيم المطلوب
-نظّم ردك في الأقسام الخمسة التالية بدقة:
-1. **بطاقة التقييم الموجزة:** ملخص عام للقيمة العلمية + جدول درجات تقديري من 100 يشمل: (أصالة الفكرة ومنهجيتها – العمق العلمي والتحليل – جودة المصادر والتوثيق – السلامة اللغوية والترقيم – التقييم العام).
-2. **أبرز مواطن القوة:** نقاط محددة تبرز الجوانب المتميزة في عمل الباحث.
-3. **مصفوفة الملاحظات التفصيلية:** جدول يضم الأعمدة: [المحور | موضع الملاحظة أو الصفحة | وصف الخلل العلمي أو اللغوي | المقترح التطويري أو التصويب].
-4. **أسئلة المناقشة المتوقعة:** صياغة 5 إلى 7 أسئلة نقدية عميقة ومباشرة.
-5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات وحكم الجاهزية (مع إتاحة تحميل التقرير في ملف Word .docx منسق إن أمكن).
-
-### قيود صارمة:
-- إذا لم تجد ملفًا مرفقًا مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق ملف البحث (Word أو PDF) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ التحكيم فورًا.
-- استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.
-- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.`;
-    }
-
-    function updatePrompt() {
-      document.getElementById('promptPreview').textContent = generatePromptText();
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-    }
-
-    function copyPrompt() {
-      const text = generatePromptText();
-      incrementReviewCounter();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("تم نسخ أمر التحكيم بنجاح!");
-      });
-    }
-
-    function openClaudeDirect() {
-      const text = generatePromptText();
-      incrementReviewCounter();
-      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-      showToast
+5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إ
