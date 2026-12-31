@@ -569,7 +569,6 @@
   </header>
 
   <main class="dashboard">
-    <!-- العمود الأيمن: محرك التحكيم بالمسارات التخصصية -->
     <div>
       <div class="card">
         <div class="section-title">
@@ -667,7 +666,6 @@
       </div>
     </div>
 
-    <!-- العمود الأيسر: الفاحص الشامل + قائمة الجاهزية -->
     <div>
       <div class="card">
         <div class="section-title">٢. الفاحص الأولي الشامل (الحجم + التكرار + الترقيم)</div>
@@ -733,7 +731,6 @@
     </div>
   </section>
 
-  <!-- نافذة تصدير التقرير إلى Word -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-box">
       <div class="section-title">
@@ -750,7 +747,6 @@
     </div>
   </div>
 
-  <!-- نافذة مولّد المستخلص الأكاديمي -->
   <div class="modal-backdrop" id="abstractModal">
     <div class="modal-box">
       <div class="section-title">
@@ -767,7 +763,6 @@
     </div>
   </div>
 
-  <!-- نافذة دليل الباحث السريع -->
   <div class="modal-backdrop" id="guideModal">
     <div class="modal-box">
       <div class="section-title">
@@ -801,95 +796,6 @@
     let docDataAfter = null;
 
     const counterBase = ["https:", "", "api." + "counterapi.dev", "v1", "mizan-babli-iug"].join("/");
-
-    async function initCounters() {
-      try {
-        const vRes = await fetch(counterBase + "/visits/up");
-        const vData = await vRes.json();
-        const visits = vData.count || 1;
-        localStorage.setItem('mizan_visits', visits);
-        document.getElementById('visitCounter').textContent = visits.toLocaleString('ar-EG');
-      } catch (e) {
-        let localV = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
-        localStorage.setItem('mizan_visits', localV);
-        document.getElementById('visitCounter').textContent = localV.toLocaleString('ar-EG');
-      }
-
-      try {
-        const rRes = await fetch(counterBase + "/reviews");
-        const rData = await rRes.json();
-        const reviews = rData.count || 0;
-        localStorage.setItem('mizan_reviews', reviews);
-        document.getElementById('reviewCounter').textContent = reviews.toLocaleString('ar-EG');
-      } catch (e) {
-        let localR = parseInt(localStorage.getItem('mizan_reviews') || '0');
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
-    }
-
-    async function incrementReviewCounter() {
-      try {
-        const rRes = await fetch(counterBase + "/reviews/up");
-        const rData = await rRes.json();
-        if (rData.count) {
-          document.getElementById('reviewCounter').textContent = rData.count.toLocaleString('ar-EG');
-        }
-      } catch (e) {
-        let localR = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
-        localStorage.setItem('mizan_reviews', localR);
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
-    }
-
-    function toggleDark() { document.body.classList.toggle('dark'); }
-    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-    function togglePromptPreview() {
-      const box = document.getElementById('promptPreview');
-      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
-    }
-
-    function downloadReportAsWord() {
-      const raw = document.getElementById('reportPasteArea').value.trim();
-      if (!raw) {
-        showToast("يرجى لصق نص التقرير أولًا قبل التحميل.");
-        return;
-      }
-      const formattedHtml = raw
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/^### (.*$)/gim, '<h3 style="color:#143628; margin-top:14px;">$1</h3>')
-        .replace(/^## (.*$)/gim, '<h2 style="color:#143628; border-bottom:1px solid #c59b27; padding-bottom:4px; margin-top:18px;">$1</h2>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br>');
-
-      const docContent = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير التحكيم العلمي - ميزان</title></head>' +
-        '<body style="font-family: Traditional Arabic, Segoe UI, Arial, sans-serif; direction: rtl; text-align: right; line-height: 1.8; padding: 20px;">' +
-        '<div style="border-bottom: 2px solid #143628; padding-bottom: 10px; margin-bottom: 20px; text-align: center;">' +
-        '<h1 style="color: #143628; margin: 0; font-size: 22pt;">مِيزَان التحكيم العلمي</h1>' +
-        '<p style="color: #555; margin: 4px 0 0; font-size: 12pt;">إعداد وتصميم: د. باسم عبد الرحمن البابلي — أستاذ مشارك في النحو والصرف (الجامعة الإسلامية بغزة)</p>' +
-        '</div><div style="font-size: 14pt;">' + formattedHtml + '</div></body></html>';
-
-      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'تقرير_التحكيم_العلمي_ميزان.doc';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("تم تحميل تقرير التحكيم بصيغة Word بنجاح!");
-      closeModal('wordModal');
-    }
-
-    function updateProgress() {
-      const checks = document.querySelectorAll('.ready-chk');
-      const checked = document.querySelectorAll('.ready-chk:checked').length;
-      const pct = Math.round((checked / checks.length) * 100);
-      document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('readinessPercent').textContent = pct + '%';
-    }
 
     function setupDragAndDrop(zoneId, onFileDrop) {
       const zone = document.getElementById(zoneId);
@@ -964,6 +870,138 @@
       return { words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas, extraSpaces, sentenceSet };
     }
 
+    async function processMainFile(file) {
+      if (!file) return;
+      document.getElementById('fileNameDisplay').textContent = "جاري الفحص الشامل: " + file.name + "...";
+
+      try {
+        const res = await analyzeFileMetrics(file);
+        document.getElementById('fileNameDisplay').textContent = "تم فحص: " + file.name;
+        const pages = Math.max(1, Math.ceil(res.words / 250));
+
+        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
+        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
+        document.getElementById('dupRate').textContent = res.dupRate + "%";
+        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
+        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
+
+        document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
+        document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
+        document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
+        document.getElementById('statsGrid').style.display = 'grid';
+
+        const banner = document.getElementById('adviceBanner');
+        banner.style.display = 'block';
+        let notes = [];
+        if (res.words > 12000) notes.push("⚠️ حجم الملف كبير؛ يُنصح بتقسيمه فصولًا.");
+        if (res.dupRate > 5) notes.push("⚠️ وُجد تكرار داخلي بنسبة " + res.dupRate + "% بين فقرات الملف.");
+        if (res.badCommas > 0) notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة إنجليزية (,) بدل العربية (،).");
+        if (notes.length === 0) notes.push("✅ الملف متوازن وخالٍ من التكرار الداخلي والفواصل الخاطئة.");
+        banner.innerHTML = notes.join(" ") + " <strong>(أرفق الملف 📎 بعد فتح Claude أو Gemini)</strong>.";
+      } catch (e) {
+        document.getElementById('fileNameDisplay').textContent = file.name;
+        showToast("يرجى التأكد أن الملف بصيغة Word (.docx).");
+      }
+    }
+
+    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
+
+    async function processCompareFile(type, file) {
+      if (!file) return;
+      try {
+        const res = await analyzeFileMetrics(file);
+        if (type === 'before') {
+          docDataBefore = res;
+          document.getElementById('beforeLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+        } else {
+          docDataAfter = res;
+          document.getElementById('afterLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+        }
+
+        if (docDataBefore && docDataAfter) {
+          const diff = docDataAfter.words - docDataBefore.words;
+          const diffSign = diff > 0 ? "+" + diff.toLocaleString('ar-EG') : diff.toLocaleString('ar-EG');
+
+          let common = 0;
+          docDataBefore.sentenceSet.forEach(s => { if (docDataAfter.sentenceSet.has(s)) common++; });
+          const maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
+          const similarityPct = ((common / maxLen) * 100).toFixed(1);
+          const changePct = (100 - parseFloat(similarityPct)).toFixed(1);
+
+          const resBox = document.getElementById('compareResult');
+          resBox.style.display = 'block';
+          resBox.innerHTML = "<strong>نتيجة المطابقة والتشابه:</strong><br>" +
+            "• نسبة التشابه النصي بين الملفين: <strong>" + similarityPct + "%</strong> (نسبة التعديل والتغيير الفعلي: <strong>" + changePct + "%</strong>).<br>" +
+            "• الفارق الكمي: <strong>" + diffSign + "</strong> كلمة. أرفق النسختين في المنصة لإصدار تقرير المطابقة التفصيلي.";
+        }
+      } catch (e) {
+        showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
+      }
+    }
+
+    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
+
+    setupDragAndDrop('mainDropZone', file => processMainFile(file));
+    setupDragAndDrop('beforeDropZone', file => processCompareFile('before', file));
+    setupDragAndDrop('afterDropZone', file => processCompareFile('after', file));
+
+    function toggleDark() { document.body.classList.toggle('dark'); }
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function togglePromptPreview() {
+      const box = document.getElementById('promptPreview');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll('.ready-chk');
+      const checked = document.querySelectorAll('.ready-chk:checked').length;
+      const pct = Math.round((checked / checks.length) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('readinessPercent').textContent = pct + '%';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function downloadReportAsWord() {
+      const raw = document.getElementById('reportPasteArea').value.trim();
+      if (!raw) {
+        showToast("يرجى لصق نص التقرير أولًا قبل التحميل.");
+        return;
+      }
+      const formattedHtml = raw
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/^### (.*$)/gim, '<h3 style="color:#143628; margin-top:14px;">$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2 style="color:#143628; border-bottom:1px solid #c59b27; padding-bottom:4px; margin-top:18px;">$1</h2>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+
+      const docContent = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير التحكيم العلمي - ميزان</title></head>' +
+        '<body style="font-family: Traditional Arabic, Segoe UI, Arial, sans-serif; direction: rtl; text-align: right; line-height: 1.8; padding: 20px;">' +
+        '<div style="border-bottom: 2px solid #143628; padding-bottom: 10px; margin-bottom: 20px; text-align: center;">' +
+        '<h1 style="color: #143628; margin: 0; font-size: 22pt;">مِيزَان التحكيم العلمي</h1>' +
+        '<p style="color: #555; margin: 4px 0 0; font-size: 12pt;">إعداد وتصميم: د. باسم عبد الرحمن البابلي — أستاذ مشارك في النحو والصرف (الجامعة الإسلامية بغزة)</p>' +
+        '</div><div style="font-size: 14pt;">' + formattedHtml + '</div></body></html>';
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'تقرير_التحكيم_العلمي_ميزان.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل تقرير التحكيم بصيغة Word بنجاح!");
+      closeModal('wordModal');
+    }
+
     const roleConfigs = {
       researcher: {
         desc: "<strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.",
@@ -1029,77 +1067,6 @@
       updatePrompt();
     }
 
-    async function processCompareFile(type, file) {
-      if (!file) return;
-      try {
-        const res = await analyzeFileMetrics(file);
-        if (type === 'before') {
-          docDataBefore = res;
-          document.getElementById('beforeLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
-        } else {
-          docDataAfter = res;
-          document.getElementById('afterLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
-        }
-
-        if (docDataBefore && docDataAfter) {
-          const diff = docDataAfter.words - docDataBefore.words;
-          const diffSign = diff > 0 ? "+" + diff.toLocaleString('ar-EG') : diff.toLocaleString('ar-EG');
-
-          let common = 0;
-          docDataBefore.sentenceSet.forEach(s => { if (docDataAfter.sentenceSet.has(s)) common++; });
-          const maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
-          const similarityPct = ((common / maxLen) * 100).toFixed(1);
-          const changePct = (100 - parseFloat(similarityPct)).toFixed(1);
-
-          const resBox = document.getElementById('compareResult');
-          resBox.style.display = 'block';
-          resBox.innerHTML = "<strong>نتيجة المطابقة والتشابه:</strong><br>" +
-            "• نسبة التشابه النصي بين الملفين: <strong>" + similarityPct + "%</strong> (نسبة التعديل والتغيير الفعلي: <strong>" + changePct + "%</strong>).<br>" +
-            "• الفارق الكمي: <strong>" + diffSign + "</strong> كلمة. أرفق النسختين في المنصة لإصدار تقرير المطابقة التفصيلي.";
-        }
-      } catch (e) {
-        showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
-      }
-    }
-
-    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
-
-    async function processMainFile(file) {
-      if (!file) return;
-      document.getElementById('fileNameDisplay').textContent = "جاري الفحص الشامل: " + file.name + "...";
-
-      try {
-        const res = await analyzeFileMetrics(file);
-        document.getElementById('fileNameDisplay').textContent = "تم فحص: " + file.name;
-        const pages = Math.max(1, Math.ceil(res.words / 250));
-
-        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
-        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
-        document.getElementById('dupRate').textContent = res.dupRate + "%";
-        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
-        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
-
-        document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
-        document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
-        document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
-        document.getElementById('statsGrid').style.display = 'grid';
-
-        const banner = document.getElementById('adviceBanner');
-        banner.style.display = 'block';
-        let notes = [];
-        if (res.words > 12000) notes.push("⚠️ حجم الملف كبير؛ يُنصح بتقسيمه فصولًا.");
-        if (res.dupRate > 5) notes.push("⚠️ وُجد تكرار داخلي بنسبة " + res.dupRate + "% بين فقرات الملف.");
-        if (res.badCommas > 0) notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة إنجليزية (,) بدل العربية (،).");
-        if (notes.length === 0) notes.push("✅ الملف متوازن وخالٍ من التكرار الداخلي والفواصل الخاطئة.");
-        banner.innerHTML = notes.join(" ") + " <strong>(أرفق الملف 📎 بعد فتح Claude أو Gemini)</strong>.";
-      } catch (e) {
-        document.getElementById('fileNameDisplay').textContent = file.name;
-        showToast("يرجى التأكد أن الملف بصيغة Word (.docx).");
-      }
-    }
-
-    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
-
     function generatePromptText() {
       const specialty = document.getElementById('specialty').value;
       const trackKey = document.getElementById('studyTrack').value;
@@ -1148,4 +1115,29 @@
       } else {
         docSpecificRules = [
           "- **مسار فحص الفصول والرسالة (إلزامي):**",
-          "  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط الم
+          "  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.",
+          "  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث."
+        ].join("\n");
+      }
+
+      return [
+        "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **" + specialty + "**، متمرس في مناقشة رسائل الماجستير والدكتوراه وتحكيم الأبحاث المحكّمة في الجامعات العربية.",
+        "",
+        "مهمتك: إجراء تحكيم علمي ومنهجي شامل ودقيق للملف المرفق، وفق المعطيات الآتية:",
+        "- **المسار المنهجي للدراسة:** " + trackText,
+        "- **نوع الملف المرفوع:** " + docType,
+        "- **مستوى الصرامة المطلوب:** " + strictness,
+        "",
+        "### توجيه الدور الأكاديمي:",
+        roleInstruction,
+        "",
+        "### أولًا: معايير التحكيم التخصصية والمنهجية",
+        "1. **البناء المنهجي والهيكلي:**",
+        "   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.",
+        "   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.",
+        docSpecificRules,
+        "",
+        "2. **العمق التخصصي وفق مسار الدراسة (" + trackText + "):**",
+        trackSpecificRules,
+        "   - **فحص المصادر الأساسية:** التحقق من وجود المصدر الأم أو الكتاب المدروس في قائمة المصادر، والاعتماد على أمهات الكتب الأصيلة قبل المراجع الثانوية.",
+        "   -
