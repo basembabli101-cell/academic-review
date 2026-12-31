@@ -12,467 +12,89 @@
     })();
   </script>
   <style>
-    :root {
-      --primary: #143628;
-      --primary-light: #22543d;
-      --accent: #c59b27;
-      --bg: #f7f4ee;
-      --card: rgba(255, 255, 255, 0.96);
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5dec9;
-      --soft-green: #ecfdf5;
-    }
-
+    :root { --primary: #143628; --primary-light: #22543d; --accent: #c59b27; --bg: #f7f4ee; --card: rgba(255,255,255,0.96); --text: #1f2937; --muted: #6b7280; --border: #e5dec9; --soft-green: #ecfdf5; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f7f4ee;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(20, 54, 40, 0.07) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.1) 0px, transparent 50%),
-        repeating-linear-gradient(45deg, rgba(20, 54, 40, 0.025) 0px, rgba(20, 54, 40, 0.025) 1px, transparent 1px, transparent 14px),
-        repeating-linear-gradient(-45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 1px, transparent 1px, transparent 14px);
-      color: var(--text);
-      line-height: 1.52;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --soft-green: #064e3b;
-      background-color: #0f172a;
-      background-image: none;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
-      padding: 0.9rem 1.4rem;
-      border-bottom: 3px solid var(--accent);
-      box-shadow: 0 4px 20px rgba(20, 54, 40, 0.15);
-    }
-
-    .header-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.7rem;
-    }
-
+    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background-color: #f7f4ee; background-image: radial-gradient(at 0% 0%, rgba(20,54,40,0.07) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(197,155,39,0.1) 0px, transparent 50%), repeating-linear-gradient(45deg, rgba(20,54,40,0.025) 0px, rgba(20,54,40,0.025) 1px, transparent 1px, transparent 14px), repeating-linear-gradient(-45deg, rgba(197,155,39,0.03) 0px, rgba(197,155,39,0.03) 1px, transparent 1px, transparent 14px); color: var(--text); line-height: 1.52; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; --soft-green: #064e3b; background-color: #0f172a; background-image: none; }
+    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 0.9rem 1.4rem; border-bottom: 3px solid var(--accent); box-shadow: 0 4px 20px rgba(20,54,40,0.15); }
+    .header-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
     .brand h1 { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
     .brand p { font-size: 0.83rem; opacity: 0.9; }
     .top-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .live-counters { display: flex; flex-direction: column; gap: 0.3rem; }
-
-    .counter-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      padding: 0.2rem 0.7rem;
-      border-radius: 8px;
-      min-width: 124px;
-    }
-
+    .counter-pill { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; background: rgba(0,0,0,0.22); border: 1px solid rgba(253,230,138,0.35); padding: 0.2rem 0.7rem; border-radius: 8px; min-width: 124px; }
     .counter-pill .c-num { font-size: 0.94rem; font-weight: 800; color: #fde68a; line-height: 1.2; }
     .counter-pill .c-lbl { font-size: 0.74rem; opacity: 0.92; }
-
-    .author-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(253, 230, 138, 0.3);
-      padding: 0.45rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.83rem;
-    }
-
+    .author-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(253,230,138,0.3); padding: 0.45rem 0.85rem; border-radius: 12px; font-size: 0.83rem; }
     .author-info strong { color: #fde68a; font-size: 0.88rem; }
     .author-info span { display: block; font-size: 0.76rem; opacity: 0.9; }
-
-    .mini-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.28rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s;
-      font-family: inherit;
-    }
-
-    .mini-btn:hover { background: rgba(255, 255, 255, 0.3); }
-
-    .dashboard {
-      max-width: 1260px;
-      margin: 0.95rem auto;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: 1.48fr 1fr;
-      gap: 1rem;
-      align-items: start;
-    }
-
+    .mini-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 0.28rem 0.65rem; border-radius: 8px; font-size: 0.79rem; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
+    .mini-btn:hover { background: rgba(255,255,255,0.3); }
+    .dashboard { max-width: 1260px; margin: 0.95rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1.48fr 1fr; gap: 1rem; align-items: start; }
     @media (max-width: 920px) { .dashboard { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(20, 54, 40, 0.05);
-      padding: 1.15rem;
-      border: 1px solid var(--border);
-      border-top: 3px solid rgba(197, 155, 39, 0.45);
-      margin-bottom: 0.9rem;
-    }
-
-    .section-title {
-      font-size: 1.03rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
+    .card { background: var(--card); border-radius: 14px; box-shadow: 0 6px 20px rgba(20,54,40,0.05); padding: 1.15rem; border: 1px solid var(--border); border-top: 3px solid rgba(197,155,39,0.45); margin-bottom: 0.9rem; }
+    .section-title { font-size: 1.03rem; font-weight: 800; color: var(--primary); margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
     body.dark .section-title { color: #6ee7b7; }
-
-    .role-selector {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.45rem;
-      margin-bottom: 0.65rem;
-    }
-
+    .role-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; margin-bottom: 0.65rem; }
     @media (max-width: 600px) { .role-selector { grid-template-columns: repeat(2, 1fr); } }
-
-    .role-btn {
-      padding: 0.52rem 0.35rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: rgba(247, 244, 238, 0.65);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-
+    .role-btn { padding: 0.52rem 0.35rem; border: 1.5px solid var(--border); border-radius: 10px; background: rgba(247,244,238,0.65); font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text); cursor: pointer; text-align: center; }
     body.dark .role-btn { background: var(--bg); }
-
-    .role-btn.active {
-      background: var(--soft-green);
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(20, 54, 40, 0.1);
-    }
-
+    .role-btn.active { background: var(--soft-green); border-color: var(--primary); color: var(--primary); box-shadow: 0 2px 8px rgba(20,54,40,0.1); }
     body.dark .role-btn.active { color: #a7f3d0; border-color: #10b981; }
-
-    .role-desc {
-      background: var(--soft-green);
-      border-right: 3px solid var(--primary);
-      padding: 0.45rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: var(--primary);
-      margin-bottom: 0.8rem;
-    }
-
+    .role-desc { background: var(--soft-green); border-right: 3px solid var(--primary); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: var(--primary); margin-bottom: 0.8rem; }
     body.dark .role-desc { color: #d1fae5; border-color: #10b981; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.8rem;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-bottom: 0.8rem; }
     @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
-
     label { display: block; font-weight: 700; margin-bottom: 0.22rem; font-size: 0.82rem; }
-
-    select, input[type="text"], textarea {
-      width: 100%;
-      padding: 0.5rem 0.72rem;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.87rem;
-      background-color: var(--card);
-      color: var(--text);
-    }
-
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .actions-3 {
-      display: grid;
-      grid-template-columns: 1.1fr 1.1fr 0.9fr;
-      gap: 0.55rem;
-      margin-bottom: 0.6rem;
-    }
-
+    select, input[type="text"], textarea { width: 100%; padding: 0.5rem 0.72rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.87rem; background-color: var(--card); color: var(--text); }
+    .actions-3 { display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap: 0.55rem; margin-bottom: 0.6rem; }
     @media (max-width: 720px) { .actions-3 { grid-template-columns: 1fr; } }
-
-    .btn {
-      padding: 0.68rem 0.75rem;
-      border: none;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn { padding: 0.68rem 0.75rem; border: none; border-radius: 9px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+    .btn:hover { opacity: 0.92; }
     .btn-claude { background-color: #d97757; color: #fff; }
     .btn-gemini { background-color: #1a73e8; color: #fff; }
     .btn-plag { background-color: #7c3aed; color: #fff; }
     .btn-primary { background-color: var(--primary); color: #fff; }
     .btn-whatsapp { background-color: #16a34a; color: #fff; }
-
-    .note-box {
-      font-size: 0.79rem;
-      color: var(--muted);
-      background: rgba(247, 244, 238, 0.75);
-      padding: 0.45rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 0.6rem;
-    }
-
+    .note-box { font-size: 0.79rem; color: var(--muted); background: rgba(247,244,238,0.75); padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 0.6rem; }
     body.dark .note-box { background: var(--bg); }
-
-    .toggle-prompt-btn {
-      background: none;
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      width: 100%;
-      padding: 0.38rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.81rem;
-      cursor: pointer;
-    }
-
-    .prompt-preview {
-      display: none;
-      margin-top: 0.55rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-size: 0.81rem;
-      max-height: 165px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
-
-    .upload-box {
-      border: 2px dashed #b0a695;
-      border-radius: 10px;
-      padding: 0.8rem;
-      text-align: center;
-      background: rgba(247, 244, 238, 0.65);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.85rem;
-    }
-
+    .toggle-prompt-btn { background: none; border: 1px dashed var(--border); color: var(--muted); width: 100%; padding: 0.38rem; border-radius: 8px; font-family: inherit; font-size: 0.81rem; cursor: pointer; }
+    .prompt-preview { display: none; margin-top: 0.55rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-size: 0.81rem; max-height: 165px; overflow-y: auto; white-space: pre-wrap; }
+    .upload-box { border: 2px dashed #b0a695; border-radius: 10px; padding: 0.8rem; text-align: center; background: rgba(247,244,238,0.65); cursor: pointer; font-size: 0.85rem; }
     body.dark .upload-box { background: var(--bg); border-color: #475569; }
     .upload-box:hover, .upload-box.dragover { border-color: var(--primary); background: var(--soft-green); }
-
-    .stats-grid-5 {
-      display: none;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.4rem;
-      margin-top: 0.6rem;
-    }
-
+    .stats-grid-5 { display: none; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-top: 0.6rem; }
     @media (max-width: 550px) { .stats-grid-5 { grid-template-columns: repeat(3, 1fr); } }
-
-    .stat-item {
-      background: var(--soft-green);
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 0.42rem 0.25rem;
-      text-align: center;
-    }
-
+    .stat-item { background: var(--soft-green); border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.42rem 0.25rem; text-align: center; }
     .stat-item.warn { background: #fef2f2; border-color: #fecaca; }
     .stat-item.warn .stat-num { color: #dc2626; }
-
     .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
     body.dark .stat-num { color: #6ee7b7; }
     .stat-label { font-size: 0.7rem; color: var(--muted); line-height: 1.2; }
-
-    .advice-banner {
-      display: none;
-      margin-top: 0.5rem;
-      padding: 0.48rem 0.65rem;
-      border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.79rem;
-    }
-
-    .compare-panel {
-      display: none;
-      background: rgba(247, 244, 238, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-
+    .advice-banner { display: none; margin-top: 0.5rem; padding: 0.48rem 0.65rem; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 0.79rem; }
+    .compare-panel { display: none; background: rgba(247,244,238,0.75); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.8rem; }
     body.dark .compare-panel { background: var(--bg); }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
-      margin-top: 0.4rem;
-    }
-
-    .mini-upload {
-      border: 1.5px dashed #b0a695;
-      border-radius: 8px;
-      padding: 0.5rem;
-      text-align: center;
-      background: var(--card);
-      cursor: pointer;
-      font-size: 0.79rem;
-    }
-
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.4rem; }
+    .mini-upload { border: 1.5px dashed #b0a695; border-radius: 8px; padding: 0.5rem; text-align: center; background: var(--card); cursor: pointer; font-size: 0.79rem; }
     .mini-upload.dragover { border-color: var(--primary); background: var(--soft-green); }
-
-    .compare-result {
-      display: none;
-      margin-top: 0.5rem;
-      padding: 0.5rem;
-      background: var(--soft-green);
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-
-    .progress-wrap {
-      background: var(--bg);
-      height: 7px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 0.6rem;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s;
-    }
-
+    .compare-result { display: none; margin-top: 0.5rem; padding: 0.5rem; background: var(--soft-green); border-radius: 6px; font-size: 0.8rem; }
+    .progress-wrap { background: var(--bg); height: 7px; border-radius: 999px; overflow: hidden; margin-bottom: 0.6rem; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
     .checklist-grid { display: grid; grid-template-columns: 1fr; gap: 0.36rem; }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 0.48rem;
-      background: rgba(247, 244, 238, 0.65);
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.81rem;
-    }
-
+    .check-item { display: flex; align-items: center; gap: 0.48rem; background: rgba(247,244,238,0.65); padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-size: 0.81rem; }
     body.dark .check-item { background: var(--bg); }
     .check-item input { accent-color: var(--primary); width: 14px; height: 14px; }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 14px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 1.4rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
-
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 14px; max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 1.4rem; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
     .guide-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.84rem; }
     .guide-table th, .guide-table td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: right; }
     .guide-table th { background: var(--soft-green); color: var(--primary); }
-
     .feedback-bar { max-width: 1260px; margin: 0 auto 1rem; padding: 0 1rem; }
     .feedback-flex { display: grid; grid-template-columns: 1fr 2fr auto; gap: 0.6rem; align-items: center; }
     @media (max-width: 800px) { .feedback-flex { grid-template-columns: 1fr; } }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 0.7rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-      z-index: 1001;
-    }
-
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 0.7rem 1.4rem; border-radius: 999px; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 1001; }
     .toast.show { opacity: 1; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.81rem;
-      padding: 0.8rem;
-      border-top: 2px solid rgba(197, 155, 39, 0.35);
-      background: var(--card);
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.81rem; padding: 0.8rem; border-top: 2px solid rgba(197,155,39,0.35); background: var(--card); }
   </style>
 </head>
 <body>
@@ -483,24 +105,15 @@
         <h1>⚖️ مِيزَان التحكيم العلمي</h1>
         <p>منصة ذكية لتحكيم الرسائل العلمية، وفحص المتشابهات والتعديلات في اللغة العربية والدراسات الإسلامية</p>
       </div>
-
       <div class="top-tools">
         <button class="mini-btn" onclick="openModal('abstractModal')">📝 مولّد المستخلص</button>
         <button class="mini-btn" onclick="openModal('guideModal')">📖 دليل الباحث</button>
         <button class="mini-btn" onclick="openModal('wordModal')">📄 تصدير Word</button>
       </div>
-
       <div class="live-counters">
-        <div class="counter-pill">
-          <span class="c-lbl">طلب تحكيم</span>
-          <span class="c-num" id="reviewCounter">0</span>
-        </div>
-        <div class="counter-pill">
-          <span class="c-lbl">زيارة</span>
-          <span class="c-num" id="visitCounter">1</span>
-        </div>
+        <div class="counter-pill"><span class="c-lbl">طلب تحكيم</span><span class="c-num" id="reviewCounter">0</span></div>
+        <div class="counter-pill"><span class="c-lbl">زيارة</span><span class="c-num" id="visitCounter">1</span></div>
       </div>
-
       <div class="author-bar">
         <div class="author-info">
           <strong>د. باسم عبد الرحمن البابلي</strong>
@@ -527,9 +140,7 @@
           <button type="button" class="role-btn" id="role-supervisor" onclick="setRole('supervisor')">👨‍🏫 مُشرف علمي</button>
           <button type="button" class="role-btn" id="role-authority" onclick="setRole('authority')">🏛️ الجهة المشرفة</button>
         </div>
-        <div id="roleDesc" class="role-desc">
-          <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.
-        </div>
+        <div id="roleDesc" class="role-desc"><strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.</div>
 
         <div id="comparePanel" class="compare-panel">
           <strong style="font-size:0.84rem;">📊 مطابقة التشابه والتعديلات (قبل وبعد / بين ملفين):</strong>
@@ -561,7 +172,6 @@
               <option value="الدراسات الإسلامية (العقيدة والفكر الإسلامي)">الدراسات الإسلامية (العقيدة والفكر الإسلامي)</option>
             </select>
           </div>
-
           <div>
             <label for="studyTrack">المسار المنهجي للدراسة</label>
             <select id="studyTrack" onchange="updatePrompt()">
@@ -585,7 +195,6 @@
               <option value="رسالة علمية كاملة أو بحث محكّم">رسالة كاملة / بحث محكّم</option>
             </select>
           </div>
-
           <div>
             <label for="strictness">مستوى صرامة التحكيم</label>
             <select id="strictness" onchange="updatePrompt()">
@@ -621,35 +230,17 @@
         </div>
 
         <div id="statsGrid" class="stats-grid-5">
-          <div class="stat-item">
-            <div class="stat-num" id="wordCount">0</div>
-            <div class="stat-label">كلمة</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="pageCount">0</div>
-            <div class="stat-label">صفحة</div>
-          </div>
-          <div class="stat-item" id="dupBox">
-            <div class="stat-num" id="dupRate">0%</div>
-            <div class="stat-label">تكرار داخلي</div>
-          </div>
-          <div class="stat-item" id="commaBox">
-            <div class="stat-num" id="badCommas">0</div>
-            <div class="stat-label">فاصلة (,)</div>
-          </div>
-          <div class="stat-item" id="spaceBox">
-            <div class="stat-num" id="extraSpaces">0</div>
-            <div class="stat-label">مسافة زائدة</div>
-          </div>
+          <div class="stat-item"><div class="stat-num" id="wordCount">0</div><div class="stat-label">كلمة</div></div>
+          <div class="stat-item"><div class="stat-num" id="pageCount">0</div><div class="stat-label">صفحة</div></div>
+          <div class="stat-item" id="dupBox"><div class="stat-num" id="dupRate">0%</div><div class="stat-label">تكرار داخلي</div></div>
+          <div class="stat-item" id="commaBox"><div class="stat-num" id="badCommas">0</div><div class="stat-label">فاصلة (,)</div></div>
+          <div class="stat-item" id="spaceBox"><div class="stat-num" id="extraSpaces">0</div><div class="stat-label">مسافة زائدة</div></div>
         </div>
         <div id="adviceBanner" class="advice-banner"></div>
       </div>
 
       <div class="card">
-        <div class="section-title">
-          <span>٣. مقياس الجاهزية الذاتي</span>
-          <span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span>
-        </div>
+        <div class="section-title"><span>٣. مقياس الجاهزية الذاتي</span><span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span></div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
         <div class="checklist-grid">
           <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان.</span></label>
@@ -678,29 +269,17 @@
 
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-box">
-      <div class="section-title">
-        <span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('wordModal')">✖ إغلاق</button>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">
-        انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:
-      </p>
+      <div class="section-title"><span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span><button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('wordModal')">✖ إغلاق</button></div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:</p>
       <textarea id="reportPasteArea" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
-      <div style="margin-top:0.8rem;">
-        <button class="btn btn-primary" style="width:100%;" onclick="downloadReportAsWord()">⬇️ تحميل ملف Word الآن</button>
-      </div>
+      <div style="margin-top:0.8rem;"><button class="btn btn-primary" style="width:100%;" onclick="downloadReportAsWord()">⬇️ تحميل ملف Word الآن</button></div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="abstractModal">
     <div class="modal-box">
-      <div class="section-title">
-        <span>📝 مولّد المستخلص الأكاديمي (عربي / إنجليزي)</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('abstractModal')">✖ إغلاق</button>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">
-        تُجهّز هذه الأداة أمرًا احترافيًا لاستخلاص <strong>المستخلص العربي (Abstract)</strong> وترجمته ترجمة أكاديمية رصينة إلى الإنجليزية مع <strong>الكلمات المفتاحية (Keywords)</strong> فور إرفاق ملف رسالتك:
-      </p>
+      <div class="section-title"><span>📝 مولّد المستخلص الأكاديمي (عربي / إنجليزي)</span><button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('abstractModal')">✖ إغلاق</button></div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">تُجهّز هذه الأداة أمرًا احترافيًا لاستخلاص <strong>المستخلص العربي (Abstract)</strong> وترجمته ترجمة أكاديمية رصينة إلى الإنجليزية مع <strong>الكلمات المفتاحية (Keywords)</strong> فور إرفاق ملف رسالتك:</p>
       <div class="actions-3" style="grid-template-columns: 1fr 1fr;">
         <button class="btn btn-claude" onclick="launchAbstractTool('claude')">🚀 افتح Claude لتوليد المستخلص</button>
         <button class="btn btn-gemini" onclick="launchAbstractTool('gemini')">✨ نسخ الأمر لـ Gemini</button>
@@ -710,14 +289,9 @@
 
   <div class="modal-backdrop" id="guideModal">
     <div class="modal-box">
-      <div class="section-title">
-        <span>📖 دليل الباحث السريع للتوثيق والضبط اللغوي</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('guideModal')">✖ إغلاق</button>
-      </div>
+      <div class="section-title"><span>📖 دليل الباحث السريع للتوثيق والضبط اللغوي</span><button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('guideModal')">✖ إغلاق</button></div>
       <table class="guide-table">
-        <thead>
-          <tr><th>نوع المصدر / القاعدة</th><th>الصيغة الأكاديمية الصحيحة</th></tr>
-        </thead>
+        <thead><tr><th>نوع المصدر / القاعدة</th><th>الصيغة الأكاديمية الصحيحة</th></tr></thead>
         <tbody>
           <tr><td><strong>الكتاب المطبوع (أول مرة)</strong></td><td>اسم المؤلف بالرفع، <strong>عنوان الكتاب</strong>، تحقيق: فلان، دار النشر، المدينة، الطبعة، السنة، الجزء/الصفحة.</td></tr>
           <tr><td><strong>المخطوط</strong></td><td>اسم المؤلف، <strong>عنوان المخطوط</strong>، اسم المكتبة، رقم الحفظ، الورقة (أ أو ب).</td></tr>
@@ -729,13 +303,20 @@
     </div>
   </div>
 
-  <footer>
-    <strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026
-  </footer>
-
+  <footer><strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026</footer>
   <div id="toast" class="toast">تم النسخ بنجاح!</div>
 
-  <!-- قوالب النصوص المخفية المحمية من التفاف الأسطر -->
+  <!-- قوالب النصوص المخفية المحمية بالكامل -->
+  <textarea id="desc-researcher" style="display:none"><strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.</textarea>
+  <textarea id="desc-examiner" style="display:none"><strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي» مع تكثيف النقد وأرقام الصفحات.</textarea>
+  <textarea id="desc-supervisor" style="display:none"><strong>وضع المُشرف العلمي:</strong> يركز على مراجعة البناء الهيكلي وتحديد المواضع التي تحتاج إعادة صياغة قبل الإجازة.</textarea>
+  <textarea id="desc-authority" style="display:none"><strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وحساب نسبة التشابه والتعديل.</textarea>
+
+  <textarea id="note-researcher" style="display:none">المستخدم هو **الباحث (مُعدّ الدراسة)**؛ لذا اجعل خطابك موجّهًا إليه بأسلوب أكاديمي توجيهي دقيق يساعده على تلافي الأخطاء، وتقوية الحجج العلمية، والاستعداد للدفاع عن رسالته أمام لجنة المناقشة.</textarea>
+  <textarea id="note-examiner" style="display:none">المستخدم هو **عضو لجنة المناقشة والحكم (مُحكّم علمي)**؛ لذا صُغ التقرير بلغة «تقرير المناقشة الرسمي» الجاهز للاعتماد في مجالس الدراسات العليا، مع التركيز على المسائل الجدلية، والثغرات المنهجية الدقيقة، وتزويد المناقش بأسئلة نقدية عميقة مدعومة بأرقام الصفحات أو المواضع.</textarea>
+  <textarea id="note-supervisor" style="display:none">المستخدم هو **الأستاذ المُشرف على الرسالة**؛ لذا ركّز في تقريرك على تقييم نضج العمل العلمي، وتحديد الفجوات المنهجية واللغوية التي يجب توجيه الطالب لإصلاحها قبل تشكيل لجنة المناقشة، مع تقديم حكم واضح حول مدى جاهزية النص للإجازة.</textarea>
+  <textarea id="note-authority" style="display:none">المستخدم هو **الجهة المشرفة على الدراسات العليا (عمادة الدراسات العليا / رئاسة القسم / لجنة المتابعة)**، وسيرفق لك نسختين من الملف (النسخة قبل التحكيم/المناقشة، والنسخة المعدلة بعدها، مع ملاحظات اللجنة إن وُجدت).</textarea>
+
   <textarea id="tpl-general" style="display:none">- **معايير المسار النظري التحليلي:**
   1. التمييز الواضح بين «السرد والجمع المجرد» وبين «التحليل، والموازنة، وإبراز شخصية الباحث العلمية» في خواتم المباحث.
   2. فحص الأمانة العلمية: التفريق بين النقل الحرفي (بين علامتي تنصيص) وبين إعادة الصياغة، وتجنب الاعتماد على المراجع الوسيطة عند توفر المصادر الأصيلة.</textarea>
@@ -857,18 +438,10 @@
       var zone = document.getElementById(zoneId);
       if (!zone) return;
       ['dragenter', 'dragover'].forEach(function(ev) {
-        zone.addEventListener(ev, function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.add('dragover');
-        });
+        zone.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.add('dragover'); });
       });
       ['dragleave', 'drop'].forEach(function(ev) {
-        zone.addEventListener(ev, function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.remove('dragover');
-        });
+        zone.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.remove('dragover'); });
       });
       zone.addEventListener('drop', function(e) {
         var files = e.dataTransfer.files;
@@ -880,9 +453,7 @@
       var paragraphs = [];
       if (file.name.toLowerCase().endsWith('.txt')) {
         var text = await file.text();
-        paragraphs = text.split(/\n+/)
-          .map(function(p) { return p.trim(); })
-          .filter(function(p) { return p.length > 0; });
+        paragraphs = text.split(/\n+/).map(function(p) { return p.trim(); }).filter(function(p) { return p.length > 0; });
       } else if (typeof JSZip !== 'undefined') {
         var buffer = await file.arrayBuffer();
         var zip = await JSZip.loadAsync(buffer);
@@ -895,9 +466,7 @@
         for (var i = 0; i < pNodes.length; i++) {
           var tNodes = pNodes[i].getElementsByTagName('w:t');
           var pText = '';
-          for (var j = 0; j < tNodes.length; j++) {
-            pText += tNodes[j].textContent;
-          }
+          for (var j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
           if (pText.trim().length > 0) paragraphs.push(pText.trim());
         }
       } else {
@@ -907,35 +476,17 @@
       var fullText = paragraphs.join(' ');
       var wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
       var words = wordsArr.length;
-
-      var sentences = fullText.split(/[.؟!\n]+/)
-        .map(function(s) { return s.trim().replace(/\s+/g, ' '); })
-        .filter(function(s) { return s.split(' ').length >= 8; });
-
+      var sentences = fullText.split(/[.؟!\n]+/).map(function(s) { return s.trim().replace(/\s+/g, ' '); }).filter(function(s) { return s.split(' ').length >= 8; });
       var seen = new Set();
       var dupWords = 0;
       sentences.forEach(function(s) {
-        if (seen.has(s)) {
-          dupWords += s.split(' ').length;
-        } else {
-          seen.add(s);
-        }
+        if (seen.has(s)) dupWords += s.split(' ').length;
+        else seen.add(s);
       });
-
-      var dupRate = words > 0
-        ? Math.min(100, ((dupWords / words) * 100)).toFixed(1)
-        : 0;
+      var dupRate = words > 0 ? Math.min(100, ((dupWords / words) * 100)).toFixed(1) : 0;
       var badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
       var extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
-
-      return {
-        words: words,
-        paras: paragraphs.length,
-        dupRate: parseFloat(dupRate),
-        badCommas: badCommas,
-        extraSpaces: extraSpaces,
-        sentenceSet: new Set(sentences)
-      };
+      return { words: words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas: badCommas, extraSpaces: extraSpaces, sentenceSet: new Set(sentences) };
     }
 
     async function processMainFile(file) {
@@ -946,17 +497,11 @@
         var res = await analyzeFileMetrics(file);
         disp.textContent = "تم فحص: " + file.name;
         var pages = Math.max(1, Math.ceil(res.words / 250));
-
-        document.getElementById('wordCount').textContent =
-          res.words.toLocaleString('ar-EG');
-        document.getElementById('pageCount').textContent =
-          pages.toLocaleString('ar-EG');
+        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
+        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
         document.getElementById('dupRate').textContent = res.dupRate + "%";
-        document.getElementById('badCommas').textContent =
-          res.badCommas.toLocaleString('ar-EG');
-        document.getElementById('extraSpaces').textContent =
-          res.extraSpaces.toLocaleString('ar-EG');
-
+        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
+        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
         document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
         document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
         document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
@@ -976,9 +521,7 @@
       }
     }
 
-    function analyzeDocx(event) {
-      processMainFile(event.target.files[0]);
-    }
+    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
 
     async function processCompareFile(type, file) {
       if (!file) return;
@@ -986,56 +529,33 @@
         var res = await analyzeFileMetrics(file);
         if (type === 'before') {
           docDataBefore = res;
-          document.getElementById('beforeLabel').textContent =
-            file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+          document.getElementById('beforeLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
         } else {
           docDataAfter = res;
-          document.getElementById('afterLabel').textContent =
-            file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+          document.getElementById('afterLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
         }
-
         if (docDataBefore && docDataAfter) {
           var diff = docDataAfter.words - docDataBefore.words;
-          var diffSign = diff > 0
-            ? "+" + diff.toLocaleString('ar-EG')
-            : diff.toLocaleString('ar-EG');
-
+          var diffSign = diff > 0 ? "+" + diff.toLocaleString('ar-EG') : diff.toLocaleString('ar-EG');
           var common = 0;
-          docDataBefore.sentenceSet.forEach(function(s) {
-            if (docDataAfter.sentenceSet.has(s)) common++;
-          });
-          var maxLen = Math.max(
-            docDataBefore.sentenceSet.size,
-            docDataAfter.sentenceSet.size,
-            1
-          );
+          docDataBefore.sentenceSet.forEach(function(s) { if (docDataAfter.sentenceSet.has(s)) common++; });
+          var maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
           var simPct = ((common / maxLen) * 100).toFixed(1);
           var chgPct = (100 - parseFloat(simPct)).toFixed(1);
-
           var resBox = document.getElementById('compareResult');
           resBox.style.display = 'block';
-          resBox.innerHTML =
-            "<strong>نتيجة المطابقة:</strong> نسبة التشابه <strong>" +
-            simPct + "%</strong> | التعديل الفعلي <strong>" +
-            chgPct + "%</strong> | الفارق: <strong>" + diffSign + "</strong> كلمة.";
+          resBox.innerHTML = "<strong>نتيجة المطابقة:</strong> نسبة التشابه <strong>" + simPct + "%</strong> | التعديل الفعلي <strong>" + chgPct + "%</strong> | الفارق: <strong>" + diffSign + "</strong> كلمة.";
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
       }
     }
 
-    function compareFiles(type, event) {
-      processCompareFile(type, event.target.files[0]);
-    }
-
+    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
     function toggleDark() { document.body.classList.toggle('dark'); }
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-    function togglePromptPreview() {
-      var box = document.getElementById('promptPreview');
-      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
-    }
+    function togglePromptPreview() { var b = document.getElementById('promptPreview'); b.style.display = (b.style.display === 'block') ? 'none' : 'block'; }
 
     function updateProgress() {
       var checks = document.querySelectorAll('.ready-chk');
@@ -1046,31 +566,17 @@
     }
 
     function showToast(msg) {
-      var toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(function() { toast.classList.remove('show'); }, 3500);
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 3500);
     }
 
     function downloadReportAsWord() {
       var raw = document.getElementById('reportPasteArea').value.trim();
-      if (!raw) {
-        showToast("يرجى لصق نص التقرير أولًا.");
-        return;
-      }
-      var htmlBody = raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br>');
-
-      var doc = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head>' +
-        '<body style="font-family:Traditional Arabic,Arial;direction:rtl;text-align:right;line-height:1.8;">' +
-        '<h1 style="color:#143628;text-align:center;">مِيزَان التحكيم العلمي</h1>' +
-        '<p style="text-align:center;">د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p><hr>' +
-        '<div style="font-size:14pt;">' + htmlBody + '</div></body></html>';
-
+      if (!raw) { showToast("يرجى لصق نص التقرير أولًا."); return; }
+      var htmlBody = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      var doc = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head><body style="font-family:Traditional Arabic,Arial;direction:rtl;text-align:right;line-height:1.8;"><h1 style="color:#143628;text-align:center;">مِيزَان التحكيم العلمي</h1><p style="text-align:center;">د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p><hr><div style="font-size:14pt;">' + htmlBody + '</div></body></html>';
       var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -1084,11 +590,29 @@
       closeModal('wordModal');
     }
 
-    var roleConfigs = {
-      researcher: {
-        desc: "<strong>وضع الباحث:</strong> يركز التقرير على كشف الثغرات وتصويبها وتدريبك على أسئلة المناقشة.",
-        note: "المستخدم هو **الباحث**؛ وجّه الخطاب إليه بأسلوب أكاديمي توجيهي لتلافي الأخطاء وتقوية الحجج."
-      },
-      examiner: {
-        desc: "<strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي».",
-        note: "
+    function setRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(function(btn) { btn.classList.remove('active'); });
+      document.getElementById('role-' + role).classList.add('active');
+      document.getElementById('roleDesc').innerHTML = document.getElementById('desc-' + role).value;
+      document.getElementById('comparePanel').style.display = (role === 'authority') ? 'block' : 'none';
+      updatePrompt();
+    }
+
+    function generatePromptText() {
+      var specialty = document.getElementById('specialty').value;
+      var trackKey = document.getElementById('studyTrack').value;
+      var trackEl = document.getElementById('studyTrack');
+      var trackText = trackEl.options[trackEl.selectedIndex].text;
+      var docType = document.getElementById('docType').value;
+      var strictness = document.getElementById('strictness').value;
+      var roleNote = document.getElementById('note-' + currentRole).value;
+      var trackRules = document.getElementById('tpl-' + trackKey).value;
+
+      if (currentRole === 'authority') {
+        var authBody = document.getElementById('tpl-authority').value;
+        return "أنت محكم علمي معتمد في تخصص: **" + specialty + "**.\n" + roleNote + "\nنوع الملف: **" + docType + "** | التدقيق: **" + strictness + "**.\n\n" + authBody;
+      }
+      var docRules = docType.includes("خطة بحث") ? document.getElementById('tpl-plan').value : document.getElementById('tpl-chapter').value;
+var mainBody = document.getElementById('tpl-main-body').value.replace("{{DOC_RULES}}", docRules).replace("{{TRACK}}", trackText).replace("{{TRACK_RULES}}", trackRules);
+
