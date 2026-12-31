@@ -599,7 +599,7 @@
       updatePrompt();
     }
 
-    function generatePromptText() {
+     function generatePromptText() {
       var specialty = document.getElementById('specialty').value;
       var trackKey = document.getElementById('studyTrack').value;
       var trackEl = document.getElementById('studyTrack');
@@ -611,9 +611,147 @@
 
       if (currentRole === 'authority') {
         var authBody = document.getElementById('tpl-authority').value;
-        return "أنت محكم علمي معتمد في تخصص: **" + specialty + "**.\n" + roleNote + "\nنوع الملف: **" + docType + "** | التدقيق: **" + strictness + "**.\n\n" + authBody;
+        return "أنت محكم علمي معتمد في: **" + specialty + "**.\n" +
+          roleNote + "\nالملف: **" + docType + "** | التدقيق: **" +
+          strictness + "**.\n\n" + authBody;
       }
-      var docRules = docType.includes("خطة بحث") ? document.getElementById('tpl-plan').value : document.getElementById('tpl-chapter').value;
-var mainBody = document.getElementById('tpl-main-body').value.replace("{{DOC_RULES}}", docRules).replace("{{TRACK}}", trackText).replace("{{TRACK_RULES}}", trackRules);
 
-}
+      var docRules = docType.includes("خطة بحث")
+        ? document.getElementById('tpl-plan').value
+        : document.getElementById('tpl-chapter').value;
+
+      var t1 = "{" + "{DOC_RULES}" + "}";
+      var t2 = "{" + "{TRACK}" + "}";
+      var t3 = "{" + "{TRACK_RULES}" + "}";
+
+      var mainBody = document.getElementById('tpl-main-body').value
+        .replace(t1, docRules)
+        .replace(t2, trackText)
+        .replace(t3, trackRules);
+
+      return "أنت بروفيسور ومحكم علمي خبير في: **" + specialty + "**.\n" +
+        "المسار: " + trackText + " | الملف: " + docType +
+        " | الصرامة: " + strictness + ".\n" +
+        roleNote + "\n\n" + mainBody;
+    }
+
+    function openPlagiarismCheck() {
+      var specialty = document.getElementById('specialty').value;
+      var plagBody = document.getElementById('tpl-plag').value;
+      var p = "أنت خبير فحص الأمانة العلمية في: **" + specialty + "**.\n\n" + plagBody;
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(p).catch(function() {});
+      showToast("جاري فتح Claude لفحص الاستلال... أرفق ملفك (📎).");
+      window.open(uClaude + "?q=" + encodeURIComponent(p), '_blank', 'noopener');
+    }
+
+    function launchAbstractTool(platform) {
+      var specialty = document.getElementById('specialty').value;
+      var absBody = document.getElementById('tpl-abstract').value;
+      var p = "أنت أستاذ أكاديمي في **" + specialty + "**.\n" + absBody;
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(p).catch(function() {});
+      closeModal('abstractModal');
+      if (platform === 'claude') {
+        showToast("جاري فتح Claude... أرفق ملفك (📎).");
+        window.open(uClaude + "?q=" + encodeURIComponent(p), '_blank', 'noopener');
+      } else {
+        showToast("تم النسخ! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
+        window.open(uGemini, '_blank', 'noopener');
+      }
+    }
+
+    function updatePrompt() {
+      document.getElementById('promptPreview').textContent = generatePromptText();
+    }
+
+    function copyPrompt() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("تم نسخ أمر التحكيم بنجاح!");
+      });
+    }
+
+    function openClaudeDirect() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function() {});
+      showToast("جاري فتح Claude... أرفق ملفك (📎) ثم أرسل.");
+      window.open(uClaude + "?q=" + encodeURIComponent(text), '_blank', 'noopener');
+    }
+
+    function openGeminiDirect() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function() {});
+      showToast("تم نسخ الأمر! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
+      window.open(uGemini, '_blank', 'noopener');
+    }
+
+    function openWhatsAppDirect(e) {
+      e.preventDefault();
+      window.open(uWa, '_blank', 'noopener');
+    }
+
+    function sendFeedback(type) {
+      var name = document.getElementById('visitorName').value.trim() || "باحث";
+      var msg = document.getElementById('visitorMsg').value.trim();
+      if (!msg) { showToast("يرجى كتابة ملاحظتك أولًا."); return; }
+      var full = "مقترح حول أداة ميزان:\nالمرسل: " + name + "\nالمحتوى: " + msg;
+      if (type === 'whatsapp') {
+        window.open(uWa + "?text=" + encodeURIComponent(full), '_blank', 'noopener');
+      } else {
+        window.location.href = "mailto:basem_babli@hotmail.com" +
+          encodeURIComponent("مقترح لأداة ميزان") + "&body=" + encodeURIComponent(full);
+      }
+    }
+
+    async function initCounters() {
+      try {
+        var vRes = await fetch(counterBase + "/visits/up");
+        var vData = await vRes.json();
+        var visits = vData.count || 1;
+        localStorage.setItem('mizan_visits', visits);
+        document.getElementById('visitCounter').textContent = visits.toLocaleString('ar-EG');
+      } catch (e) {
+        var localV = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
+        localStorage.setItem('mizan_visits', localV);
+        document.getElementById('visitCounter').textContent = localV.toLocaleString('ar-EG');
+      }
+      try {
+        var rRes = await fetch(counterBase + "/reviews");
+        var rData = await rRes.json();
+        var reviews = rData.count || 0;
+        localStorage.setItem('mizan_reviews', reviews);
+        document.getElementById('reviewCounter').textContent = reviews.toLocaleString('ar-EG');
+      } catch (e) {
+        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0');
+        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
+      }
+    }
+
+    async function incrementReviewCounter() {
+      try {
+        var rRes = await fetch(counterBase + "/reviews/up");
+        var rData = await rRes.json();
+        if (rData.count) {
+          document.getElementById('reviewCounter').textContent = rData.count.toLocaleString('ar-EG');
+        }
+      } catch (e) {
+        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
+        localStorage.setItem('mizan_reviews', localR);
+        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
+      }
+    }
+
+    setupDragAndDrop('mainDropZone', function(file) { processMainFile(file); });
+    setupDragAndDrop('beforeDropZone', function(file) { processCompareFile('before', file); });
+    setupDragAndDrop('afterDropZone', function(file) { processCompareFile('after', file); });
+
+    updatePrompt();
+    initCounters();
+  </script>
+</body>
+</html>
+
