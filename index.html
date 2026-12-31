@@ -498,21 +498,59 @@
       throw new Error("document.xml not found");
     }
 
+    async function extractDocxXmlBuiltin(buffer) {
+      var view = new DataView(buffer);
+      var bytes = new Uint8Array(buffer);
+      var eocd = -1;
+      for (var i = bytes.length - 22; i >= 0; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error("Invalid zip");
+      var pos = view.getUint32(eocd + 16, true);
+      var total = view.getUint16(eocd + 10, true);
+      var dec = new TextDecoder("utf-8");
+
+      for (var e = 0; e < total; e++) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        var method = view.getUint16(pos + 10, true);
+        var cSize = view.getUint32(pos + 20, true);
+        var nLen = view.getUint16(pos + 28, true);
+        var exLen = view.getUint16(pos + 30, true);
+        var cmLen = view.getUint16(pos + 32, true);
+        var lOff = view.getUint32(pos + 42, true);
+        var name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nLen));
+
+        if (name === "word/document.xml") {
+          var lN = view.getUint16(lOff + 26, true);
+          var lE = view.getUint16(lOff + 28, true);
+          var start = lOff + 30 + lN + lE;
+          var data = bytes.subarray(start, start + cSize);
+          if (method === 0) return dec.decode(data);
+          var ds = new DecompressionStream("deflate-raw");
+          var w = ds.writable.getWriter();
+          w.write(data);
+          w.close();
+          return await new Response(ds.readable).text();
+        }
+        pos += 46 + nLen + exLen + cmLen;
+      }
+      throw new Error("No document.xml");
+    }
+
     async function analyzeFileMetrics(file) {
       var paragraphs = [];
-      var nameLower = file.name.toLowerCase();
+      var lower = file.name.toLowerCase();
 
-      if (nameLower.endsWith('.txt')) {
-        var text = await file.text();
-        paragraphs = text.split(/\n+/)
+      if (lower.endsWith('.txt')) {
+        var txt = await file.text();
+        paragraphs = txt.split(/\n+/)
           .map(function(p) { return p.trim(); })
           .filter(function(p) { return p.length > 0; });
-      } else if (nameLower.endsWith('.docx')) {
-        var buffer = await file.arrayBuffer();
-        var xmlText = await extractDocxXmlBuiltin(buffer);
-        var parser = new DOMParser();
-        var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-        var pNodes = xmlDoc.getElementsByTagName('w:p');
+      } else if (lower.endsWith('.docx')) {
+        var buf = await file.arrayBuffer();
+        var xml = await extractDocxXmlBuiltin(buf);
+        var doc = new DOMParser().parseFromString(xml, 'application/xml');
+        var pNodes = doc.getElementsByTagName('w:p');
         for (var i = 0; i < pNodes.length; i++) {
           var tNodes = pNodes[i].getElementsByTagName('w:t');
           var pText = '';
@@ -522,40 +560,35 @@
           if (pText.trim().length > 0) paragraphs.push(pText.trim());
         }
       } else {
-        throw new Error("يرجى رفع ملف بصيغة (.docx) أو (.txt).");
+        throw new Error("Unsupported format");
       }
 
-      var fullText = paragraphs.join(' ');
-      var wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
-      var words = wordsArr.length;
-
-      var sentences = fullText.split(/[.؟!\n]+/)
+      var full = paragraphs.join(' ');
+      var words = full.trim() ? full.trim().split(/\s+/).length : 0;
+      var sents = full.split(/[.؟!\n]+/)
         .map(function(s) { return s.trim().replace(/\s+/g, ' '); })
         .filter(function(s) { return s.split(' ').length >= 8; });
 
       var seen = new Set();
-      var dupWords = 0;
-      sentences.forEach(function(s) {
-        if (seen.has(s)) {
-          dupWords += s.split(' ').length;
-        } else {
-          seen.add(s);
-        }
+      var dupW = 0;
+      sents.forEach(function(s) {
+        if (seen.has(s)) dupW += s.split(' ').length;
+        else seen.add(s);
       });
 
       var dupRate = words > 0
-        ? Math.min(100, ((dupWords / words) * 100)).toFixed(1)
+        ? Math.min(100, ((dupW / words) * 100)).toFixed(1)
         : 0;
-      var badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
-      var extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
+      var commas = (full.match(/[\u0600-\u06FF]\s*,/g) || []).length;
+      var spaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
 
       return {
         words: words,
         paras: paragraphs.length,
         dupRate: parseFloat(dupRate),
-        badCommas: badCommas,
-        extraSpaces: extraSpaces,
-        sentenceSet: new Set(sentences)
+        badCommas: commas,
+        extraSpaces: spaces,
+        sentenceSet: new Set(sents)
       };
     }
 
@@ -567,16 +600,11 @@
         var res = await analyzeFileMetrics(file);
         disp.textContent = "تم فحص: " + file.name;
         var pages = Math.max(1, Math.ceil(res.words / 250));
-        document.getElementById('wordCount').textContent =
-          res.words.toLocaleString('ar-EG');
-        document.getElementById('pageCount').textContent =
-          pages.toLocaleString('ar-EG');
+        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
+        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
         document.getElementById('dupRate').textContent = res.dupRate + "%";
-        document.getElementById('badCommas').textContent =
-          res.badCommas.toLocaleString('ar-EG');
-        document.getElementById('extraSpaces').textContent =
-          res.extraSpaces.toLocaleString('ar-EG');
-
+        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
+        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
         document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
         document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
         document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
@@ -596,9 +624,7 @@
       }
     }
 
-    function analyzeDocx(event) {
-      processMainFile(event.target.files[0]);
-    }
+    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
 
     async function processCompareFile(type, file) {
       if (!file) return;
@@ -606,44 +632,31 @@
         var res = await analyzeFileMetrics(file);
         if (type === 'before') {
           docDataBefore = res;
-          document.getElementById('beforeLabel').textContent =
-            file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+          document.getElementById('beforeLabel').textContent = file.name + " (" + res.words + " كلمة)";
         } else {
           docDataAfter = res;
-          document.getElementById('afterLabel').textContent =
-            file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
+          document.getElementById('afterLabel').textContent = file.name + " (" + res.words + " كلمة)";
         }
         if (docDataBefore && docDataAfter) {
           var diff = docDataAfter.words - docDataBefore.words;
-          var diffSign = diff > 0
-            ? "+" + diff.toLocaleString('ar-EG')
-            : diff.toLocaleString('ar-EG');
+          var sign = diff > 0 ? "+" + diff : diff;
           var common = 0;
           docDataBefore.sentenceSet.forEach(function(s) {
             if (docDataAfter.sentenceSet.has(s)) common++;
           });
-          var maxLen = Math.max(
-            docDataBefore.sentenceSet.size,
-            docDataAfter.sentenceSet.size,
-            1
-          );
-          var simPct = ((common / maxLen) * 100).toFixed(1);
-          var chgPct = (100 - parseFloat(simPct)).toFixed(1);
-          var resBox = document.getElementById('compareResult');
-          resBox.style.display = 'block';
-          resBox.innerHTML =
-            "<strong>نتيجة المطابقة:</strong> نسبة التشابه <strong>" +
-            simPct + "%</strong> | التعديل الفعلي <strong>" +
-            chgPct + "%</strong> | الفارق: <strong>" + diffSign + "</strong> كلمة.";
+          var maxL = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
+          var sim = ((common / maxL) * 100).toFixed(1);
+          var chg = (100 - parseFloat(sim)).toFixed(1);
+          var box = document.getElementById('compareResult');
+          box.style.display = 'block';
+          box.innerHTML = "<strong>نتيجة المطابقة:</strong> التشابه <strong>" + sim + "%</strong> | التعديل <strong>" + chg + "%</strong> | الفارق: <strong>" + sign + "</strong> كلمة.";
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
       }
     }
 
-    function compareFiles(type, event) {
-      processCompareFile(type, event.target.files[0]);
-    }
+    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
 
     function toggleDark() { document.body.classList.toggle('dark'); }
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
