@@ -432,7 +432,7 @@
     var uClaude = ["https:", "", "claude.ai", "new"].join("/");
     var uGemini = ["https:", "", "google.com", "app"].join("/");
     var uWa = ["https:", "", "wa.me", "970598996030"].join("/");
-    var counterBase = ["https:", "", "api.counterapi.dev", "v1", "mizan-babli-iug"].join("/");
+var counterBase = ["https:", "", "api.countapi.xyz"].join("/");
 
     function setupDragAndDrop(zoneId, onFileDrop) {
       var zone = document.getElementById(zoneId);
@@ -708,41 +708,48 @@
     }
 
     async function initCounters() {
+      var localV = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
+      localStorage.setItem('mizan_visits', localV);
+      document.getElementById('visitCounter').textContent = localV.toLocaleString('ar-EG');
+
+      var localR = parseInt(localStorage.getItem('mizan_reviews') || '0');
+      document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
+
       try {
-        var vRes = await fetch(counterBase + "/visits/up");
-        var vData = await vRes.json();
-        var visits = vData.count || 1;
-        localStorage.setItem('mizan_visits', visits);
-        document.getElementById('visitCounter').textContent = visits.toLocaleString('ar-EG');
-      } catch (e) {
-        var localV = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
-        localStorage.setItem('mizan_visits', localV);
-        document.getElementById('visitCounter').textContent = localV.toLocaleString('ar-EG');
-      }
+        var vRes = await fetch(counterBase + "/hit/mizan-babli-iug/visits");
+        if (vRes.ok) {
+          var vData = await vRes.json();
+          if (vData.value) {
+            document.getElementById('visitCounter').textContent = vData.value.toLocaleString('ar-EG');
+          }
+        }
+      } catch (e) {}
+
       try {
-        var rRes = await fetch(counterBase + "/reviews");
-        var rData = await rRes.json();
-        var reviews = rData.count || 0;
-        localStorage.setItem('mizan_reviews', reviews);
-        document.getElementById('reviewCounter').textContent = reviews.toLocaleString('ar-EG');
-      } catch (e) {
-        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0');
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
+        var rRes = await fetch(counterBase + "/get/mizan-babli-iug/reviews");
+        if (rRes.ok) {
+          var rData = await rRes.json();
+          if (typeof rData.value === 'number') {
+            document.getElementById('reviewCounter').textContent = rData.value.toLocaleString('ar-EG');
+          }
+        }
+      } catch (e) {}
     }
 
     async function incrementReviewCounter() {
+      var localR = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
+      localStorage.setItem('mizan_reviews', localR);
+      document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
+
       try {
-        var rRes = await fetch(counterBase + "/reviews/up");
-        var rData = await rRes.json();
-        if (rData.count) {
-          document.getElementById('reviewCounter').textContent = rData.count.toLocaleString('ar-EG');
+        var rRes = await fetch(counterBase + "/hit/mizan-babli-iug/reviews");
+        if (rRes.ok) {
+          var rData = await rRes.json();
+          if (rData.value) {
+            document.getElementById('reviewCounter').textContent = rData.value.toLocaleString('ar-EG');
+          }
         }
-      } catch (e) {
-        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
-        localStorage.setItem('mizan_reviews', localR);
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
+      } catch (e) {}
     }
 
     setupDragAndDrop('mainDropZone', function(file) { processMainFile(file); });
