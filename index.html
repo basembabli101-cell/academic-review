@@ -847,7 +847,11 @@
     var currentRole = 'researcher';
     var docDataBefore = null;
     var docDataAfter = null;
-    var counterBase = "https://counterapi.dev";
+
+    var uClaude = ["https:", "", "claude.ai", "new"].join("/");
+    var uGemini = ["https:", "", "google.com", "app"].join("/");
+    var uWa = ["https:", "", "wa.me", "970598996030"].join("/");
+    var counterBase = ["https:", "", "api.counterapi.dev", "v1", "mizan-babli-iug"].join("/");
 
     function setupDragAndDrop(zoneId, onFileDrop) {
       var zone = document.getElementById(zoneId);
@@ -1087,109 +1091,4 @@
       },
       examiner: {
         desc: "<strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي».",
-        note: "المستخدم هو **عضو لجنة المناقشة**؛ صُغ التقرير بلغة رسمية لمجالس الدراسات العليا مع أسئلة نقدية."
-      },
-      supervisor: {
-        desc: "<strong>وضع المُشرف العلمي:</strong> يركز على مراجعة البناء الهيكلي وتحديد مواضع التعديل قبل الإجازة.",
-        note: "المستخدم هو **المُشرف على الرسالة**؛ ركّز على نضج العمل العلمي والفجوات التي يجب إصلاحها."
-      },
-      authority: {
-        desc: "<strong>وضع الجهة المشرفة:</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وإصدار تقرير مطابقة.",
-        note: "المستخدم هو **الجهة المشرفة**؛ قارن بين النسختين المرفقتين (قبل وبعد التعديل) بدقة."
-      }
-    };
-
-    function setRole(role) {
-      currentRole = role;
-      document.querySelectorAll('.role-btn').forEach(function(btn) {
-        btn.classList.remove('active');
-      });
-      document.getElementById('role-' + role).classList.add('active');
-      document.getElementById('roleDesc').innerHTML = roleConfigs[role].desc;
-      document.getElementById('comparePanel').style.display =
-        (role === 'authority') ? 'block' : 'none';
-      updatePrompt();
-    }
-
-    function generatePromptText() {
-      var specialty = document.getElementById('specialty').value;
-      var trackKey = document.getElementById('studyTrack').value;
-      var trackEl = document.getElementById('studyTrack');
-      var trackText = trackEl.options[trackEl.selectedIndex].text;
-      var docType = document.getElementById('docType').value;
-      var strictness = document.getElementById('strictness').value;
-      var roleNote = roleConfigs[currentRole].note;
-      var trackRules = document.getElementById('tpl-' + trackKey).value;
-
-      if (currentRole === 'authority') {
-        var authBody = document.getElementById('tpl-authority').value;
-        return "أنت محكم علمي معتمد في تخصص: **" + specialty + "**.\n" +
-          roleNote + "\nنوع الملف: **" + docType + "** | التدقيق: **" + strictness + "**.\n\n" +
-          authBody;
-      }
-
-      var docRules = docType.includes("خطة بحث")
-        ? document.getElementById('tpl-plan').value
-        : document.getElementById('tpl-chapter').value;
-
-      var mainBody = document.getElementById('tpl-main-body').value
-        .replace("{{DOC_RULES}}", docRules)
-        .replace("{{TRACK}}", trackText)
-        .replace("{{TRACK_RULES}}", trackRules);
-
-      return "أنت بروفيسور ومحكم علمي خبير في تخصص: **" + specialty + "**.\n" +
-        "المسار: " + trackText + " | الملف: " + docType + " | الصرامة: " + strictness + ".\n" +
-        roleNote + "\n\n" + mainBody;
-    }
-
-var counterBase = ["https:", "", "api.counterapi.dev", "v1", "mizan-babli-iug"].join("/");
-
-    async function initCounters() {
-      try {
-        var vRes = await fetch(counterBase + "/visits/up");
-        var vData = await vRes.json();
-        var visits = vData.count || 1;
-        localStorage.setItem('mizan_visits', visits);
-        document.getElementById('visitCounter').textContent = visits.toLocaleString('ar-EG');
-      } catch (e) {
-        var localV = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
-        localStorage.setItem('mizan_visits', localV);
-        document.getElementById('visitCounter').textContent = localV.toLocaleString('ar-EG');
-      }
-
-      try {
-        var rRes = await fetch(counterBase + "/reviews");
-        var rData = await rRes.json();
-        var reviews = rData.count || 0;
-        localStorage.setItem('mizan_reviews', reviews);
-        document.getElementById('reviewCounter').textContent = reviews.toLocaleString('ar-EG');
-      } catch (e) {
-        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0');
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
-    }
-
-    async function incrementReviewCounter() {
-      try {
-        var rRes = await fetch(counterBase + "/reviews/up");
-        var rData = await rRes.json();
-        if (rData.count) {
-          document.getElementById('reviewCounter').textContent = rData.count.toLocaleString('ar-EG');
-        }
-      } catch (e) {
-        var localR = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
-        localStorage.setItem('mizan_reviews', localR);
-        document.getElementById('reviewCounter').textContent = localR.toLocaleString('ar-EG');
-      }
-    }
-
-    setupDragAndDrop('mainDropZone', function(file) { processMainFile(file); });
-    setupDragAndDrop('beforeDropZone', function(file) { processCompareFile('before', file); });
-    setupDragAndDrop('afterDropZone', function(file) { processCompareFile('after', file); });
-
-    updatePrompt();
-    initCounters();
-  </script>
-</body>
-</html>
-
+        note: "
