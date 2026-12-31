@@ -100,6 +100,7 @@
         <p>منصة ذكية لتحكيم الرسائل العلمية، وفحص المتشابهات والتعديلات في اللغة العربية والدراسات الإسلامية</p>
       </div>
       <div class="top-tools">
+        <button class="mini-btn" onclick="openSadeedDirect()">✍️ تدقيق سَدِيد</button>
         <button class="mini-btn" onclick="openModal('abstractModal')">📝 مولّد المستخلص</button>
         <button class="mini-btn" onclick="openModal('guideModal')">📖 دليل الباحث</button>
         <button class="mini-btn" onclick="openModal('wordModal')">📄 تصدير Word</button>
@@ -237,13 +238,14 @@
         <div class="section-title"><span>٣. مقياس الجاهزية الذاتي</span><span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span></div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
         <div class="checklist-grid">
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>إدراج المصدر الأم للرسالة في مقدمة المصادر.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وضبط الهمزات.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-problem" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان. <small id="badge-problem" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-gap" onchange="updateProgress()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة. <small id="badge-gap" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-sources" onchange="updateProgress()"><span>إدراج المصدر الأم وقائمة المصادر والمراجع. <small id="badge-sources" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-quran" onchange="updateProgress()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث. <small id="badge-quran" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-punct" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وخلوّ النص من التكرار. <small id="badge-punct" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-cover" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
         </div>
+        <div id="readinessResultBox" style="display:none; margin-top:0.75rem; padding:0.65rem; border-radius:8px; font-size:0.84rem; font-weight:700; text-align:center;"></div>
       </div>
     </div>
   </main>
@@ -423,10 +425,6 @@
     var docDataBefore = null;
     var docDataAfter = null;
 
-    var uClaude = "https://" + "claude.ai" + "/new";
-    var uGemini = "https://" + "gemini" + "." + "google.com" + "/app";
-    var uWa = "https://" + "wa.me" + "/970598996030";
-
     function setupDragAndDrop(zoneId, onFileDrop) {
       var zone = document.getElementById(zoneId);
       if (!zone) return;
@@ -446,56 +444,10 @@
       });
       zone.addEventListener('drop', function(e) {
         var files = e.dataTransfer.files;
-        if (files && files.length > 0) onFileDrop(files[0]);
+        if (files && files.length > 0) {
+          onFileDrop(files[0]);
+        }
       });
-    }
-
-    async function extractDocxXmlBuiltin(buffer) {
-      var view = new DataView(buffer);
-      var bytes = new Uint8Array(buffer);
-      var eocdOffset = -1;
-      for (var i = bytes.length - 22; i >= 0; i--) {
-        if (view.getUint32(i, true) === 0x06054b50) {
-          eocdOffset = i;
-          break;
-        }
-      }
-      if (eocdOffset === -1) throw new Error("Not a valid zip");
-      var cdOffset = view.getUint32(eocdOffset + 16, true);
-      var totalEntries = view.getUint16(eocdOffset + 10, true);
-      var decoder = new TextDecoder("utf-8");
-      var pos = cdOffset;
-
-      for (var e = 0; e < totalEntries; e++) {
-        if (view.getUint32(pos, true) !== 0x02014b50) break;
-        var method = view.getUint16(pos + 10, true);
-        var compSize = view.getUint32(pos + 20, true);
-        var nameLen = view.getUint16(pos + 28, true);
-        var extraLen = view.getUint16(pos + 30, true);
-        var commentLen = view.getUint16(pos + 32, true);
-        var localHeaderOffset = view.getUint32(pos + 42, true);
-        var fileName = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
-
-        if (fileName === "word/document.xml") {
-          var lNameLen = view.getUint16(localHeaderOffset + 26, true);
-          var lExtraLen = view.getUint16(localHeaderOffset + 28, true);
-          var dataStart = localHeaderOffset + 30 + lNameLen + lExtraLen;
-          var compData = bytes.subarray(dataStart, dataStart + compSize);
-
-          if (method === 0) {
-            return decoder.decode(compData);
-          } else if (method === 8 && typeof DecompressionStream !== "undefined") {
-            var ds = new DecompressionStream("deflate-raw");
-            var writer = ds.writable.getWriter();
-            writer.write(compData);
-            writer.close();
-            var resp = new Response(ds.readable);
-            return await resp.text();
-          }
-        }
-        pos += 46 + nameLen + extraLen + commentLen;
-      }
-      throw new Error("document.xml not found");
     }
 
     async function extractDocxXmlBuiltin(buffer) {
@@ -503,7 +455,10 @@
       var bytes = new Uint8Array(buffer);
       var eocd = -1;
       for (var i = bytes.length - 22; i >= 0; i--) {
-        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocd = i;
+          break;
+        }
       }
       if (eocd === -1) throw new Error("Invalid zip");
       var pos = view.getUint32(eocd + 16, true);
@@ -518,14 +473,18 @@
         var exLen = view.getUint16(pos + 30, true);
         var cmLen = view.getUint16(pos + 32, true);
         var lOff = view.getUint32(pos + 42, true);
-        var name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nLen));
+        var name = dec.decode(
+          bytes.subarray(pos + 46, pos + 46 + nLen)
+        );
 
         if (name === "word/document.xml") {
           var lN = view.getUint16(lOff + 26, true);
           var lE = view.getUint16(lOff + 28, true);
           var start = lOff + 30 + lN + lE;
           var data = bytes.subarray(start, start + cSize);
-          if (method === 0) return dec.decode(data);
+          if (method === 0) {
+            return dec.decode(data);
+          }
           var ds = new DecompressionStream("deflate-raw");
           var w = ds.writable.getWriter();
           w.write(data);
@@ -549,7 +508,8 @@
       } else if (lower.endsWith('.docx')) {
         var buf = await file.arrayBuffer();
         var xml = await extractDocxXmlBuiltin(buf);
-        var doc = new DOMParser().parseFromString(xml, 'application/xml');
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(xml, 'application/xml');
         var pNodes = doc.getElementsByTagName('w:p');
         for (var i = 0; i < pNodes.length; i++) {
           var tNodes = pNodes[i].getElementsByTagName('w:t');
@@ -557,14 +517,18 @@
           for (var j = 0; j < tNodes.length; j++) {
             pText += tNodes[j].textContent;
           }
-          if (pText.trim().length > 0) paragraphs.push(pText.trim());
+          if (pText.trim().length > 0) {
+            paragraphs.push(pText.trim());
+          }
         }
       } else {
         throw new Error("Unsupported format");
       }
 
       var full = paragraphs.join(' ');
-      var words = full.trim() ? full.trim().split(/\s+/).length : 0;
+      var words = full.trim()
+        ? full.trim().split(/\s+/).length
+        : 0;
       var sents = full.split(/[.؟!\n]+/)
         .map(function(s) { return s.trim().replace(/\s+/g, ' '); })
         .filter(function(s) { return s.split(' ').length >= 8; });
@@ -572,8 +536,11 @@
       var seen = new Set();
       var dupW = 0;
       sents.forEach(function(s) {
-        if (seen.has(s)) dupW += s.split(' ').length;
-        else seen.add(s);
+        if (seen.has(s)) {
+          dupW += s.split(' ').length;
+        } else {
+          seen.add(s);
+        }
       });
 
       var dupRate = words > 0
@@ -582,13 +549,23 @@
       var commas = (full.match(/[\u0600-\u06FF]\s*,/g) || []).length;
       var spaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
 
+      var hasProb = /(إشكالية|مشكلة الدراسة|أسئلة البحث|تساؤلات)/.test(full)
+        && full.indexOf('؟') !== -1;
+      var hasGap = /(الدراسات السابقة|الفجوة البحثية|تتميز هذه الدراسة|أوجه الاتفاق)/.test(full);
+      var hasSrc = /(المصادر والمراجع|قائمة المصادر|المراجع العربية)/.test(full);
+      var hasQrn = full.indexOf('﴿') !== -1 && full.indexOf('﴾') !== -1;
+
       return {
         words: words,
         paras: paragraphs.length,
         dupRate: parseFloat(dupRate),
         badCommas: commas,
         extraSpaces: spaces,
-        sentenceSet: new Set(sents)
+        sentenceSet: new Set(sents),
+        hasProblem: hasProb,
+        hasGap: hasGap,
+        hasSources: hasSrc,
+        hasQuran: hasQrn
       };
     }
 
@@ -600,11 +577,18 @@
         var res = await analyzeFileMetrics(file);
         disp.textContent = "تم فحص: " + file.name;
         var pages = Math.max(1, Math.ceil(res.words / 250));
-        document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
-        document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
-        document.getElementById('dupRate').textContent = res.dupRate + "%";
-        document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
-        document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
+
+        document.getElementById('wordCount').textContent =
+          res.words.toLocaleString('ar-EG');
+        document.getElementById('pageCount').textContent =
+          pages.toLocaleString('ar-EG');
+        document.getElementById('dupRate').textContent =
+          res.dupRate + "%";
+        document.getElementById('badCommas').textContent =
+          res.badCommas.toLocaleString('ar-EG');
+        document.getElementById('extraSpaces').textContent =
+          res.extraSpaces.toLocaleString('ar-EG');
+
         document.getElementById('dupBox').classList.toggle('warn', res.dupRate > 5);
         document.getElementById('commaBox').classList.toggle('warn', res.badCommas > 0);
         document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
@@ -613,18 +597,44 @@
         var banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
         var notes = [];
-        if (res.words > 12000) notes.push("⚠️ الملف كبير؛ يُنصح بتقسيمه.");
-        if (res.dupRate > 5) notes.push("⚠️ تكرار داخلي: " + res.dupRate + "%.");
-        if (res.badCommas > 0) notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة (,) إنجليزية.");
-        if (notes.length === 0) notes.push("✅ الملف متوازن وخالٍ من التكرار والفواصل الخاطئة.");
-        banner.innerHTML = notes.join(" ") + " <strong>(أرفق الملف 📎 في المنصة)</strong>.";
+        if (res.words > 12000) {
+          notes.push("⚠️ الملف كبير؛ يُنصح بتقسيمه.");
+        }
+        if (res.dupRate > 5) {
+          notes.push("⚠️ تكرار داخلي: " + res.dupRate + "%.");
+        }
+        if (res.badCommas > 0) {
+          notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة (,) إنجليزية.");
+        }
+        if (notes.length === 0) {
+          notes.push("✅ الملف متوازن وخالٍ من التكرار والفواصل الخاطئة.");
+        }
+        banner.innerHTML = notes.join(" ") +
+          " <strong>(أرفق الملف 📎 في المنصة)</strong>.";
+
+        function autoMark(chkId, badgeId, isOk) {
+          var el = document.getElementById(chkId);
+          var bg = document.getElementById(badgeId);
+          if (el && isOk) {
+            el.checked = true;
+            if (bg) bg.textContent = "(فُحص آليًا ✓)";
+          }
+        }
+        autoMark('chk-problem', 'badge-problem', res.hasProblem);
+        autoMark('chk-gap', 'badge-gap', res.hasGap);
+        autoMark('chk-sources', 'badge-sources', res.hasSources);
+        autoMark('chk-quran', 'badge-quran', res.hasQuran);
+        autoMark('chk-punct', 'badge-punct', res.badCommas === 0 && res.dupRate <= 5);
+        updateProgress();
       } catch (e) {
         disp.textContent = file.name;
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
       }
     }
 
-    function analyzeDocx(event) { processMainFile(event.target.files[0]); }
+    function analyzeDocx(event) {
+      processMainFile(event.target.files[0]);
+    }
 
     async function processCompareFile(type, file) {
       if (!file) return;
@@ -632,10 +642,12 @@
         var res = await analyzeFileMetrics(file);
         if (type === 'before') {
           docDataBefore = res;
-          document.getElementById('beforeLabel').textContent = file.name + " (" + res.words + " كلمة)";
+          document.getElementById('beforeLabel').textContent =
+            file.name + " (" + res.words + " كلمة)";
         } else {
           docDataAfter = res;
-          document.getElementById('afterLabel').textContent = file.name + " (" + res.words + " كلمة)";
+          document.getElementById('afterLabel').textContent =
+            file.name + " (" + res.words + " كلمة)";
         }
         if (docDataBefore && docDataAfter) {
           var diff = docDataAfter.words - docDataBefore.words;
@@ -644,21 +656,31 @@
           docDataBefore.sentenceSet.forEach(function(s) {
             if (docDataAfter.sentenceSet.has(s)) common++;
           });
-          var maxL = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
+          var maxL = Math.max(
+            docDataBefore.sentenceSet.size,
+            docDataAfter.sentenceSet.size,
+            1
+          );
           var sim = ((common / maxL) * 100).toFixed(1);
           var chg = (100 - parseFloat(sim)).toFixed(1);
           var box = document.getElementById('compareResult');
           box.style.display = 'block';
-          box.innerHTML = "<strong>نتيجة المطابقة:</strong> التشابه <strong>" + sim + "%</strong> | التعديل <strong>" + chg + "%</strong> | الفارق: <strong>" + sign + "</strong> كلمة.";
+          box.innerHTML =
+            "<strong>نتيجة المطابقة:</strong> التشابه <strong>" +
+            sim + "%</strong> | التعديل <strong>" +
+            chg + "%</strong> | الفارق: <strong>" +
+            sign + "</strong> كلمة.";
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
       }
     }
 
-    function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
+    function compareFiles(type, event) {
+      processCompareFile(type, event.target.files[0]);
+    }
 
-       function toggleDark() {
+    function toggleDark() {
       document.body.classList.toggle('dark');
     }
 
@@ -667,244 +689,4 @@
     }
 
     function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
-    function togglePromptPreview() {
-      var b = document.getElementById('promptPreview');
-      b.style.display = (b.style.display === 'block')
-        ? 'none'
-        : 'block';
-    }
-
-    function updateProgress() {
-      var chks = document.querySelectorAll('.ready-chk');
-      var done = document.querySelectorAll('.ready-chk:checked');
-      var pct = Math.round((done.length / chks.length) * 100);
-      document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('readinessPercent').textContent = pct + '%';
-    }
-
-    function showToast(msg) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(function() { t.classList.remove('show'); }, 3500);
-    }
-
-    function downloadReportAsWord() {
-      var raw = document.getElementById('reportPasteArea').value.trim();
-      if (!raw) {
-        showToast("يرجى لصق نص التقرير أولًا.");
-        return;
-      }
-      var body = raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br>');
-
-      var doc = '<html dir="rtl" lang="ar"><head>' +
-        '<meta charset="utf-8"></head>' +
-        '<body style="font-family:Traditional Arabic,Arial;' +
-        'direction:rtl;text-align:right;line-height:1.8;">' +
-        '<h1 style="color:#143628;text-align:center;">' +
-        'مِيزَان التحكيم العلمي</h1>' +
-        '<p style="text-align:center;">' +
-        'د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p>' +
-        '<hr><div style="font-size:14pt;">' +
-        body + '</div></body></html>';
-
-      var blob = new Blob(['\ufeff', doc], {
-        type: 'application/msword'
-      });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'Mizan_Report.doc';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("تم تحميل ملف Word بنجاح!");
-      closeModal('wordModal');
-    }
-
-    function setRole(role) {
-      currentRole = role;
-      var btns = document.querySelectorAll('.role-btn');
-      btns.forEach(function(btn) {
-        btn.classList.remove('active');
-      });
-      document.getElementById('role-' + role).classList.add('active');
-      document.getElementById('roleDesc').innerHTML =
-        document.getElementById('desc-' + role).value;
-      document.getElementById('comparePanel').style.display =
-        (role === 'authority') ? 'block' : 'none';
-      updatePrompt();
-    }
-
-    function generatePromptText() {
-      var spec = document.getElementById('specialty').value;
-      var trKey = document.getElementById('studyTrack').value;
-      var trEl = document.getElementById('studyTrack');
-      var trTxt = trEl.options[trEl.selectedIndex].text;
-      var docT = document.getElementById('docType').value;
-      var strc = document.getElementById('strictness').value;
-      var rNote = document.getElementById('note-' + currentRole).value;
-      var trRul = document.getElementById('tpl-' + trKey).value;
-
-      if (currentRole === 'authority') {
-        var aBody = document.getElementById('tpl-authority').value;
-        return "أنت محكم علمي معتمد في: **" + spec + "**.\n" +
-          rNote + "\nالملف: **" + docT + "** | التدقيق: **" +
-          strc + "**.\n\n" + aBody;
-      }
-
-      var dRul = docT.includes("خطة بحث")
-        ? document.getElementById('tpl-plan').value
-        : document.getElementById('tpl-chapter').value;
-
-      var t1 = "{" + "{DOC_RULES}" + "}";
-      var t2 = "{" + "{TRACK}" + "}";
-      var t3 = "{" + "{TRACK_RULES}" + "}";
-
-      var mBody = document.getElementById('tpl-main-body').value
-        .replace(t1, dRul)
-        .replace(t2, trTxt)
-        .replace(t3, trRul);
-
-      return "أنت بروفيسور ومحكم علمي خبير في: **" + spec + "**.\n" +
-        "المسار: " + trTxt + " | الملف: " + docT +
-        " | الصرامة: " + strc + ".\n" +
-        rNote + "\n\n" + mBody;
-    }
-
-    function openPlagiarismCheck() {
-      var spec = document.getElementById('specialty').value;
-      var pBody = document.getElementById('tpl-plag').value;
-      var p = "أنت خبير فحص الأمانة العلمية في: **" +
-        spec + "**.\n\n" + pBody;
-      incrementReviewCounter();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(p).catch(function() {});
-      }
-      showToast("جاري فتح Claude... أرفق ملفك (📎).");
-      var url = "https://" + "claude.ai/new?q=" +
-        encodeURIComponent(p);
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function launchAbstractTool(platform) {
-      var spec = document.getElementById('specialty').value;
-      var aBody = document.getElementById('tpl-abstract').value;
-      var p = "أنت أستاذ أكاديمي في **" + spec + "**.\n" + aBody;
-      incrementReviewCounter();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(p).catch(function() {});
-      }
-      closeModal('abstractModal');
-      if (platform === 'claude') {
-        showToast("جاري فتح Claude... أرفق ملفك (📎).");
-        var url = "https://" + "claude.ai/new?q=" +
-          encodeURIComponent(p);
-        window.open(url, '_blank', 'noopener');
-      } else {
-        showToast("تم النسخ! ألصقه في Gemini (Ctrl+V).");
-        var gUrl = "https://" + "gemini" + "." +
-          "google.com";
-        window.open(gUrl, '_blank', 'noopener');
-      }
-    }
-
-    function updatePrompt() {
-      var prev = document.getElementById('promptPreview');
-      prev.textContent = generatePromptText();
-    }
-
-    function copyPrompt() {
-      var text = generatePromptText();
-      incrementReviewCounter();
-      navigator.clipboard.writeText(text).then(function() {
-        showToast("تم نسخ أمر التحكيم بنجاح!");
-      });
-    }
-
-    function openClaudeDirect() {
-      var text = generatePromptText();
-      incrementReviewCounter();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(function() {});
-      }
-      showToast("جاري فتح Claude... أرفق ملفك (📎).");
-      var url = "https://" + "claude.ai/new?q=" +
-        encodeURIComponent(text);
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function openGeminiDirect() {
-      var text = generatePromptText();
-      incrementReviewCounter();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(function() {});
-      }
-      showToast("تم نسخ الأمر! ألصقه في Gemini (Ctrl+V).");
-      var gUrl = "https://" + "gemini" + "." +
-        "google.com";
-      window.open(gUrl, '_blank', 'noopener');
-    }
-
-    function openWhatsAppDirect(e) {
-      e.preventDefault();
-      var wUrl = "https://" + "wa.me/970598996030";
-      window.open(wUrl, '_blank', 'noopener');
-    }
-
-    function sendFeedback(type) {
-      var name = document.getElementById('visitorName').value.trim() || "باحث";
-      var msg = document.getElementById('visitorMsg').value.trim();
-      if (!msg) {
-        showToast("يرجى كتابة ملاحظتك أولًا.");
-        return;
-      }
-      var full = "مقترح حول ميزان:\nالمرسل: " + name + "\nالمحتوى: " + msg;
-      if (type === 'whatsapp') {
-        var wUrl = "https://" + "wa.me/970598996030?text=" +
-          encodeURIComponent(full);
-        window.open(wUrl, '_blank', 'noopener');
-      } else {
-        var sub = encodeURIComponent("مقترح لأداة ميزان");
-        var bod = encodeURIComponent(full);
-        window.location.href = "mailto:basem_babli@hotmail.com" +
-          sub + "&body=" + bod;
-      }
-    }
-
-    function initCounters() {
-      var v = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
-      localStorage.setItem('mizan_visits', v);
-      document.getElementById('visitCounter').textContent =
-        v.toLocaleString('ar-EG');
-
-      var r = parseInt(localStorage.getItem('mizan_reviews') || '0');
-      document.getElementById('reviewCounter').textContent =
-        r.toLocaleString('ar-EG');
-    }
-
-    function incrementReviewCounter() {
-      var r = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
-      localStorage.setItem('mizan_reviews', r);
-      document.getElementById('reviewCounter').textContent =
-        r.toLocaleString('ar-EG');
-    }
-
-    setupDragAndDrop('mainDropZone', function(f) { processMainFile(f); });
-    setupDragAndDrop('beforeDropZone', function(f) { processCompareFile('before', f); });
-    setupDragAndDrop('afterDropZone', function(f) { processCompareFile('after', f); });
-
-    updatePrompt();
-    initCounters();
-  </script>
-</body>
-</html>
+      document.
