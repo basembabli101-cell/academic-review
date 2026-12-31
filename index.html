@@ -1,801 +1,3 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
-  <script>
-    (function() {
-      const s = document.createElement('script');
-      s.src = ["https:", "", "cdnjs." + "cloudflare.com", "ajax", "libs", "jszip", "3.10.1", "jszip.min.js"].join("/");
-      document.head.appendChild(s);
-    })();
-  </script>
-  <style>
-    :root {
-      --primary: #143628;
-      --primary-light: #22543d;
-      --accent: #c59b27;
-      --bg: #f7f4ee;
-      --card: rgba(255, 255, 255, 0.96);
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5dec9;
-      --soft-green: #ecfdf5;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f7f4ee;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(20, 54, 40, 0.07) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.1) 0px, transparent 50%),
-        repeating-linear-gradient(45deg, rgba(20, 54, 40, 0.025) 0px, rgba(20, 54, 40, 0.025) 1px, transparent 1px, transparent 14px),
-        repeating-linear-gradient(-45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 1px, transparent 1px, transparent 14px);
-      color: var(--text);
-      line-height: 1.52;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --soft-green: #064e3b;
-      background-color: #0f172a;
-      background-image: none;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
-      padding: 0.9rem 1.4rem;
-      border-bottom: 3px solid var(--accent);
-      box-shadow: 0 4px 20px rgba(20, 54, 40, 0.15);
-    }
-
-    .header-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.7rem;
-    }
-
-    .brand h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .brand p { font-size: 0.83rem; opacity: 0.9; }
-
-    .top-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .live-counters {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .counter-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      padding: 0.2rem 0.7rem;
-      border-radius: 8px;
-      min-width: 124px;
-    }
-
-    .counter-pill .c-num { font-size: 0.94rem; font-weight: 800; color: #fde68a; line-height: 1.2; }
-    .counter-pill .c-lbl { font-size: 0.74rem; opacity: 0.92; }
-
-    .author-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(253, 230, 138, 0.3);
-      padding: 0.45rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.83rem;
-    }
-
-    .author-info strong { color: #fde68a; font-size: 0.88rem; }
-    .author-info span { display: block; font-size: 0.76rem; opacity: 0.9; }
-
-    .mini-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.28rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s;
-      font-family: inherit;
-    }
-
-    .mini-btn:hover { background: rgba(255, 255, 255, 0.3); }
-
-    .dashboard {
-      max-width: 1260px;
-      margin: 0.95rem auto;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: 1.48fr 1fr;
-      gap: 1rem;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .dashboard { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(20, 54, 40, 0.05);
-      padding: 1.15rem;
-      border: 1px solid var(--border);
-      border-top: 3px solid rgba(197, 155, 39, 0.45);
-      margin-bottom: 0.9rem;
-    }
-
-    .section-title {
-      font-size: 1.03rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    body.dark .section-title { color: #6ee7b7; }
-
-    .role-selector {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.45rem;
-      margin-bottom: 0.65rem;
-    }
-
-    @media (max-width: 600px) {
-      .role-selector { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .role-btn {
-      padding: 0.52rem 0.35rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: rgba(247, 244, 238, 0.65);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-
-    body.dark .role-btn { background: var(--bg); }
-
-    .role-btn.active {
-      background: var(--soft-green);
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(20, 54, 40, 0.1);
-    }
-
-    body.dark .role-btn.active { color: #a7f3d0; border-color: #10b981; }
-
-    .role-desc {
-      background: var(--soft-green);
-      border-right: 3px solid var(--primary);
-      padding: 0.45rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: var(--primary);
-      margin-bottom: 0.8rem;
-    }
-
-    body.dark .role-desc { color: #d1fae5; border-color: #10b981; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.8rem;
-    }
-
-    @media (max-width: 650px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    label { display: block; font-weight: 700; margin-bottom: 0.22rem; font-size: 0.82rem; }
-
-    select, input[type="text"], textarea {
-      width: 100%;
-      padding: 0.5rem 0.72rem;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.87rem;
-      background-color: var(--card);
-      color: var(--text);
-    }
-
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .actions-3 {
-      display: grid;
-      grid-template-columns: 1.1fr 1.1fr 0.9fr;
-      gap: 0.55rem;
-      margin-bottom: 0.6rem;
-    }
-
-    @media (max-width: 720px) {
-      .actions-3 { grid-template-columns: 1fr; }
-    }
-
-    .btn {
-      padding: 0.68rem 0.75rem;
-      border: none;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-claude { background-color: #d97757; color: #fff; }
-    .btn-gemini { background-color: #1a73e8; color: #fff; }
-    .btn-plag { background-color: #7c3aed; color: #fff; }
-    .btn-primary { background-color: var(--primary); color: #fff; }
-    .btn-whatsapp { background-color: #16a34a; color: #fff; }
-
-    .note-box {
-      font-size: 0.79rem;
-      color: var(--muted);
-      background: rgba(247, 244, 238, 0.75);
-      padding: 0.45rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 0.6rem;
-    }
-
-    body.dark .note-box { background: var(--bg); }
-
-    .toggle-prompt-btn {
-      background: none;
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      width: 100%;
-      padding: 0.38rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.81rem;
-      cursor: pointer;
-    }
-
-    .prompt-preview {
-      display: none;
-      margin-top: 0.55rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-size: 0.81rem;
-      max-height: 165px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
-
-    .upload-box {
-      border: 2px dashed #b0a695;
-      border-radius: 10px;
-      padding: 0.8rem;
-      text-align: center;
-      background: rgba(247, 244, 238, 0.65);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.85rem;
-    }
-
-    body.dark .upload-box { background: var(--bg); border-color: #475569; }
-    .upload-box:hover, .upload-box.dragover { border-color: var(--primary); background: var(--soft-green); }
-
-    .stats-grid-5 {
-      display: none;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.4rem;
-      margin-top: 0.6rem;
-    }
-
-    @media (max-width: 550px) {
-      .stats-grid-5 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .stat-item {
-      background: var(--soft-green);
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 0.42rem 0.25rem;
-      text-align: center;
-    }
-
-    .stat-item.warn { background: #fef2f2; border-color: #fecaca; }
-    .stat-item.warn .stat-num { color: #dc2626; }
-
-    .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-    body.dark .stat-num { color: #6ee7b7; }
-    .stat-label { font-size: 0.7rem; color: var(--muted); line-height: 1.2; }
-
-    .advice-banner {
-      display: none;
-      margin-top: 0.5rem;
-      padding: 0.48rem 0.65rem;
-      border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.79rem;
-    }
-
-    .compare-panel {
-      display: none;
-      background: rgba(247, 244, 238, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-
-    body.dark .compare-panel { background: var(--bg); }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
-      margin-top: 0.4rem;
-    }
-
-    .mini-upload {
-      border: 1.5px dashed #b0a695;
-      border-radius: 8px;
-      padding: 0.5rem;
-      text-align: center;
-      background: var(--card);
-      cursor: pointer;
-      font-size: 0.79rem;
-    }
-
-    .mini-upload.dragover { border-color: var(--primary); background: var(--soft-green); }
-
-    .compare-result {
-      display: none;
-      margin-top: 0.5rem;
-      padding: 0.5rem;
-      background: var(--soft-green);
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-
-    .progress-wrap {
-      background: var(--bg);
-      height: 7px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 0.6rem;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s;
-    }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.36rem;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 0.48rem;
-      background: rgba(247, 244, 238, 0.65);
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.81rem;
-    }
-
-    body.dark .check-item { background: var(--bg); }
-    .check-item input { accent-color: var(--primary); width: 14px; height: 14px; }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 14px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 1.4rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
-
-    .guide-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.6rem;
-      font-size: 0.84rem;
-    }
-
-    .guide-table th, .guide-table td {
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.65rem;
-      text-align: right;
-    }
-
-    .guide-table th { background: var(--soft-green); color: var(--primary); }
-
-    .feedback-bar {
-      max-width: 1260px;
-      margin: 0 auto 1rem;
-      padding: 0 1rem;
-    }
-
-    .feedback-flex {
-      display: grid;
-      grid-template-columns: 1fr 2fr auto;
-      gap: 0.6rem;
-      align-items: center;
-    }
-
-    @media (max-width: 800px) {
-      .feedback-flex { grid-template-columns: 1fr; }
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 0.7rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-      z-index: 1001;
-    }
-
-    .toast.show { opacity: 1; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.81rem;
-      padding: 0.8rem;
-      border-top: 2px solid rgba(197, 155, 39, 0.35);
-      background: var(--card);
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>⚖️ مِيزَان التحكيم العلمي</h1>
-        <p>منصة ذكية لتحكيم الرسائل العلمية، وفحص المتشابهات والتعديلات في اللغة العربية والدراسات الإسلامية</p>
-      </div>
-
-      <div class="top-tools">
-        <button class="mini-btn" onclick="openModal('abstractModal')">📝 مولّد المستخلص</button>
-        <button class="mini-btn" onclick="openModal('guideModal')">📖 دليل الباحث</button>
-        <button class="mini-btn" onclick="openModal('wordModal')">📄 تصدير Word</button>
-      </div>
-
-      <div class="live-counters">
-        <div class="counter-pill">
-          <span class="c-lbl">طلب تحكيم</span>
-          <span class="c-num" id="reviewCounter">...</span>
-        </div>
-        <div class="counter-pill">
-          <span class="c-lbl">زيارة</span>
-          <span class="c-num" id="visitCounter">...</span>
-        </div>
-      </div>
-
-      <div class="author-bar">
-        <div class="author-info">
-          <strong>د. باسم عبد الرحمن البابلي</strong>
-          <span>أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة</span>
-        </div>
-        <a class="mini-btn" href="#" onclick="openWhatsAppDirect(event)">💬 واتساب</a>
-        <a class="mini-btn" href="mailto:basem_babli@hotmail.com">✉️ بريد</a>
-        <button class="mini-btn" onclick="toggleDark()" title="تبديل الوضع الليلي">🌙</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="dashboard">
-    <!-- العمود الأيمن: محرك التحكيم بالمسارات التخصصية -->
-    <div>
-      <div class="card">
-        <div class="section-title">
-          <span>١. مسار التحكيم التخصصي والتشغيل الفوري</span>
-          <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="copyPrompt()">📋 نسخ الأمر</button>
-        </div>
-
-        <div class="role-selector">
-          <button type="button" class="role-btn active" id="role-researcher" onclick="setRole('researcher')">🎓 باحث</button>
-          <button type="button" class="role-btn" id="role-examiner" onclick="setRole('examiner')">⚖️ مُناقش / مُحكّم</button>
-          <button type="button" class="role-btn" id="role-supervisor" onclick="setRole('supervisor')">👨‍🏫 مُشرف علمي</button>
-          <button type="button" class="role-btn" id="role-authority" onclick="setRole('authority')">🏛️ الجهة المشرفة</button>
-        </div>
-        <div id="roleDesc" class="role-desc">
-          <strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.
-        </div>
-
-        <div id="comparePanel" class="compare-panel">
-          <strong style="font-size:0.84rem;">📊 مطابقة التشابه والتعديلات (قبل وبعد / بين ملفين):</strong>
-          <div class="compare-grid">
-            <div class="mini-upload" id="beforeDropZone" onclick="document.getElementById('fileBefore').click()">
-              <input type="file" id="fileBefore" accept=".docx,.txt" style="display:none" onchange="compareFiles('before', event)">
-              <div>📁 <strong>الملف الأول (قبل المناقشة)</strong></div>
-              <div id="beforeLabel" style="font-size:0.76rem; color:var(--muted);">اسحب الملف أو اضغط</div>
-            </div>
-            <div class="mini-upload" id="afterDropZone" onclick="document.getElementById('fileAfter').click()">
-              <input type="file" id="fileAfter" accept=".docx,.txt" style="display:none" onchange="compareFiles('after', event)">
-              <div>📁 <strong>الملف الثاني (بعد المناقشة)</strong></div>
-              <div id="afterLabel" style="font-size:0.76rem; color:var(--muted);">اسحب الملف أو اضغط</div>
-            </div>
-          </div>
-          <div id="compareResult" class="compare-result"></div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="specialty">التخصص الدقيق</label>
-            <select id="specialty" onchange="updatePrompt()">
-              <option value="اللغة العربية (النحو والصرف)">اللغة العربية (النحو والصرف)</option>
-              <option value="اللغة العربية (البلاغة والنقد الأدبي)">اللغة العربية (البلاغة والنقد الأدبي)</option>
-              <option value="اللغة العربية (الأدب القديم والحديث)">اللغة العربية (الأدب القديم والحديث)</option>
-              <option value="الدراسات الإسلامية (التفسير وعلوم القرآن)">الدراسات الإسلامية (التفسير وعلوم القرآن)</option>
-              <option value="الدراسات الإسلامية (الحديث وعلومه)">الدراسات الإسلامية (الحديث وعلومه)</option>
-              <option value="الدراسات الإسلامية (الفقه وأصوله)">الدراسات الإسلامية (الفقه وأصوله)</option>
-              <option value="الدراسات الإسلامية (العقيدة والفكر الإسلامي)">الدراسات الإسلامية (العقيدة والفكر الإسلامي)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="studyTrack">المسار المنهجي للدراسة</label>
-            <select id="studyTrack" onchange="updatePrompt()">
-              <option value="general">دراسة نظرية / وصفية تحليلية (عام)</option>
-              <option value="manuscript">تحقيق مخطوط تراثي (نسخ ومقابلة وحواشٍ)</option>
-              <option value="grammar">دراسة نحوية أو صرفية (خلاف ومذاهب وتعليل)</option>
-              <option value="rhetoric">دراسة بلاغية أو نقدية (تحليل نصوص ومصطلح)</option>
-              <option value="fiqh">دراسة فقهية أو أصولية (مقارنة وأدلة وترجيح)</option>
-              <option value="tafsir">دراسة تفسيرية أو حديثية (قراءات وأسانيد)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="docType">نوع الملف المرفوع</label>
-            <select id="docType" onchange="updatePrompt()">
-              <option value="خطة بحث (ماجستير أو دكتوراه)">خطة بحث (ماجستير / دكتوراه)</option>
-              <option value="فصل أو مبحث من رسالة علمية">فصل أو مبحث من رسالة</option>
-              <option value="مقدمة وخاتمة ونتائج رسالة">مقدمة وخاتمة ونتائج</option>
-              <option value="رسالة علمية كاملة أو بحث محكّم">رسالة كاملة / بحث محكّم</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="strictness">مستوى صرامة التحكيم</label>
-            <select id="strictness" onchange="updatePrompt()">
-              <option value="نقدي صارم (يحاكي لجان المناقشة والسمنار لكشف أدق الثغرات)">نقدي صارم (محاكاة المناقشة)</option>
-              <option value="أكاديمي قياسي (متوازن بين النقد والتوجيه)">أكاديمي قياسي (متوازن)</option>
-              <option value="توجيهي بنّاء (مناسب للمراحل الأولى)">توجيهي بنّاء (للمبتدئين)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="actions-3">
-          <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (أرفق 📎)</button>
-          <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ لـ Gemini (Ctrl+V)</button>
-          <button class="btn btn-plag" onclick="openPlagiarismCheck()">🔍 فحص الاستلال</button>
-        </div>
-
-        <div class="note-box">
-          💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب الأمر تلقائيًا وأرفق ملفك (📎)؛ في <strong>Gemini</strong> ألصق (<strong>Ctrl+V</strong>) وأرفق ملفك؛ وزر <strong>فحص الاستلال</strong> يكشف الاقتباسات غير الموثقة والتكرار.
-        </div>
-
-        <button type="button" class="toggle-prompt-btn" onclick="togglePromptPreview()">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
-        <div id="promptPreview" class="prompt-preview"></div>
-      </div>
-    </div>
-
-    <!-- العمود الأيسر: الفاحص الشامل + قائمة الجاهزية -->
-    <div>
-      <div class="card">
-        <div class="section-title">٢. الفاحص الأولي الشامل (الحجم + التكرار + الترقيم)</div>
-        <div class="upload-box" id="mainDropZone" onclick="document.getElementById('docxInput').click()">
-          <input type="file" id="docxInput" accept=".docx,.txt" style="display:none" onchange="analyzeDocx(event)" />
-          <div>📄 <strong>اسحب ملف (.docx) وأفلته هنا أو اضغط للفحص الفوري</strong></div>
-          <p id="fileNameDisplay" style="font-size:0.77rem; color:var(--muted); margin-top:0.15rem;">يكشف التكرار الداخلي والفواصل الإنجليزية داخل متصفحك بخصوصية تامة</p>
-        </div>
-
-        <div id="statsGrid" class="stats-grid-5">
-          <div class="stat-item">
-            <div class="stat-num" id="wordCount">0</div>
-            <div class="stat-label">كلمة</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="pageCount">0</div>
-            <div class="stat-label">صفحة</div>
-          </div>
-          <div class="stat-item" id="dupBox">
-            <div class="stat-num" id="dupRate">0%</div>
-            <div class="stat-label">تكرار داخلي</div>
-          </div>
-          <div class="stat-item" id="commaBox">
-            <div class="stat-num" id="badCommas">0</div>
-            <div class="stat-label">فاصلة (,)</div>
-          </div>
-          <div class="stat-item" id="spaceBox">
-            <div class="stat-num" id="extraSpaces">0</div>
-            <div class="stat-label">مسافة زائدة</div>
-          </div>
-        </div>
-        <div id="adviceBanner" class="advice-banner"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <span>٣. مقياس الجاهزية الذاتي</span>
-          <span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="checklist-grid">
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>إدراج المصدر الأم للرسالة في مقدمة المصادر.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وضبط الهمزات.</span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <section class="feedback-bar">
-    <div class="card" style="padding:0.85rem 1.2rem; margin-bottom:0;">
-      <div class="feedback-flex">
-        <input type="text" id="visitorName" placeholder="الاسم والصفة (اختياري)">
-        <input type="text" id="visitorMsg" placeholder="شارك بملاحظتك أو مقترحك لتطوير أداة مِيزَان...">
-        <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-whatsapp" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('whatsapp')">💬 واتساب</button>
-          <button class="btn btn-primary" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('email')">✉️ بريد</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- نافذة تصدير التقرير إلى Word -->
-  <div class="modal-backdrop" id="wordModal">
-    <div class="modal-box">
-      <div class="section-title">
-        <span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('wordModal')">✖ إغلاق</button>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">
-        انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:
-      </p>
-      <textarea id="reportPasteArea" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
-      <div style="margin-top:0.8rem;">
-        <button class="btn btn-primary" style="width:100%;" onclick="downloadReportAsWord()">⬇️ تحميل ملف Word الآن</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة مولّد المستخلص الأكاديمي -->
-  <div class="modal-backdrop" id="abstractModal">
-    <div class="modal-box">
-      <div class="section-title">
-        <span>📝 مولّد المستخلص الأكاديمي (عربي / إنجليزي)</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('abstractModal')">✖ إغلاق</button>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">
-        تُجهّز هذه الأداة أمرًا احترافيًا لاستخلاص <strong>المستخلص العربي (Abstract)</strong> وترجمته ترجمة أكاديمية رصينة إلى الإنجليزية مع <strong>الكلمات المفتاحية (Keywords)</strong> فور إرفاق ملف رسالتك:
-      </p>
-      <div class="actions-3" style="grid-template-columns: 1fr 1fr;">
-        <button class="btn btn-claude" onclick="launchAbstractTool('claude')">🚀 افتح Claude لتوليد المستخلص</button>
-        <button class="btn btn-gemini" onclick="launchAbstractTool('gemini')">✨ نسخ الأمر لـ Gemini</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة دليل الباحث السريع -->
-  <div class="modal-backdrop" id="guideModal">
-    <div class="modal-box">
-      <div class="section-title">
-        <span>📖 دليل الباحث السريع للتوثيق والضبط اللغوي</span>
-        <button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('guideModal')">✖ إغلاق</button>
-      </div>
-      <table class="guide-table">
-        <thead>
-          <tr><th>نوع المصدر / القاعدة</th><th>الصيغة الأكاديمية الصحيحة</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>الكتاب المطبوع (أول مرة)</strong></td><td>اسم المؤلف بالرفع، <strong>عنوان الكتاب</strong>، تحقيق: فلان، دار النشر، المدينة، الطبعة، السنة، الجزء/الصفحة.</td></tr>
-          <tr><td><strong>المخطوط</strong></td><td>اسم المؤلف، <strong>عنوان المخطوط</strong>، اسم المكتبة، رقم الحفظ، الورقة (أ أو ب).</td></tr>
-          <tr><td><strong>الرسالة الجامعية</strong></td><td>اسم الباحث، <strong>عنوان الرسالة</strong> (رسالة ماجستير/دكتوراه غير منشورة)، الجامعة، الكلية، السنة، ص...</td></tr>
-          <tr><td><strong>الآيات القرآنية</strong></td><td>تُكتب بالرسم العثماني بين قوسين مزهرين ﴿...﴾ وتُعزى في المتن: (اسم السورة: رقم الآية).</td></tr>
-          <tr><td><strong>علامات الترقيم</strong></td><td>استخدام الفاصلة العربية (،) لا الإنجليزية (,)، وعدم ترك مسافة قبل علامة الترقيم وتركها بعدها.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <footer>
-    <strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026
-  </footer>
-
-  <div id="toast" class="toast">تم النسخ بنجاح!</div>
-
-  <script>
     let currentRole = 'researcher';
     let docDataBefore = null;
     let docDataAfter = null;
@@ -984,12 +186,40 @@
     };
 
     const trackRulesMap = {
-      general: "\n- **معايير المسار النظري التحليلي:**\n  1. التمييز الواضح بين «السرد والجمع المجرد» وبين «التحليل، والموازنة، وإبراز شخصية الباحث العلمية» في خواتم المباحث.\n  2. فحص الأمانة العلمية: التفريق بين النقل الحرفي (بين علامتي تنصيص) وبين إعادة الصياغة، وتجنب الاعتماد على المراجع الوسيطة عند توفر المصادر الأصيلة.",
-      manuscript: "\n- **معايير مسار تحقيق المخطوطات التراثية (إلزامي):**\n  1. **قسم الدراسة:** التحقق من توثيق نسبة الكتاب لمؤلفه، وبيان منهج المؤلف ومصادره، ووصف النسخ الخطية وصفًا ماديًا دقيقًا (عدد الأوراق، المسطرة، الخط، الناسخ، تاريخ النسخ) مع إرفاق نماذج مصورة منها وبيان رموزها.\n  2. **قسم النص المحقَّق:** فحص دقة إثبات فروق النسخ في الحاشية دون إثقالها، وضبط النص بالشكل عند اللبس، وتخريج الآيات والأحاديث والأشعار، والتعريف بالأعلام والبلدان والفرق والمصطلحات الغريبة باختصار علمي رصين.\n  3. **الفهارس الفنية:** التحقق من اكتمال الفهارس الكاشفة (الآيات، الأحاديث، الأشعار، الأعلام، الكتب الواردة في النص، المصادر والمراجع).",
-      grammar: "\n- **معايير مسار الدراسات النحوية والصرفية (إلزامي):**\n  1. دقة تحرير مسائل الخلاف النحوي بين المدارس (البصريين، الكوفيين، البغداديين، الأندلسيين) وعدم الخلط بين آراء الأعلام ومذاهبهم.\n  2. فحص صحة نسبة الأقوال إلى أصحابها من مصادرها الأصلية (كالكتاب لسيبويه، والمقتضب، والإنصاف، وشرح الكافية).\n  3. التدقيق في تخريج الشواهد القرآنية (مع ربطها بالقراءات السبع أو العشر عند الحاجة)، والشواهد الشعرية (نسبتها، وضبط موضع الشاهد فيها، والتمييز بين المحتج به والمولد).",
-      rhetoric: "\n- **معايير مسار الدراسات البلاغية والنقدية (إلزامي):**\n  1. التحقق من تجاوز «التنظير المجرد» إلى «التحليل التطبيقي العميق» للنصوص الأدبية أو القرآنية والكشف عن أسرارها الجمالية والدلالية.\n  2. دقة توظيف المصطلحات البلاغية التراثية (المعاني، البيان، البديع) وعدم الخلط بينها وبين المصطلحات النقدية الحديثة أو إسقاط النظريات الغربية قسرًا على النص التراثي.\n  3. سلامة التذوق الأدبي، ودقة الموازنة بين النصوص أو الشعراء أو النقاد وفق معايير موضوعية.",
-      fiqh: "\n- **معايير مسار الدراسات الفقهية والأصولية (إلزامي):**\n  1. الالتزام بالمنهجية الفقهية الدقيقة في عرض المسائل: (تصوير المسألة بدقة، تحرير محل النزاع، ذكر الأقوال مرتبة، عزو كل قول إلى مصادره المعتمدة في المذاهب الأربعة وغيرها، عرض الأدلة ومناقشتها، ثم الترجيح المعلل).\n  2. عزو الأقوال الفقهية إلى أمهات كتب كل مذهب (لا إلى كتب الفقه المقارن الحديثة وحدها).\n  3. تخريج الأحاديث والآثار من دواوين السنة المعتمدة مع بيان درجتها صحةً وضعفًا؛ لأن بناء الحكم الفقهي يتوقف على ثبوت الدليل.",
-      tafsir: "\n- **معايير مسار الدراسات التفسيرية والحديثية (إلزامي):**\n  1. **في التفسير وعلوم القرآن:** التحقق من الرجوع إلى أمهات كتب التفسير بالمأثور والرأي، ودقة توجيه القراءات القرآنية وأثرها في المعنى، والالتزام بقواعد الترجيح بين أقوال المفسرين.\n  2. **في الحديث وعلومه:** التحقق من دقة التخريج من المصادر الأصلية (الكتب التسعة والمسانيد والمعاجم)، وسلامة دراسة الأسانيد والحكم على الرواة جرحًا وتعديلًا، ودقة استنباط فقه الحديث."
+      general: [
+        "- **معايير المسار النظري التحليلي:**",
+        "  1. التمييز الواضح بين «السرد والجمع المجرد» وبين «التحليل، والموازنة، وإبراز شخصية الباحث العلمية» في خواتم المباحث.",
+        "  2. فحص الأمانة العلمية: التفريق بين النقل الحرفي (بين علامتي تنصيص) وبين إعادة الصياغة، وتجنب الاعتماد على المراجع الوسيطة عند توفر المصادر الأصيلة."
+      ].join("\n"),
+      manuscript: [
+        "- **معايير مسار تحقيق المخطوطات التراثية (إلزامي):**",
+        "  1. **قسم الدراسة:** التحقق من توثيق نسبة الكتاب لمؤلفه، وبيان منهج المؤلف ومصادره، ووصف النسخ الخطية وصفًا ماديًا دقيقًا (عدد الأوراق، المسطرة، الخط، الناسخ، تاريخ النسخ) مع إرفاق نماذج مصورة منها وبيان رموزها.",
+        "  2. **قسم النص المحقَّق:** فحص دقة إثبات فروق النسخ في الحاشية دون إثقالها، وضبط النص بالشكل عند اللبس، وتخريج الآيات والأحاديث والأشعار، والتعريف بالأعلام والبلدان والفرق والمصطلحات الغريبة باختصار علمي رصين.",
+        "  3. **الفهارس الفنية:** التحقق من اكتمال الفهارس الكاشفة (الآيات، الأحاديث، الأشعار، الأعلام، الكتب الواردة في النص، المصادر والمراجع)."
+      ].join("\n"),
+      grammar: [
+        "- **معايير مسار الدراسات النحوية والصرفية (إلزامي):**",
+        "  1. دقة تحرير مسائل الخلاف النحوي بين المدارس (البصريين، الكوفيين، البغداديين، الأندلسيين) وعدم الخلط بين آراء الأعلام ومذاهبهم.",
+        "  2. فحص صحة نسبة الأقوال إلى أصحابها من مصادرها الأصلية (كالكتاب لسيبويه، والمقتضب، والإنصاف، وشرح الكافية).",
+        "  3. التدقيق في تخريج الشواهد القرآنية (مع ربطها بالقراءات السبع أو العشر عند الحاجة)، والشواهد الشعرية (نسبتها، وضبط موضع الشاهد فيها، والتمييز بين المحتج به والمولد)."
+      ].join("\n"),
+      rhetoric: [
+        "- **معايير مسار الدراسات البلاغية والنقدية (إلزامي):**",
+        "  1. التحقق من تجاوز «التنظير المجرد» إلى «التحليل التطبيقي العميق» للنصوص الأدبية أو القرآنية والكشف عن أسرارها الجمالية والدلالية.",
+        "  2. دقة توظيف المصطلحات البلاغية التراثية (المعاني، البيان، البديع) وعدم الخلط بينها وبين المصطلحات النقدية الحديثة أو إسقاط النظريات الغربية قسرًا على النص التراثي.",
+        "  3. سلامة التذوق الأدبي، ودقة الموازنة بين النصوص أو الشعراء أو النقاد وفق معايير موضوعية."
+      ].join("\n"),
+      fiqh: [
+        "- **معايير مسار الدراسات الفقهية والأصولية (إلزامي):**",
+        "  1. الالتزام بالمنهجية الفقهية الدقيقة في عرض المسائل: (تصوير المسألة بدقة، تحرير محل النزاع، ذكر الأقوال مرتبة، عزو كل قول إلى مصادره المعتمدة في المذاهب الأربعة وغيرها، عرض الأدلة ومناقشتها، ثم الترجيح المعلل).",
+        "  2. عزو الأقوال الفقهية إلى أمهات كتب كل مذهب (لا إلى كتب الفقه المقارن الحديثة وحدها).",
+        "  3. تخريج الأحاديث والآثار من دواوين السنة المعتمدة مع بيان درجتها صحةً وضعفًا؛ لأن بناء الحكم الفقهي يتوقف على ثبوت الدليل."
+      ].join("\n"),
+      tafsir: [
+        "- **معايير مسار الدراسات التفسيرية والحديثية (إلزامي):**",
+        "  1. **في التفسير وعلوم القرآن:** التحقق من الرجوع إلى أمهات كتب التفسير بالمأثور والرأي، ودقة توجيه القراءات القرآنية وأثرها في المعنى، والالتزام بقواعد الترجيح بين أقوال المفسرين.",
+        "  2. **في الحديث وعلومه:** التحقق من دقة التخريج من المصادر الأصلية (الكتب التسعة والمسانيد والمعاجم)، وسلامة دراسة الأسانيد والحكم على الرواة جرحًا وتعديلًا، ودقة استنباط فقه الحديث."
+      ].join("\n")
     };
 
     function setRole(role) {
@@ -1082,26 +312,224 @@
       const trackSpecificRules = trackRulesMap[trackKey];
 
       if (currentRole === 'authority') {
-        return "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي معتمد لدى مجالس الدراسات العليا في تخصص: **" + specialty + "**، ومسار الدراسة هو: **" + trackText + "**.\n\n" +
-          roleInstruction + "\n\n" +
-          "مهمتك: إجراء **فحص مقارنة ومطابقة أكاديمية شاملة** بين نسختي الملف المرفقين (النسخة الأولى قبل التحكيم/المناقشة، والنسخة الثانية المعدلة بعدها) لنوع الملف: **" + docType + "**، بمستوى تدقيق: **" + strictness + "**.\n\n" +
-          "### أولًا: محاور المقارنة والتدقيق المطلوبة\n" +
-          "1. **رصد التعديلات المنهجية والعلمية:** حصر الإضافات، الحذوفات، وتعديلات العناوين والمباحث والنتائج بين النسختين، والتمييز بين «التعديلات الجوهرية الحقيقية» وبين «التعديلات الشكلية السطحية».\n" +
-          "2. **التحقق من تنفيذ التوصيات (إن أُرفق تقرير اللجنة):** مطابقة كل ملاحظة أو توصية طلبتها لجنة المناقشة/التحكيم مع ما نفذه الباحث فعليًا في النسخة المعدلة.\n" +
-          "3. **فحص التوثيق والمصادر:** رصد المصادر الجديدة المضافة، وتصويب تخريج الآيات والأحاديث والشواهد الشعرية.\n" +
-          "4. **مراجعة السلامة اللغوية والترقيم:** التأكد من معالجة الأخطاء النحوية والإملائية وعلامات الترقيم التي كانت في النسخة الأولى، وعدم ظهور أخطاء جديدة أثناء التعديل.\n\n" +
-          "### ثانيًا: هيكل «تقرير المطابقة الرسمي» للجهة المشرفة\n" +
-          "نظّم ردك في الأقسام الخمسة التالية بدقة:\n" +
-          "1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100).\n" +
-          "2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.\n" +
-          "3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].\n" +
-          "4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.\n" +
-          "5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).\n\n" +
-          "### قيود صارمة:\n" +
-          "- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.\n" +
-          "- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.";
+        return [
+          "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي معتمد لدى مجالس الدراسات العليا في تخصص: **" + specialty + "**، ومسار الدراسة هو: **" + trackText + "**.",
+          "",
+          roleInstruction,
+          "",
+          "مهمتك: إجراء **فحص مقارنة ومطابقة أكاديمية شاملة** بين نسختي الملف المرفقين (النسخة الأولى قبل التحكيم/المناقشة، والنسخة الثانية المعدلة بعدها) لنوع الملف: **" + docType + "**، بمستوى تدقيق: **" + strictness + "**.",
+          "",
+          "### أولًا: محاور المقارنة والتدقيق المطلوبة",
+          "1. **رصد التعديلات المنهجية والعلمية:** حصر الإضافات، الحذوفات، وتعديلات العناوين والمباحث والنتائج بين النسختين، والتمييز بين «التعديلات الجوهرية الحقيقية» وبين «التعديلات الشكلية السطحية».",
+          "2. **التحقق من تنفيذ التوصيات (إن أُرفق تقرير اللجنة):** مطابقة كل ملاحظة أو توصية طلبتها لجنة المناقشة/التحكيم مع ما نفذه الباحث فعليًا في النسخة المعدلة.",
+          "3. **فحص التوثيق والمصادر:** رصد المصادر الجديدة المضافة، وتصويب تخريج الآيات والأحاديث والشواهد الشعرية.",
+          "4. **مراجعة السلامة اللغوية والترقيم:** التأكد من معالجة الأخطاء النحوية والإملائية وعلامات الترقيم التي كانت في النسخة الأولى، وعدم ظهور أخطاء جديدة أثناء التعديل.",
+          "",
+          "### ثانيًا: هيكل «تقرير المطابقة الرسمي» للجهة المشرفة",
+          "نظّم ردك في الأقسام الخمسة التالية بدقة:",
+          "1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100).",
+          "2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.",
+          "3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].",
+          "4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.",
+          "5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).",
+          "",
+          "### قيود صارمة:",
+          "- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.",
+          "- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة."
+        ].join("\n");
       }
 
       let docSpecificRules = "";
       if (docType.includes("خطة بحث")) {
-        docSpecificRules = "\n- **مسار فحص خطة البحث (إلزامي):**\n  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).\n  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟\n  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ر
+        docSpecificRules = [
+          "- **مسار فحص خطة البحث (إلزامي):**",
+          "  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).",
+          "  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟",
+          "  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة."
+        ].join("\n");
+      } else {
+        docSpecificRules = [
+          "- **مسار فحص الفصول والرسالة (إلزامي):**",
+          "  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.",
+          "  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث."
+        ].join("\n");
+      }
+
+      return [
+        "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **" + specialty + "**، متمرس في مناقشة رسائل الماجستير والدكتوراه وتحكيم الأبحاث المحكّمة في الجامعات العربية.",
+        "",
+        "مهمتك: إجراء تحكيم علمي ومنهجي شامل ودقيق للملف المرفق، وفق المعطيات الآتية:",
+        "- **المسار المنهجي للدراسة:** " + trackText,
+        "- **نوع الملف المرفوع:** " + docType,
+        "- **مستوى الصرامة المطلوب:** " + strictness,
+        "",
+        "### توجيه الدور الأكاديمي:",
+        roleInstruction,
+        "",
+        "### أولًا: معايير التحكيم التخصصية والمنهجية",
+        "1. **البناء المنهجي والهيكلي:**",
+        "   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.",
+        "   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.",
+        docSpecificRules,
+        "",
+        "2. **العمق التخصصي وفق مسار الدراسة (" + trackText + "):**",
+        trackSpecificRules,
+        "   - **فحص المصادر الأساسية:** التحقق من وجود المصدر الأم أو الكتاب المدروس في قائمة المصادر، والاعتماد على أمهات الكتب الأصيلة قبل المراجع الثانوية.",
+        "   - **منهج التوثيق:** اتساق التوثيق في الحواشي وقائمة المصادر، والتحقق من سلامة الضبط النحوي لأسماء المؤلفين (الرفع لا الجر) واستكمال بيانات النشر.",
+        "",
+        "3. **ضبط النصوص الشرعية والأدبية:**",
+        "   - **القرآن الكريم:** التحقق من رسم الآيات ووضعها بين قوسين مزهرين ﴿ ﴾ وعزوها (السورة: رقم الآية).",
+        "   - **الحديث النبوي:** التحقق من ألفاظ الأحاديث وتخريجها من مصادرها الأصلية مع بيان درجتها عند الحاجة.",
+        "   - **الشعر والأمثال:** التحقق من صحة نسبة الأبيات وضبطها وعزوها إلى دواوينها.",
+        "",
+        "4. **السلامة اللغوية والأسلوبية وعلامات الترقيم:**",
+        "   - رصد الأخطاء النحوية والصرفية والإملائية (خاصة همزتي القطع والوصل والتاء المربوطة والألف اللينة).",
+        "   - **فحص علامات الترقيم والطباعة:** رصد استخدام الفاصلة الإنجليزية (,) بدل العربية (،) أو علامات التنصيص غير المنضبطة، ونقد الركاكة والحشو وضعف الربط.",
+        "",
+        "### ثانيًا: هيكل تقرير التحكيم المطلوب",
+        "نظّم ردك في الأقسام الخمسة التالية بدقة:",
+        "1. **بطاقة التقييم الموجزة:** ملخص عام للقيمة العلمية + جدول درجات تقديري من 100 يشمل: (أصالة الفكرة ومنهجيتها – العمق العلمي والتحليل – جودة المصادر والتوثيق – السلامة اللغوية والترقيم – التقييم العام).",
+        "2. **أبرز مواطن القوة:** نقاط محددة تبرز الجوانب المتميزة في عمل الباحث.",
+        "3. **مصفوفة الملاحظات التفصيلية:** جدول يضم الأعمدة: [المحور | موضع الملاحظة أو الصفحة | وصف الخلل العلمي أو اللغوي | المقترح التطويري أو التصويب].",
+        "4. **أسئلة المناقشة المتوقعة:** صياغة 5 إلى 7 أسئلة نقدية عميقة ومباشرة.",
+        "5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات وحكم الجاهزية (مع إتاحة تحميل التقرير في ملف Word .docx منسق إن أمكن).",
+        "",
+        "### قيود صارمة:",
+        "- إذا لم تجد ملفًا مرفقًا مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق ملف البحث (Word أو PDF) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ التحكيم فورًا.",
+        "- استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.",
+        "- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة."
+      ].join("\n");
+    }
+
+    function openPlagiarismCheck() {
+      const specialty = document.getElementById('specialty').value;
+      const plagPrompt = [
+        "أنت خبير أكاديمي متخصص في **فحص الأمانة العلمية والاقتباس المنهجي والاستلال** في تخصص: **" + specialty + "**.",
+        "",
+        "مهمتك: فحص الملف المرفق بدقة متناهية للكشف عن مواطن التشابه والاستلال غير المنضبط، وفق المحاور الأربعة التالية:",
+        "1. **الاقتباسات الحرفية غير المنضبطة:** رصد الفقرات التي يظهر أنها منقولة حرفيًا من مصادر تراثية أو حديثة دون وضعها بين علامتي تنصيص (\" ... \") أو دون عزو دقيق في الحاشية.",
+        "2. **التباين الأسلوبي المفاجئ:** كشف المواضع التي يتغير فيها الأسلوب اللغوي فجأة (مما يشير إلى النسخ واللصق من مصادر متعددة دون صياغة شخصية، أو الاعتماد على توليد آلي غير منقح).",
+        "3. **السرد المطوّل بلا شخصية علمية:** تحديد الصفحات أو المباحث التي اعتمد فيها الباحث على النقل المتتابع من مصدر واحد أو مصدرين دون تحليل أو تعقيب أو موازنة.",
+        "4. **التكرار الداخلي والحشو:** رصد الفقرات أو الأفكار المكررة داخل الملف نفسه.",
+        "",
+        "### هيكل التقرير المطلوب:",
+        "- **تقدير مستوى الأصالة العلمية (نسبة تقديرية للاعتماد على النقل مقابل التحليل الشخصي).**",
+        "- **جدول المواضع المرصودة:** [موضع الفقرة / الصفحة | نوع الخلل (اقتباس غير موثق / تباين أسلوبي / نقل مطوّل / تكرار) | الوصف الدقيق | مقترح إعادة الصياغة والتوثيق].",
+        "- **تنبيه أكاديمي:** وضّح في نهاية التقرير أن هذا الفحص هو «تدقيق منهجي وأسلوبي ذكي» لمساعدة الباحث قبل التقديم، ولا يُغني عن برامج الفحص الجامعية المعتمدة (مثل Turnitin).",
+        "",
+        "*(إذا لم تجد ملفًا مرفقًا، اطلب من المستخدم إرفاق ملفه عبر أيقونة المشبك 📎 ثم الضغط على إرسال).*"
+      ].join("\n");
+
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(plagPrompt).catch(() => {});
+      showToast("جاري فتح Claude لفحص الاستلال... أرفق ملفك (📎) ثم أرسل.");
+      const base = ["https:", "", "claude.ai", "new"].join("/");
+      const claudeUrl = base + "?q=" + encodeURIComponent(plagPrompt);
+      setTimeout(() => { window.open(claudeUrl, '_blank'); }, 400);
+    }
+
+    function launchAbstractTool(platform) {
+      const specialty = document.getElementById('specialty').value;
+      const absPrompt = [
+        "أنت أستاذ أكاديمي خبير في تخصص **" + specialty + "** والترجمة الأكاديمية.",
+        "مهمتك: قراءة الملف المرفق وصياغة **مستخلص علمي (Abstract)** احترافي باللغتين العربية والإنجليزية وفق المعايير المعتمدة في المجلات العلمية المحكّمة وعمادات الدراسات العليا:",
+        "1. **المستخلص العربي (في حدود 200–250 كلمة):** يتضمن بوضوح وسلاسة: (موضوع الدراسة وإشكاليتها، المنهج المتبع، أبرز النتائج التي توصلت إليها الدراسة، وأهم التوصيات)، متبوعًا بـ **5 كلمات مفتاحية (Keywords)** دقيقة.",
+        "2. **المستخلص الإنجليزي (English Abstract):** ترجمة أكاديمية رصينة ودقيقة للمستخلص العربي (وليست ترجمة حرفية ركيكة) مع ضبط المصطلحات التراثية والشرعية/اللغوية، متبوعًا بـ **5 Keywords**.",
+        "",
+        "*(إذا لم تجد ملفًا مرفقًا، اطلب من المستخدم إرفاق ملف الرسالة عبر أيقونة المشبك 📎 ثم الإرسال).*"
+      ].join("\n");
+
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(absPrompt).catch(() => {});
+      closeModal('abstractModal');
+
+      if (platform === 'claude') {
+        showToast("جاري فتح Claude لتوليد المستخلص... أرفق ملفك (📎).");
+        const base = ["https:", "", "claude.ai", "new"].join("/");
+        setTimeout(() => { window.open(base + "?q=" + encodeURIComponent(absPrompt), '_blank'); }, 400);
+      } else {
+        showToast("تم نسخ أمر المستخلص! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
+        const a = document.createElement('a');
+        a.href = ["https:", "", "gemini." + "google.com", "app"].join("/");
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }
+
+    function updatePrompt() {
+      document.getElementById('promptPreview').textContent = generatePromptText();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function copyPrompt() {
+      const text = generatePromptText();
+      incrementReviewCounter();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("تم نسخ أمر التحكيم بنجاح!");
+      });
+    }
+
+    function openClaudeDirect() {
+      const text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast("جاري فتح Claude... أرفق ملفك (📎) ثم أرسل.");
+      const base = ["https:", "", "claude.ai", "new"].join("/");
+      const claudeUrl = base + "?q=" + encodeURIComponent(text);
+      setTimeout(() => { window.open(claudeUrl, '_blank'); }, 400);
+    }
+
+    function openGeminiDirect() {
+      const text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast("تم نسخ الأمر! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
+      const a = document.createElement('a');
+      a.href = ["https:", "", "gemini." + "google.com", "app"].join("/");
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openWhatsAppDirect(e) {
+      e.preventDefault();
+      const waUrl = ["https:", "", "wa.me", "970598996030"].join("/");
+      window.open(waUrl, '_blank');
+    }
+
+    function sendFeedback(type) {
+      const name = document.getElementById('visitorName').value.trim() || "باحث/زائر";
+      const msg = document.getElementById('visitorMsg').value.trim();
+      if (!msg) {
+        showToast("يرجى كتابة ملاحظتك أو مقترحك أولًا.");
+        return;
+      }
+      const fullText = "مقترح حول أداة مِيزَان التحكيم العلمي:\nالمرسل: " + name + "\nالمحتوى: " + msg;
+      if (type === 'whatsapp') {
+        const waUrl = ["https:", "", "wa.me", "970598996030"].join("/") + "?text=" + encodeURIComponent(fullText);
+        window.open(waUrl, '_blank');
+      } else {
+        window.location.href = "mailto:basem_babli@hotmail.com" + encodeURIComponent("مقترح تطويري لأداة ميزان التحكيم العلمي") + "&body=" + encodeURIComponent(fullText);
+      }
+    }
+
+    setupDragAndDrop('mainDropZone', file => processMainFile(file));
+    setupDragAndDrop('beforeDropZone', file => processCompareFile('before', file));
+    setupDragAndDrop('afterDropZone', file => processCompareFile('after', file));
+
+    updatePrompt();
+    initCounters();
+  </script>
+</body>
+</html>
