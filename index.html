@@ -6,7 +6,7 @@
   <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
   <script>
     (function() {
-      const s = document.createElement('script');
+      var s = document.createElement('script');
       s.src = ["https:", "", "cdnjs." + "cloudflare.com", "ajax", "libs", "jszip", "3.10.1", "jszip.min.js"].join("/");
       document.head.appendChild(s);
     })();
@@ -68,27 +68,10 @@
       gap: 0.7rem;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
+    .brand h1 { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
     .brand p { font-size: 0.83rem; opacity: 0.9; }
-
-    .top-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .live-counters {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
+    .top-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .live-counters { display: flex; flex-direction: column; gap: 0.3rem; }
 
     .counter-pill {
       display: flex;
@@ -146,9 +129,7 @@
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .dashboard { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .dashboard { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
@@ -181,9 +162,7 @@
       margin-bottom: 0.65rem;
     }
 
-    @media (max-width: 600px) {
-      .role-selector { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 600px) { .role-selector { grid-template-columns: repeat(2, 1fr); } }
 
     .role-btn {
       padding: 0.52rem 0.35rem;
@@ -229,9 +208,7 @@
       margin-bottom: 0.8rem;
     }
 
-    @media (max-width: 650px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
     label { display: block; font-weight: 700; margin-bottom: 0.22rem; font-size: 0.82rem; }
 
@@ -255,9 +232,7 @@
       margin-bottom: 0.6rem;
     }
 
-    @media (max-width: 720px) {
-      .actions-3 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .actions-3 { grid-template-columns: 1fr; } }
 
     .btn {
       padding: 0.68rem 0.75rem;
@@ -339,9 +314,7 @@
       margin-top: 0.6rem;
     }
 
-    @media (max-width: 550px) {
-      .stats-grid-5 { grid-template-columns: repeat(3, 1fr); }
-    }
+    @media (max-width: 550px) { .stats-grid-5 { grid-template-columns: repeat(3, 1fr); } }
 
     .stat-item {
       background: var(--soft-green);
@@ -424,11 +397,7 @@
       transition: width 0.3s;
     }
 
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.36rem;
-    }
+    .checklist-grid { display: grid; grid-template-columns: 1fr; gap: 0.36rem; }
 
     .check-item {
       display: flex;
@@ -469,37 +438,13 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
 
-    .guide-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.6rem;
-      font-size: 0.84rem;
-    }
-
-    .guide-table th, .guide-table td {
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.65rem;
-      text-align: right;
-    }
-
+    .guide-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.84rem; }
+    .guide-table th, .guide-table td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: right; }
     .guide-table th { background: var(--soft-green); color: var(--primary); }
 
-    .feedback-bar {
-      max-width: 1260px;
-      margin: 0 auto 1rem;
-      padding: 0 1rem;
-    }
-
-    .feedback-flex {
-      display: grid;
-      grid-template-columns: 1fr 2fr auto;
-      gap: 0.6rem;
-      align-items: center;
-    }
-
-    @media (max-width: 800px) {
-      .feedback-flex { grid-template-columns: 1fr; }
-    }
+    .feedback-bar { max-width: 1260px; margin: 0 auto 1rem; padding: 0 1rem; }
+    .feedback-flex { display: grid; grid-template-columns: 1fr 2fr auto; gap: 0.6rem; align-items: center; }
+    @media (max-width: 800px) { .feedback-flex { grid-template-columns: 1fr; } }
 
     .toast {
       position: fixed;
@@ -548,11 +493,11 @@
       <div class="live-counters">
         <div class="counter-pill">
           <span class="c-lbl">طلب تحكيم</span>
-          <span class="c-num" id="reviewCounter">...</span>
+          <span class="c-num" id="reviewCounter">0</span>
         </div>
         <div class="counter-pill">
           <span class="c-lbl">زيارة</span>
-          <span class="c-num" id="visitCounter">...</span>
+          <span class="c-num" id="visitCounter">1</span>
         </div>
       </div>
 
@@ -790,15 +735,122 @@
 
   <div id="toast" class="toast">تم النسخ بنجاح!</div>
 
-  <script>
-    let currentRole = 'researcher';
-    let docDataBefore = null;
-    let docDataAfter = null;
+  <!-- قوالب النصوص المخفية المحمية من التفاف الأسطر -->
+  <textarea id="tpl-general" style="display:none">- **معايير المسار النظري التحليلي:**
+  1. التمييز الواضح بين «السرد والجمع المجرد» وبين «التحليل، والموازنة، وإبراز شخصية الباحث العلمية» في خواتم المباحث.
+  2. فحص الأمانة العلمية: التفريق بين النقل الحرفي (بين علامتي تنصيص) وبين إعادة الصياغة، وتجنب الاعتماد على المراجع الوسيطة عند توفر المصادر الأصيلة.</textarea>
 
-    const counterBase = ["https:", "", "api." + "counterapi.dev", "v1", "mizan-babli-iug"].join("/");
+  <textarea id="tpl-manuscript" style="display:none">- **معايير مسار تحقيق المخطوطات التراثية (إلزامي):**
+  1. **قسم الدراسة:** التحقق من توثيق نسبة الكتاب لمؤلفه، وبيان منهج المؤلف ومصادره، ووصف النسخ الخطية وصفًا ماديًا دقيقًا (عدد الأوراق، المسطرة، الخط، الناسخ، تاريخ النسخ) مع إرفاق نماذج مصورة منها وبيان رموزها.
+  2. **قسم النص المحقَّق:** فحص دقة إثبات فروق النسخ في الحاشية دون إثقالها، وضبط النص بالشكل عند اللبس، وتخريج الآيات والأحاديث والأشعار، والتعريف بالأعلام والبلدان والفرق والمصطلحات الغريبة باختصار علمي رصين.
+  3. **الفهارس الفنية:** التحقق من اكتمال الفهارس الكاشفة (الآيات، الأحاديث، الأشعار، الأعلام، الكتب الواردة في النص، المصادر والمراجع).</textarea>
+
+  <textarea id="tpl-grammar" style="display:none">- **معايير مسار الدراسات النحوية والصرفية (إلزامي):**
+  1. دقة تحرير مسائل الخلاف النحوي بين المدارس (البصريين، الكوفيين، البغداديين، الأندلسيين) وعدم الخلط بين آراء الأعلام ومذاهبهم.
+  2. فحص صحة نسبة الأقوال إلى أصحابها من مصادرها الأصلية (كالكتاب لسيبويه، والمقتضب، والإنصاف، وشرح الكافية).
+  3. التدقيق في تخريج الشواهد القرآنية (مع ربطها بالقراءات السبع أو العشر عند الحاجة)، والشواهد الشعرية (نسبتها، وضبط موضع الشاهد فيها، والتمييز بين المحتج به والمولد).</textarea>
+
+  <textarea id="tpl-rhetoric" style="display:none">- **معايير مسار الدراسات البلاغية والنقدية (إلزامي):**
+  1. التحقق من تجاوز «التنظير المجرد» إلى «التحليل التطبيقي العميق» للنصوص الأدبية أو القرآنية والكشف عن أسرارها الجمالية والدلالية.
+  2. دقة توظيف المصطلحات البلاغية التراثية (المعاني، البيان، البديع) وعدم الخلط بينها وبين المصطلحات النقدية الحديثة أو إسقاط النظريات الغربية قسرًا على النص التراثي.
+  3. سلامة التذوق الأدبي، ودقة الموازنة بين النصوص أو الشعراء أو النقاد وفق معايير موضوعية.</textarea>
+
+  <textarea id="tpl-fiqh" style="display:none">- **معايير مسار الدراسات الفقهية والأصولية (إلزامي):**
+  1. الالتزام بالمنهجية الفقهية الدقيقة في عرض المسائل: (تصوير المسألة بدقة، تحرير محل النزاع، ذكر الأقوال مرتبة، عزو كل قول إلى مصادره المعتمدة في المذاهب الأربعة وغيرها، عرض الأدلة ومناقشتها، ثم الترجيح المعلل).
+  2. عزو الأقوال الفقهية إلى أمهات كتب كل مذهب (لا إلى كتب الفقه المقارن الحديثة وحدها).
+  3. تخريج الأحاديث والآثار من دواوين السنة المعتمدة مع بيان درجتها صحةً وضعفًا؛ لأن بناء الحكم الفقهي يتوقف على ثبوت الدليل.</textarea>
+
+  <textarea id="tpl-tafsir" style="display:none">- **معايير مسار الدراسات التفسيرية والحديثية (إلزامي):**
+  1. **في التفسير وعلوم القرآن:** التحقق من الرجوع إلى أمهات كتب التفسير بالمأثور والرأي، ودقة توجيه القراءات القرآنية وأثرها في المعنى، والالتزام بقواعد الترجيح بين أقوال المفسرين.
+  2. **في الحديث وعلومه:** التحقق من دقة التخريج من المصادر الأصلية (الكتب التسعة والمسانيد والمعاجم)، وسلامة دراسة الأسانيد والحكم على الرواة جرحًا وتعديلًا، ودقة استنباط فقه الحديث.</textarea>
+
+  <textarea id="tpl-plan" style="display:none">- **مسار فحص خطة البحث (إلزامي):**
+  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).
+  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟
+  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة.</textarea>
+
+  <textarea id="tpl-chapter" style="display:none">- **مسار فحص الفصول والرسالة (إلزامي):**
+  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.
+  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث.</textarea>
+
+  <textarea id="tpl-main-body" style="display:none">### أولًا: معايير التحكيم التخصصية والمنهجية
+1. **البناء المنهجي والهيكلي:**
+   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.
+   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.
+{{DOC_RULES}}
+
+2. **العمق التخصصي وفق مسار الدراسة ({{TRACK}}):**
+{{TRACK_RULES}}
+   - **فحص المصادر الأساسية:** التحقق من وجود المصدر الأم أو الكتاب المدروس في قائمة المصادر، والاعتماد على أمهات الكتب الأصيلة قبل المراجع الثانوية.
+   - **منهج التوثيق:** اتساق التوثيق في الحواشي وقائمة المصادر، والتحقق من سلامة الضبط النحوي لأسماء المؤلفين (الرفع لا الجر) واستكمال بيانات النشر.
+
+3. **ضبط النصوص الشرعية والأدبية:**
+   - **القرآن الكريم:** التحقق من رسم الآيات ووضعها بين قوسين مزهرين ﴿ ﴾ وعزوها (السورة: رقم الآية).
+   - **الحديث النبوي:** التحقق من ألفاظ الأحاديث وتخريجها من مصادرها الأصلية مع بيان درجتها عند الحاجة.
+   - **الشعر والأمثال:** التحقق من صحة نسبة الأبيات وضبطها وعزوها إلى دواوينها.
+
+4. **السلامة اللغوية والأسلوبية وعلامات الترقيم:**
+   - رصد الأخطاء النحوية والصرفية والإملائية (خاصة همزتي القطع والوصل والتاء المربوطة والألف اللينة).
+   - **فحص علامات الترقيم والطباعة:** رصد استخدام الفاصلة الإنجليزية (,) بدل العربية (،) أو علامات التنصيص غير المنضبطة، ونقد الركاكة والحشو وضعف الربط.
+
+### ثانيًا: هيكل تقرير التحكيم المطلوب
+نظّم ردك في الأقسام الخمسة التالية بدقة:
+1. **بطاقة التقييم الموجزة:** ملخص عام للقيمة العلمية + جدول درجات تقديري من 100 يشمل: (أصالة الفكرة ومنهجيتها – العمق العلمي والتحليل – جودة المصادر والتوثيق – السلامة اللغوية والترقيم – التقييم العام).
+2. **أبرز مواطن القوة:** نقاط محددة تبرز الجوانب المتميزة في عمل الباحث.
+3. **مصفوفة الملاحظات التفصيلية:** جدول يضم الأعمدة: [المحور | موضع الملاحظة أو الصفحة | وصف الخلل العلمي أو اللغوي | المقترح التطويري أو التصويب].
+4. **أسئلة المناقشة المتوقعة:** صياغة 5 إلى 7 أسئلة نقدية عميقة ومباشرة.
+5. **التوصية الختامية للمحكم:** خلاصة توجيهية بأهم الأولويات وحكم الجاهزية (مع إتاحة تحميل التقرير في ملف Word .docx منسق إن أمكن).
+
+### قيود صارمة:
+- إذا لم تجد ملفًا مرفقًا مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق ملف البحث (Word أو PDF) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ التحكيم فورًا.
+- استند حصريًا إلى محتوى الملف المرفق ولا تخترع نصوصًا أو صفحات غير موجودة.
+- التزم بالموضوعية الأكاديمية واللغة العربية الفصيحة الرصينة.</textarea>
+
+  <textarea id="tpl-authority" style="display:none">### أولًا: محاور المقارنة والتدقيق المطلوبة
+1. **رصد التعديلات المنهجية والعلمية:** حصر الإضافات، الحذوفات، وتعديلات العناوين والمباحث والنتائج بين النسختين، والتمييز بين «التعديلات الجوهرية الحقيقية» وبين «التعديلات الشكلية السطحية».
+2. **التحقق من تنفيذ التوصيات (إن أُرفق تقرير اللجنة):** مطابقة كل ملاحظة أو توصية طلبتها لجنة المناقشة/التحكيم مع ما نفذه الباحث فعليًا في النسخة المعدلة.
+3. **فحص التوثيق والمصادر:** رصد المصادر الجديدة المضافة، وتصويب تخريج الآيات والأحاديث والشواهد الشعرية.
+4. **مراجعة السلامة اللغوية والترقيم:** التأكد من معالجة الأخطاء النحوية والإملائية وعلامات الترقيم التي كانت في النسخة الأولى، وعدم ظهور أخطاء جديدة أثناء التعديل.
+
+### ثانيًا: هيكل «تقرير المطابقة الرسمي» للجهة المشرفة
+نظّم ردك في الأقسام الخمسة التالية بدقة:
+1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100).
+2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.
+3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].
+4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.
+5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).
+
+### قيود صارمة:
+- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.
+- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.</textarea>
+
+  <textarea id="tpl-plag" style="display:none">مهمتك: فحص الملف المرفق بدقة متناهية للكشف عن مواطن التشابه والاستلال غير المنضبط، وفق المحاور الأربعة التالية:
+1. **الاقتباسات الحرفية غير المنضبطة:** رصد الفقرات التي يظهر أنها منقولة حرفيًا من مصادر تراثية أو حديثة دون وضعها بين علامتي تنصيص (" ... ") أو دون عزو دقيق في الحاشية.
+2. **التباين الأسلوبي المفاجئ:** كشف المواضع التي يتغير فيها الأسلوب اللغوي فجأة (مما يشير إلى النسخ واللصق من مصادر متعددة دون صياغة شخصية، أو الاعتماد على توليد آلي غير منقح).
+3. **السرد المطوّل بلا شخصية علمية:** تحديد الصفحات أو المباحث التي اعتمد فيها الباحث على النقل المتتابع من مصدر واحد أو مصدرين دون تحليل أو تعقيب أو موازنة.
+4. **التكرار الداخلي والحشو:** رصد الفقرات أو الأفكار المكررة داخل الملف نفسه.
+
+### هيكل التقرير المطلوب:
+- **تقدير مستوى الأصالة العلمية (نسبة تقديرية للاعتماد على النقل مقابل التحليل الشخصي).**
+- **جدول المواضع المرصودة:** [موضع الفقرة / الصفحة | نوع الخلل (اقتباس غير موثق / تباين أسلوبي / نقل مطوّل / تكرار) | الوصف الدقيق | مقترح إعادة الصياغة والتوثيق].
+- **تنبيه أكاديمي:** وضّح في نهاية التقرير أن هذا الفحص هو «تدقيق منهجي وأسلوبي ذكي» لمساعدة الباحث قبل التقديم، ولا يُغني عن برامج الفحص الجامعية المعتمدة (مثل Turnitin).
+
+*(إذا لم تجد ملفًا مرفقًا، اطلب من المستخدم إرفاق ملفه عبر أيقونة المشبك 📎 ثم الضغط على إرسال).*</textarea>
+
+  <textarea id="tpl-abstract" style="display:none">مهمتك: قراءة الملف المرفق وصياغة **مستخلص علمي (Abstract)** احترافي باللغتين العربية والإنجليزية وفق المعايير المعتمدة في المجلات العلمية المحكّمة وعمادات الدراسات العليا:
+1. **المستخلص العربي (في حدود 200–250 كلمة):** يتضمن بوضوح وسلاسة: (موضوع الدراسة وإشكاليتها، المنهج المتبع، أبرز النتائج التي توصلت إليها الدراسة، وأهم التوصيات)، متبوعًا بـ **5 كلمات مفتاحية (Keywords)** دقيقة.
+2. **المستخلص الإنجليزي (English Abstract):** ترجمة أكاديمية رصينة ودقيقة للمستخلص العربي (وليست ترجمة حرفية ركيكة) مع ضبط المصطلحات التراثية والشرعية/اللغوية، متبوعًا بـ **5 Keywords**.
+
+*(إذا لم تجد ملفًا مرفقًا، اطلب من المستخدم إرفاق ملف الرسالة عبر أيقونة المشبك 📎 ثم الإرسال).*</textarea>
+
+  <script>
+    var currentRole = 'researcher';
+    var docDataBefore = null;
+    var docDataAfter = null;
+    var counterBase = ["https:", "", "api." + "counterapi.dev", "v1", "mizan-babli-iug"].join("/");
 
     function setupDragAndDrop(zoneId, onFileDrop) {
-      const zone = document.getElementById(zoneId);
+      var zone = document.getElementById(zoneId);
       if (!zone) return;
 
       ['dragenter', 'dragover'].forEach(function(evtName) {
@@ -818,47 +870,47 @@
       });
 
       zone.addEventListener('drop', function(e) {
-        const files = e.dataTransfer.files;
+        var files = e.dataTransfer.files;
         if (files && files.length > 0) onFileDrop(files[0]);
       });
     }
 
     async function analyzeFileMetrics(file) {
-      let paragraphs = [];
+      var paragraphs = [];
       if (file.name.toLowerCase().endsWith('.txt')) {
-        const text = await file.text();
+        var text = await file.text();
         paragraphs = text.split(/\n+/).map(function(p) { return p.trim(); }).filter(function(p) { return p.length > 0; });
       } else if (typeof JSZip !== 'undefined') {
-        const buffer = await file.arrayBuffer();
-        const zip = await JSZip.loadAsync(buffer);
-        const docXmlFile = zip.file('word/document.xml');
+        var buffer = await file.arrayBuffer();
+        var zip = await JSZip.loadAsync(buffer);
+        var docXmlFile = zip.file('word/document.xml');
         if (!docXmlFile) throw new Error("Invalid docx");
-        const xmlText = await docXmlFile.async('string');
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-        const pNodes = xmlDoc.getElementsByTagName('w:p');
-        for (let i = 0; i < pNodes.length; i++) {
-          const tNodes = pNodes[i].getElementsByTagName('w:t');
-          let pText = '';
-          for (let j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
+        var xmlText = await docXmlFile.async('string');
+        var parser = new DOMParser();
+        var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+        var pNodes = xmlDoc.getElementsByTagName('w:p');
+        for (var i = 0; i < pNodes.length; i++) {
+          var tNodes = pNodes[i].getElementsByTagName('w:t');
+          var pText = '';
+          for (var j = 0; j < tNodes.length; j++) pText += tNodes[j].textContent;
           if (pText.trim().length > 0) paragraphs.push(pText.trim());
         }
       } else {
         throw new Error("Library not ready");
       }
 
-      const fullText = paragraphs.join(' ');
-      const wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
-      const words = wordsArr.length;
+      var fullText = paragraphs.join(' ');
+      var wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
+      var words = wordsArr.length;
 
-      const sentences = fullText.split(/[.؟!\n]+/).map(function(s) {
+      var sentences = fullText.split(/[.؟!\n]+/).map(function(s) {
         return s.trim().replace(/\s+/g, ' ');
       }).filter(function(s) {
         return s.split(' ').length >= 8;
       });
 
-      const seen = new Set();
-      let dupWords = 0;
+      var seen = new Set();
+      var dupWords = 0;
       sentences.forEach(function(s) {
         if (seen.has(s)) {
           dupWords += s.split(' ').length;
@@ -866,11 +918,11 @@
           seen.add(s);
         }
       });
-      const dupRate = words > 0 ? Math.min(100, ((dupWords / words) * 100)).toFixed(1) : 0;
+      var dupRate = words > 0 ? Math.min(100, ((dupWords / words) * 100)).toFixed(1) : 0;
 
-      const badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
-      const extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
-      const sentenceSet = new Set(sentences);
+      var badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
+      var extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
+      var sentenceSet = new Set(sentences);
 
       return { words: words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas: badCommas, extraSpaces: extraSpaces, sentenceSet: sentenceSet };
     }
@@ -880,9 +932,9 @@
       document.getElementById('fileNameDisplay').textContent = "جاري الفحص الشامل: " + file.name + "...";
 
       try {
-        const res = await analyzeFileMetrics(file);
+        var res = await analyzeFileMetrics(file);
         document.getElementById('fileNameDisplay').textContent = "تم فحص: " + file.name;
-        const pages = Math.max(1, Math.ceil(res.words / 250));
+        var pages = Math.max(1, Math.ceil(res.words / 250));
 
         document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
         document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
@@ -895,9 +947,9 @@
         document.getElementById('spaceBox').classList.toggle('warn', res.extraSpaces > 10);
         document.getElementById('statsGrid').style.display = 'grid';
 
-        const banner = document.getElementById('adviceBanner');
+        var banner = document.getElementById('adviceBanner');
         banner.style.display = 'block';
-        let notes = [];
+        var notes = [];
         if (res.words > 12000) notes.push("⚠️ حجم الملف كبير؛ يُنصح بتقسيمه فصولًا.");
         if (res.dupRate > 5) notes.push("⚠️ وُجد تكرار داخلي بنسبة " + res.dupRate + "% بين فقرات الملف.");
         if (res.badCommas > 0) notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة إنجليزية (,) بدل العربية (،).");
@@ -914,7 +966,7 @@
     async function processCompareFile(type, file) {
       if (!file) return;
       try {
-        const res = await analyzeFileMetrics(file);
+        var res = await analyzeFileMetrics(file);
         if (type === 'before') {
           docDataBefore = res;
           document.getElementById('beforeLabel').textContent = file.name + " (" + res.words.toLocaleString('ar-EG') + " كلمة)";
@@ -924,20 +976,18 @@
         }
 
         if (docDataBefore && docDataAfter) {
-          const diff = docDataAfter.words - docDataBefore.words;
-          const diffSign = diff > 0 ? "+" + diff.toLocaleString('ar-EG') : diff.toLocaleString('ar-EG');
+          var diff = docDataAfter.words - docDataBefore.words;
+          var diffSign = diff > 0 ? "+" + diff.toLocaleString('ar-EG') : diff.toLocaleString('ar-EG');
 
-          let common = 0;
+          var common = 0;
           docDataBefore.sentenceSet.forEach(function(s) { if (docDataAfter.sentenceSet.has(s)) common++; });
-          const maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
-          const similarityPct = ((common / maxLen) * 100).toFixed(1);
-          const changePct = (100 - parseFloat(similarityPct)).toFixed(1);
+          var maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
+          var similarityPct = ((common / maxLen) * 100).toFixed(1);
+          var changePct = (100 - parseFloat(similarityPct)).toFixed(1);
 
-          const resBox = document.getElementById('compareResult');
+          var resBox = document.getElementById('compareResult');
           resBox.style.display = 'block';
-          resBox.innerHTML = "<strong>نتيجة المطابقة والتشابه:</strong><br>" +
-            "• نسبة التشابه النصي بين الملفين: <strong>" + similarityPct + "%</strong> (نسبة التعديل والتغيير الفعلي: <strong>" + changePct + "%</strong>).<br>" +
-            "• الفارق الكمي: <strong>" + diffSign + "</strong> كلمة. أرفق النسختين في المنصة لإصدار تقرير المطابقة التفصيلي.";
+          resBox.innerHTML = "<strong>نتيجة المطابقة والتشابه:</strong><br>• نسبة التشابه النصي بين الملفين: <strong>" + similarityPct + "%</strong> (نسبة التعديل والتغيير الفعلي: <strong>" + changePct + "%</strong>).<br>• الفارق الكمي: <strong>" + diffSign + "</strong> كلمة. أرفق النسختين في المنصة لإصدار تقرير المطابقة التفصيلي.";
         }
       } catch (e) {
         showToast("تأكد أن الملف بصيغة Word حديثة (.docx).");
@@ -946,200 +996,52 @@
 
     function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
 
-    setupDragAndDrop('mainDropZone', function(file) { processMainFile(file); });
-    setupDragAndDrop('beforeDropZone', function(file) { processCompareFile('before', file); });
-    setupDragAndDrop('afterDropZone', function(file) { processCompareFile('after', file); });
-
     function toggleDark() { document.body.classList.toggle('dark'); }
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     function togglePromptPreview() {
-      const box = document.getElementById('promptPreview');
+      var box = document.getElementById('promptPreview');
       box.style.display = (box.style.display === 'block') ? 'none' : 'block';
     }
 
     function updateProgress() {
-      const checks = document.querySelectorAll('.ready-chk');
-      const checked = document.querySelectorAll('.ready-chk:checked').length;
-      const pct = Math.round((checked / checks.length) * 100);
+      var checks = document.querySelectorAll('.ready-chk');
+      var checked = document.querySelectorAll('.ready-chk:checked').length;
+      var pct = Math.round((checked / checks.length) * 100);
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('readinessPercent').textContent = pct + '%';
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
+      var toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
       setTimeout(function() { toast.classList.remove('show'); }, 3500);
     }
 
     function downloadReportAsWord() {
-      const raw = document.getElementById('reportPasteArea').value.trim();
+      var raw = document.getElementById('reportPasteArea').value.trim();
       if (!raw) {
         showToast("يرجى لصق نص التقرير أولًا قبل التحميل.");
         return;
       }
-      const formattedHtml = raw
+      var formattedHtml = raw
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/^### (.*$)/gim, '<h3 style="color:#143628; margin-top:14px;">$1</h3>')
         .replace(/^## (.*$)/gim, '<h2 style="color:#143628; border-bottom:1px solid #c59b27; padding-bottom:4px; margin-top:18px;">$1</h2>')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\n/g, '<br>');
 
-      const docContent = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير التحكيم العلمي - ميزان</title></head>' +
+      var docContent = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير التحكيم العلمي - ميزان</title></head>' +
         '<body style="font-family: Traditional Arabic, Segoe UI, Arial, sans-serif; direction: rtl; text-align: right; line-height: 1.8; padding: 20px;">' +
         '<div style="border-bottom: 2px solid #143628; padding-bottom: 10px; margin-bottom: 20px; text-align: center;">' +
         '<h1 style="color: #143628; margin: 0; font-size: 22pt;">مِيزَان التحكيم العلمي</h1>' +
         '<p style="color: #555; margin: 4px 0 0; font-size: 12pt;">إعداد وتصميم: د. باسم عبد الرحمن البابلي — أستاذ مشارك في النحو والصرف (الجامعة الإسلامية بغزة)</p>' +
         '</div><div style="font-size: 14pt;">' + formattedHtml + '</div></body></html>';
 
-      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      var blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
       a.href = url;
-      a.download = 'تقرير_التحكيم_العلمي_ميزان.doc';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("تم تحميل تقرير التحكيم بصيغة Word بنجاح!");
-      closeModal('wordModal');
-    }
-
-    const roleConfigs = {
-      researcher: {
-        desc: "<strong>وضع الباحث:</strong> يُركز التقرير على كشف الثغرات وتصويبها خطوة بخطوة، وتدريبك على أسئلة المناقشة المتوقعة.",
-        promptNote: "المستخدم هو **الباحث (مُعدّ الدراسة)**؛ لذا اجعل خطابك موجّهًا إليه بأسلوب أكاديمي توجيهي دقيق يساعده على تلافي الأخطاء، وتقوية الحجج العلمية، والاستعداد للدفاع عن رسالته أمام لجنة المناقشة."
-      },
-      examiner: {
-        desc: "<strong>وضع المُناقش / المُحكّم:</strong> يصوغ التقرير بلغة «تقرير لجنة المناقشة الرسمي» مع تكثيف النقد وأرقام الصفحات.",
-        promptNote: "المستخدم هو **عضو لجنة المناقشة والحكم (مُحكّم علمي)**؛ لذا صُغ التقرير بلغة «تقرير المناقشة الرسمي» الجاهز للاعتماد في مجالس الدراسات العليا، مع التركيز على المسائل الجدلية، والثغرات المنهجية الدقيقة، وتزويد المناقش بأسئلة نقدية عميقة مدعومة بأرقام الصفحات أو المواضع."
-      },
-      supervisor: {
-        desc: "<strong>وضع المُشرف العلمي:</strong> يركز على مراجعة البناء الهيكلي وتحديد المواضع التي تحتاج إعادة صياغة قبل الإجازة.",
-        promptNote: "المستخدم هو **الأستاذ المُشرف على الرسالة**؛ لذا ركّز في تقريرك على تقييم نضج العمل العلمي، وتحديد الفجوات المنهجية واللغوية التي يجب توجيه الطالب لإصلاحها قبل تشكيل لجنة المناقشة، مع تقديم حكم واضح حول مدى جاهزية النص للإجازة."
-      },
-      authority: {
-        desc: "<strong>وضع الجهة المشرفة (مقارنة قبل وبعد):</strong> لمقارنة نسختي الرسالة قبل المناقشة وبعدها وحساب نسبة التشابه والتعديل.",
-        promptNote: "المستخدم هو **الجهة المشرفة على الدراسات العليا (عمادة الدراسات العليا / رئاسة القسم / لجنة المتابعة)**، وسيرفق لك نسختين من الملف (النسخة قبل التحكيم/المناقشة، والنسخة المعدلة بعدها، مع ملاحظات اللجنة إن وُجدت)."
-      }
-    };
-
-    const trackRulesMap = {
-      general: [
-        "- **معايير المسار النظري التحليلي:**",
-        "  1. التمييز الواضح بين «السرد والجمع المجرد» وبين «التحليل، والموازنة، وإبراز شخصية الباحث العلمية» في خواتم المباحث.",
-        "  2. فحص الأمانة العلمية: التفريق بين النقل الحرفي (بين علامتي تنصيص) وبين إعادة الصياغة، وتجنب الاعتماد على المراجع الوسيطة عند توفر المصادر الأصيلة."
-      ].join("\n"),
-      manuscript: [
-        "- **معايير مسار تحقيق المخطوطات التراثية (إلزامي):**",
-        "  1. **قسم الدراسة:** التحقق من توثيق نسبة الكتاب لمؤلفه، وبيان منهج المؤلف ومصادره، ووصف النسخ الخطية وصفًا ماديًا دقيقًا (عدد الأوراق، المسطرة، الخط، الناسخ، تاريخ النسخ) مع إرفاق نماذج مصورة منها وبيان رموزها.",
-        "  2. **قسم النص المحقَّق:** فحص دقة إثبات فروق النسخ في الحاشية دون إثقالها، وضبط النص بالشكل عند اللبس، وتخريج الآيات والأحاديث والأشعار، والتعريف بالأعلام والبلدان والفرق والمصطلحات الغريبة باختصار علمي رصين.",
-        "  3. **الفهارس الفنية:** التحقق من اكتمال الفهارس الكاشفة (الآيات، الأحاديث، الأشعار، الأعلام، الكتب الواردة في النص، المصادر والمراجع)."
-      ].join("\n"),
-      grammar: [
-        "- **معايير مسار الدراسات النحوية والصرفية (إلزامي):**",
-        "  1. دقة تحرير مسائل الخلاف النحوي بين المدارس (البصريين، الكوفيين، البغداديين، الأندلسيين) وعدم الخلط بين آراء الأعلام ومذاهبهم.",
-        "  2. فحص صحة نسبة الأقوال إلى أصحابها من مصادرها الأصلية (كالكتاب لسيبويه، والمقتضب، والإنصاف، وشرح الكافية).",
-        "  3. التدقيق في تخريج الشواهد القرآنية (مع ربطها بالقراءات السبع أو العشر عند الحاجة)، والشواهد الشعرية (نسبتها، وضبط موضع الشاهد فيها، والتمييز بين المحتج به والمولد)."
-      ].join("\n"),
-      rhetoric: [
-        "- **معايير مسار الدراسات البلاغية والنقدية (إلزامي):**",
-        "  1. التحقق من تجاوز «التنظير المجرد» إلى «التحليل التطبيقي العميق» للنصوص الأدبية أو القرآنية والكشف عن أسرارها الجمالية والدلالية.",
-        "  2. دقة توظيف المصطلحات البلاغية التراثية (المعاني، البيان، البديع) وعدم الخلط بينها وبين المصطلحات النقدية الحديثة أو إسقاط النظريات الغربية قسرًا على النص التراثي.",
-        "  3. سلامة التذوق الأدبي، ودقة الموازنة بين النصوص أو الشعراء أو النقاد وفق معايير موضوعية."
-      ].join("\n"),
-      fiqh: [
-        "- **معايير مسار الدراسات الفقهية والأصولية (إلزامي):**",
-        "  1. الالتزام بالمنهجية الفقهية الدقيقة في عرض المسائل: (تصوير المسألة بدقة، تحرير محل النزاع، ذكر الأقوال مرتبة، عزو كل قول إلى مصادره المعتمدة في المذاهب الأربعة وغيرها، عرض الأدلة ومناقشتها، ثم الترجيح المعلل).",
-        "  2. عزو الأقوال الفقهية إلى أمهات كتب كل مذهب (لا إلى كتب الفقه المقارن الحديثة وحدها).",
-        "  3. تخريج الأحاديث والآثار من دواوين السنة المعتمدة مع بيان درجتها صحةً وضعفًا؛ لأن بناء الحكم الفقهي يتوقف على ثبوت الدليل."
-      ].join("\n"),
-      tafsir: [
-        "- **معايير مسار الدراسات التفسيرية والحديثية (إلزامي):**",
-        "  1. **في التفسير وعلوم القرآن:** التحقق من الرجوع إلى أمهات كتب التفسير بالمأثور والرأي، ودقة توجيه القراءات القرآنية وأثرها في المعنى، والالتزام بقواعد الترجيح بين أقوال المفسرين.",
-        "  2. **في الحديث وعلومه:** التحقق من دقة التخريج من المصادر الأصلية (الكتب التسعة والمسانيد والمعاجم)، وسلامة دراسة الأسانيد والحكم على الرواة جرحًا وتعديلًا، ودقة استنباط فقه الحديث."
-      ].join("\n")
-    };
-
-    function setRole(role) {
-      currentRole = role;
-      document.querySelectorAll('.role-btn').forEach(function(btn) { btn.classList.remove('active'); });
-      document.getElementById('role-' + role).classList.add('active');
-      document.getElementById('roleDesc').innerHTML = roleConfigs[role].desc;
-      document.getElementById('comparePanel').style.display = (role === 'authority') ? 'block' : 'none';
-      updatePrompt();
-    }
-
-    function generatePromptText() {
-      const specialty = document.getElementById('specialty').value;
-      const trackKey = document.getElementById('studyTrack').value;
-      const trackText = document.getElementById('studyTrack').options[document.getElementById('studyTrack').selectedIndex].text;
-      const docType = document.getElementById('docType').value;
-      const strictness = document.getElementById('strictness').value;
-      const roleInstruction = roleConfigs[currentRole].promptNote;
-      const trackSpecificRules = trackRulesMap[trackKey];
-
-      if (currentRole === 'authority') {
-        return [
-          "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي معتمد لدى مجالس الدراسات العليا في تخصص: **" + specialty + "**، ومسار الدراسة هو: **" + trackText + "**.",
-          "",
-          roleInstruction,
-          "",
-          "مهمتك: إجراء **فحص مقارنة ومطابقة أكاديمية شاملة** بين نسختي الملف المرفقين (النسخة الأولى قبل التحكيم/المناقشة، والنسخة الثانية المعدلة بعدها) لنوع الملف: **" + docType + "**، بمستوى تدقيق: **" + strictness + "**.",
-          "",
-          "### أولًا: محاور المقارنة والتدقيق المطلوبة",
-          "1. **رصد التعديلات المنهجية والعلمية:** حصر الإضافات، الحذوفات، وتعديلات العناوين والمباحث والنتائج بين النسختين، والتمييز بين «التعديلات الجوهرية الحقيقية» وبين «التعديلات الشكلية السطحية».",
-          "2. **التحقق من تنفيذ التوصيات (إن أُرفق تقرير اللجنة):** مطابقة كل ملاحظة أو توصية طلبتها لجنة المناقشة/التحكيم مع ما نفذه الباحث فعليًا في النسخة المعدلة.",
-          "3. **فحص التوثيق والمصادر:** رصد المصادر الجديدة المضافة، وتصويب تخريج الآيات والأحاديث والشواهد الشعرية.",
-          "4. **مراجعة السلامة اللغوية والترقيم:** التأكد من معالجة الأخطاء النحوية والإملائية وعلامات الترقيم التي كانت في النسخة الأولى، وعدم ظهور أخطاء جديدة أثناء التعديل.",
-          "",
-          "### ثانيًا: هيكل «تقرير المطابقة الرسمي» للجهة المشرفة",
-          "نظّم ردك في الأقسام الخمسة التالية بدقة:",
-          "1. **ملخص المطابقة ونسبة الإنجاز:** تقييم عام لمدى التزام الباحث بالتعديلات + جدول درجات تقديري (من 100).",
-          "2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.",
-          "3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].",
-          "4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.",
-          "5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).",
-          "",
-          "### قيود صارمة:",
-          "- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.",
-          "- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة."
-        ].join("\n");
-      }
-
-      let docSpecificRules = "";
-      if (docType.includes("خطة بحث")) {
-        docSpecificRules = [
-          "- **مسار فحص خطة البحث (إلزامي):**",
-          "  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).",
-          "  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟",
-          "  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة."
-        ].join("\n");
-      } else {
-        docSpecificRules = [
-          "- **مسار فحص الفصول والرسالة (إلزامي):**",
-          "  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.",
-          "  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث."
-        ].join("\n");
-      }
-
-      return [
-        "أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **" + specialty + "**، متمرس في مناقشة رسائل الماجستير والدكتوراه وتحكيم الأبحاث المحكّمة في الجامعات العربية.",
-        "",
-        "مهمتك: إجراء تحكيم علمي ومنهجي شامل ودقيق للملف المرفق، وفق المعطيات الآتية:",
-        "- **المسار المنهجي للدراسة:** " + trackText,
-        "- **نوع الملف المرفوع:** " + docType,
-        "- **مستوى الصرامة المطلوب:** " + strictness,
-        "",
-        "### توجيه الدور الأكاديمي:",
-        roleInstruction,
-        "",
-        "### أولًا: معايير التحكيم التخصصية والمنهجية",
-        "1. **البناء المنهجي والهيكلي:**",
-        "   - دقة العنوان لغويًا واصطلاحيًا ومطابقته لمضمون النص.",
-        "   - سلامة التبويب والتسلسل المنطقي للأفكار والنتائج.",
-        docSpecificRules,
-        "",
-        "2. **العمق التخصصي وفق مسار الدراسة (" +
+      a.download = 'تقرير_
