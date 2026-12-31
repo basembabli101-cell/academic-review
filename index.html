@@ -32,7 +32,8 @@
       background-image: 
         radial-gradient(at 0% 0%, rgba(20, 54, 40, 0.07) 0px, transparent 50%),
         radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.1) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23143628' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        repeating-linear-gradient(45deg, rgba(20, 54, 40, 0.025) 0px, rgba(20, 54, 40, 0.025) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 1px, transparent 1px, transparent 14px);
       color: var(--text);
       line-height: 1.52;
       transition: background 0.25s, color 0.25s;
@@ -317,7 +318,6 @@
       white-space: pre-wrap;
     }
 
-    /* الفاحص الأولي الشامل */
     .upload-box {
       border: 2px dashed #b0a695;
       border-radius: 10px;
@@ -445,7 +445,6 @@
     body.dark .check-item { background: var(--bg); }
     .check-item input { accent-color: var(--primary); width: 14px; height: 14px; }
 
-    /* النوافذ المنبثقة */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -540,7 +539,6 @@
         <p>منصة ذكية لتحكيم الرسائل العلمية، وفحص المتشابهات والتعديلات في اللغة العربية والدراسات الإسلامية</p>
       </div>
 
-      <!-- أدوات سريعة في الترويسة -->
       <div class="top-tools">
         <button class="mini-btn" onclick="openModal('abstractModal')">📝 مولّد المستخلص</button>
         <button class="mini-btn" onclick="openModal('guideModal')">📖 دليل الباحث</button>
@@ -866,8 +864,8 @@
         .replace(/\n/g, '<br>');
 
       const docContent = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org' dir='rtl' lang='ar'>
-        <head><meta charset='utf-8'><title>تقرير التحكيم العلمي - ميزان</title></head>
+        <html dir="rtl" lang="ar">
+        <head><meta charset="utf-8"><title>تقرير التحكيم العلمي - ميزان</title></head>
         <body style="font-family: 'Traditional Arabic', 'Segoe UI', Arial, sans-serif; direction: rtl; text-align: right; line-height: 1.8; padding: 20px;">
           <div style="border-bottom: 2px solid #143628; padding-bottom: 10px; margin-bottom: 20px; text-align: center;">
             <h1 style="color: #143628; margin: 0; font-size: 22pt;">مِيزَان التحكيم العلمي</h1>
@@ -923,7 +921,6 @@
       });
     }
 
-    // استخراج النص وتحليل التكرار الداخلي والأخطاء الطباعية
     async function analyzeFileMetrics(file) {
       let paragraphs = [];
       if (file.name.toLowerCase().endsWith('.txt')) {
@@ -952,7 +949,6 @@
       const wordsArr = fullText.trim() ? fullText.trim().split(/\s+/) : [];
       const words = wordsArr.length;
 
-      // حساب التكرار الداخلي للجمل (8 كلمات فأكثر)
       const sentences = fullText.split(/[.؟!\n]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(s => s.split(' ').length >= 8);
       const seen = new Set();
       let dupWords = 0;
@@ -965,12 +961,8 @@
       });
       const dupRate = words > 0 ? Math.min(100, ((dupWords / words) * 100)).toFixed(1) : 0;
 
-      // رصد الفواصل الإنجليزية وسط النص العربي
       const badCommas = (fullText.match(/[\u0600-\u06FF]\s*,/g) || []).length;
-      // رصد المسافات المزدوجة
       const extraSpaces = (paragraphs.join('\n').match(/ {2,}/g) || []).length;
-
-      // توليد بصمة جمل للمقارنة بين ملفين
       const sentenceSet = new Set(sentences);
 
       return { words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas, extraSpaces, sentenceSet };
@@ -1051,7 +1043,6 @@
           const diff = docDataAfter.words - docDataBefore.words;
           const diffSign = diff > 0 ? `+${diff.toLocaleString('ar-EG')}` : diff.toLocaleString('ar-EG');
 
-          // حساب نسبة التشابه النصي الحقيقية بين الملفين
           let common = 0;
           docDataBefore.sentenceSet.forEach(s => { if (docDataAfter.sentenceSet.has(s)) common++; });
           const maxLen = Math.max(docDataBefore.sentenceSet.size, docDataAfter.sentenceSet.size, 1);
@@ -1082,7 +1073,6 @@
 
         document.getElementById('wordCount').textContent = res.words.toLocaleString('ar-EG');
         document.getElementById('pageCount').textContent = pages.toLocaleString('ar-EG');
-        document.getElementById('paraCount').textContent = res.paras.toLocaleString('ar-EG');
         document.getElementById('dupRate').textContent = res.dupRate + "%";
         document.getElementById('badCommas').textContent = res.badCommas.toLocaleString('ar-EG');
         document.getElementById('extraSpaces').textContent = res.extraSpaces.toLocaleString('ar-EG');
@@ -1136,4 +1126,25 @@ ${roleInstruction}
 2. **أبرز التعديلات الجوهرية المنفّذة:** قائمة بأهم التحسينات التي أضافها الباحث في النسخة المعدلة.
 3. **مصفوفة المقارنة التفصيلية (قبل / بعد):** جدول يضم الأعمدة: [الموضوع أو الصفحة | النص/الحالة قبل التعديل | النص/الحالة بعد التعديل | تقييم جودة التعديل].
 4. **ملاحظات متبقية (إن وُجدت):** أي توصيات جوهرية لم يلتزم بها الباحث أو أخطاء استجدت بعد التعديل.
-5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إ
+5. **التوصية الرسمية للجهة المشرفة:** قرار واضح ومعلل (إجازة النسخة المعدلة للاعتماد النهائي / إعادتها للباحث لاستكمال نواقص محددة).
+
+### قيود صارمة:
+- إذا لم تجد ملفين مرفقين مع هذه الرسالة، فرحّب بالمستخدم بلطف واطلب منه إرفاق النسختين (قبل التعديل وبعده) عبر أيقونة المشبك (📎) ثم الضغط على إرسال لتبدأ المطابقة فورًا.
+- استند حصريًا إلى محتوى الملفين المرفقين بدقة وموضوعية تامة.`;
+      }
+
+      let docSpecificRules = "";
+      if (docType.includes("خطة بحث")) {
+        docSpecificRules = `
+- **مسار فحص خطة البحث (إلزامي):**
+  1. التحقق من وجود كافة العناصر المنهجية: (العنوان، المقدمة، إشكالية البحث، أسئلة البحث، الأهداف، الأهمية، الحدود الزمانية والمكانية والموضوعية، المنهج، الدراسات السابقة، الهيكل المقترح، المصادر الأولية).
+  2. فحص الدراسات السابقة بدقة: هل بين الباحث أوجه الاتفاق والاختلاف والفجوة البحثية التي تميز رسالته أم اكتفى بسرد العناوين؟
+  3. مراجعة الترجمة الإنجليزية لعنوان الخطة (إن وُجدت على الغلاف) وتصويب أي ركاكة أو ترجمة حرفية واقتراح صياغة أكاديمية رصينة.`;
+      } else {
+        docSpecificRules = `
+- **مسار فحص الفصول والرسالة (إلزامي):**
+  1. فحص التوازن الكمي والمنطقي بين الفصول والمباحث، وترابط المقدمات التمهيدية بخواتم الفصول.
+  2. تتبع دقة الإحالات في الحواشي ومطابقتها للمتن، وتقييم مدى ارتباط النتائج والتوصيات بأسئلة البحث.`;
+      }
+
+      return `أنت أستاذ دكتور (بروفيسور) ومُحكّم علمي خبير في تخصص: **${specialty}**، متمرس في من
