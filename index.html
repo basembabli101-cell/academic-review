@@ -658,19 +658,29 @@
 
     function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
 
-    function toggleDark() { document.body.classList.toggle('dark'); }
-    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+       function toggleDark() {
+      document.body.classList.toggle('dark');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
 
     function togglePromptPreview() {
       var b = document.getElementById('promptPreview');
-      b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+      b.style.display = (b.style.display === 'block')
+        ? 'none'
+        : 'block';
     }
 
     function updateProgress() {
-      var checks = document.querySelectorAll('.ready-chk');
-      var checked = document.querySelectorAll('.ready-chk:checked').length;
-      var pct = Math.round((checked / checks.length) * 100);
+      var chks = document.querySelectorAll('.ready-chk');
+      var done = document.querySelectorAll('.ready-chk:checked');
+      var pct = Math.round((done.length / chks.length) * 100);
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('readinessPercent').textContent = pct + '%';
     }
@@ -684,23 +694,217 @@
 
     function downloadReportAsWord() {
       var raw = document.getElementById('reportPasteArea').value.trim();
-      if (!raw) { showToast("يرجى لصق نص التقرير أولًا."); return; }
-      var htmlBody = raw
+      if (!raw) {
+        showToast("يرجى لصق نص التقرير أولًا.");
+        return;
+      }
+      var body = raw
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\n/g, '<br>');
 
-      var doc = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head>' +
-        '<body style="font-family:Traditional Arabic,Arial;direction:rtl;text-align:right;line-height:1.8;">' +
-        '<h1 style="color:#143628;text-align:center;">مِيزَان التحكيم العلمي</h1>' +
-        '<p style="text-align:center;">د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p><hr>' +
-        '<div style="font-size:14pt;">' + htmlBody + '</div></body></html>';
+      var doc = '<html dir="rtl" lang="ar"><head>' +
+        '<meta charset="utf-8"></head>' +
+        '<body style="font-family:Traditional Arabic,Arial;' +
+        'direction:rtl;text-align:right;line-height:1.8;">' +
+        '<h1 style="color:#143628;text-align:center;">' +
+        'مِيزَان التحكيم العلمي</h1>' +
+        '<p style="text-align:center;">' +
+        'د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p>' +
+        '<hr><div style="font-size:14pt;">' +
+        body + '</div></body></html>';
 
-      var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+      var blob = new Blob(['\ufeff', doc], {
+        type: 'application/msword'
+      });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
       a.download = 'Mizan_Report.doc';
-      document.body.appendChild
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل ملف Word بنجاح!");
+      closeModal('wordModal');
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      var btns = document.querySelectorAll('.role-btn');
+      btns.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      document.getElementById('role-' + role).classList.add('active');
+      document.getElementById('roleDesc').innerHTML =
+        document.getElementById('desc-' + role).value;
+      document.getElementById('comparePanel').style.display =
+        (role === 'authority') ? 'block' : 'none';
+      updatePrompt();
+    }
+
+    function generatePromptText() {
+      var spec = document.getElementById('specialty').value;
+      var trKey = document.getElementById('studyTrack').value;
+      var trEl = document.getElementById('studyTrack');
+      var trTxt = trEl.options[trEl.selectedIndex].text;
+      var docT = document.getElementById('docType').value;
+      var strc = document.getElementById('strictness').value;
+      var rNote = document.getElementById('note-' + currentRole).value;
+      var trRul = document.getElementById('tpl-' + trKey).value;
+
+      if (currentRole === 'authority') {
+        var aBody = document.getElementById('tpl-authority').value;
+        return "أنت محكم علمي معتمد في: **" + spec + "**.\n" +
+          rNote + "\nالملف: **" + docT + "** | التدقيق: **" +
+          strc + "**.\n\n" + aBody;
+      }
+
+      var dRul = docT.includes("خطة بحث")
+        ? document.getElementById('tpl-plan').value
+        : document.getElementById('tpl-chapter').value;
+
+      var t1 = "{" + "{DOC_RULES}" + "}";
+      var t2 = "{" + "{TRACK}" + "}";
+      var t3 = "{" + "{TRACK_RULES}" + "}";
+
+      var mBody = document.getElementById('tpl-main-body').value
+        .replace(t1, dRul)
+        .replace(t2, trTxt)
+        .replace(t3, trRul);
+
+      return "أنت بروفيسور ومحكم علمي خبير في: **" + spec + "**.\n" +
+        "المسار: " + trTxt + " | الملف: " + docT +
+        " | الصرامة: " + strc + ".\n" +
+        rNote + "\n\n" + mBody;
+    }
+
+    function openPlagiarismCheck() {
+      var spec = document.getElementById('specialty').value;
+      var pBody = document.getElementById('tpl-plag').value;
+      var p = "أنت خبير فحص الأمانة العلمية في: **" +
+        spec + "**.\n\n" + pBody;
+      incrementReviewCounter();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(p).catch(function() {});
+      }
+      showToast("جاري فتح Claude... أرفق ملفك (📎).");
+      var url = "https://" + "claude.ai/new?q=" +
+        encodeURIComponent(p);
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function launchAbstractTool(platform) {
+      var spec = document.getElementById('specialty').value;
+      var aBody = document.getElementById('tpl-abstract').value;
+      var p = "أنت أستاذ أكاديمي في **" + spec + "**.\n" + aBody;
+      incrementReviewCounter();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(p).catch(function() {});
+      }
+      closeModal('abstractModal');
+      if (platform === 'claude') {
+        showToast("جاري فتح Claude... أرفق ملفك (📎).");
+        var url = "https://" + "claude.ai/new?q=" +
+          encodeURIComponent(p);
+        window.open(url, '_blank', 'noopener');
+      } else {
+        showToast("تم النسخ! ألصقه في Gemini (Ctrl+V).");
+        var gUrl = "https://" + "gemini" + "." +
+          "google.com";
+        window.open(gUrl, '_blank', 'noopener');
+      }
+    }
+
+    function updatePrompt() {
+      var prev = document.getElementById('promptPreview');
+      prev.textContent = generatePromptText();
+    }
+
+    function copyPrompt() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("تم نسخ أمر التحكيم بنجاح!");
+      });
+    }
+
+    function openClaudeDirect() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      showToast("جاري فتح Claude... أرفق ملفك (📎).");
+      var url = "https://" + "claude.ai/new?q=" +
+        encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function openGeminiDirect() {
+      var text = generatePromptText();
+      incrementReviewCounter();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      showToast("تم نسخ الأمر! ألصقه في Gemini (Ctrl+V).");
+      var gUrl = "https://" + "gemini" + "." +
+        "google.com";
+      window.open(gUrl, '_blank', 'noopener');
+    }
+
+    function openWhatsAppDirect(e) {
+      e.preventDefault();
+      var wUrl = "https://" + "wa.me/970598996030";
+      window.open(wUrl, '_blank', 'noopener');
+    }
+
+    function sendFeedback(type) {
+      var name = document.getElementById('visitorName').value.trim() || "باحث";
+      var msg = document.getElementById('visitorMsg').value.trim();
+      if (!msg) {
+        showToast("يرجى كتابة ملاحظتك أولًا.");
+        return;
+      }
+      var full = "مقترح حول ميزان:\nالمرسل: " + name + "\nالمحتوى: " + msg;
+      if (type === 'whatsapp') {
+        var wUrl = "https://" + "wa.me/970598996030?text=" +
+          encodeURIComponent(full);
+        window.open(wUrl, '_blank', 'noopener');
+      } else {
+        var sub = encodeURIComponent("مقترح لأداة ميزان");
+        var bod = encodeURIComponent(full);
+        window.location.href = "mailto:basem_babli@hotmail.com" +
+          sub + "&body=" + bod;
+      }
+    }
+
+    function initCounters() {
+      var v = parseInt(localStorage.getItem('mizan_visits') || '0') + 1;
+      localStorage.setItem('mizan_visits', v);
+      document.getElementById('visitCounter').textContent =
+        v.toLocaleString('ar-EG');
+
+      var r = parseInt(localStorage.getItem('mizan_reviews') || '0');
+      document.getElementById('reviewCounter').textContent =
+        r.toLocaleString('ar-EG');
+    }
+
+    function incrementReviewCounter() {
+      var r = parseInt(localStorage.getItem('mizan_reviews') || '0') + 1;
+      localStorage.setItem('mizan_reviews', r);
+      document.getElementById('reviewCounter').textContent =
+        r.toLocaleString('ar-EG');
+    }
+
+    setupDragAndDrop('mainDropZone', function(f) { processMainFile(f); });
+    setupDragAndDrop('beforeDropZone', function(f) { processCompareFile('before', f); });
+    setupDragAndDrop('afterDropZone', function(f) { processCompareFile('after', f); });
+
+    updatePrompt();
+    initCounters();
+  </script>
+</body>
+</html>
