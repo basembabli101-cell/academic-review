@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مِيزَان | المُحكِّم الأكاديمي للرسائل العلمية - د. باسم عبد الرحمن البابلي</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link href="https://googleapis.com" rel="stylesheet">
   <script>
     (function() {
       var s = document.createElement('script');
@@ -15,7 +19,7 @@ s.src = String.fromCharCode(104,116,116,112,115,58,47,47,99,100,110,106,115,46,9
   <style>
     :root { --primary: #143628; --primary-light: #22543d; --accent: #c59b27; --bg: #f7f4ee; --card: rgba(255,255,255,0.96); --text: #1f2937; --muted: #6b7280; --border: #e5dec9; --soft-green: #ecfdf5; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background-color: #f7f4ee; background-image: radial-gradient(at 0% 0%, rgba(20,54,40,0.07) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(197,155,39,0.1) 0px, transparent 50%), repeating-linear-gradient(45deg, rgba(20,54,40,0.025) 0px, rgba(20,54,40,0.025) 1px, transparent 1px, transparent 14px), repeating-linear-gradient(-45deg, rgba(197,155,39,0.03) 0px, rgba(197,155,39,0.03) 1px, transparent 1px, transparent 14px); color: var(--text); line-height: 1.52; }
+body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
     body.dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; --soft-green: #064e3b; background-color: #0f172a; background-image: none; }
     header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 0.9rem 1.4rem; border-bottom: 3px solid var(--accent); box-shadow: 0 4px 20px rgba(20,54,40,0.15); }
     .header-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
@@ -96,6 +100,40 @@ s.src = String.fromCharCode(104,116,116,112,115,58,47,47,99,100,110,106,115,46,9
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 0.7rem 1.4rem; border-radius: 999px; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 1001; }
     .toast.show { opacity: 1; }
     footer { text-align: center; color: var(--muted); font-size: 0.81rem; padding: 0.8rem; border-top: 2px solid rgba(197,155,39,0.35); background: var(--card); }
+       .brand h1, .section-title { font-family: 'Amiri', 'Tajawal', serif; letter-spacing: 0; }
+.brand h1 { font-size: 1.75rem; }
+.section-title { font-size: 1.15rem; }
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 50%;
+  transform: translateX(50%) translateY(4px);
+  background: #143628;
+  color: #fde68a;
+  border: 1px solid #c59b27;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+  width: max-content;
+  max-width: 250px;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 9999;
+}
+[data-tip]:hover::after {
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+}
+
   </style>
 </head>
 <body>
@@ -794,6 +832,34 @@ s.src = String.fromCharCode(104,116,116,112,115,58,47,47,99,100,110,106,115,46,9
 
     updatePrompt();
     initCounters();
+        updatePrompt();
+    initCounters();
+
+    (function attachTooltips() {
+      var tips = {
+        "openSadeedDirect()": "يفتح منصة سَدِيد للتدقيق اللغوي وضبط الآيات وعلامات الترقيم قبل التحكيم",
+        "openModal('abstractModal')": "يولّد مستخلصًا أكاديميًا باللغتين العربية والإنجليزية مع الكلمات المفتاحية",
+        "openModal('guideModal')": "يعرض قواعد التوثيق الأكاديمي وضبط الآيات وعلامات الترقيم",
+        "openModal('wordModal')": "يحوّل تقرير التحكيم المنسوخ إلى ملف Word منسق وجاهز للطباعة",
+        "toggleDark()": "التبديل بين الوضع النهاري والوضع الليلي المريح للعين",
+        "copyPrompt()": "ينسخ الأمر البرمجي المولّد للحافظة للّصق في أي منصة ذكاء اصطناعي",
+        "setRole('researcher')": "يوجّه التحكيم لمساعدة الباحث على كشف الثغرات والاستعداد للمناقشة",
+        "setRole('examiner')": "يصوغ التقرير بلغة لجنة المناقشة الرسمية مع أسئلة نقدية وأرقام الصفحات",
+        "setRole('supervisor')": "يركّز على تقييم نضج الرسالة وتحديد التعديلات المطلوبة قبل الإجازة",
+        "setRole('authority')": "لمقارنة نسختي الرسالة (قبل وبعد التعديل) وحساب نسبة الالتزام",
+        "openClaudeDirect()": "يفتح منصة Claude مع كتابة أمر التحكيم تلقائيًا؛ ما عليك سوى إرفاق ملفك (📎)",
+        "openGeminiDirect()": "ينسخ أمر التحكيم ويفتح منصة Gemini لتلصقه (Ctrl+V) وترفق ملفك",
+        "openPlagiarismCheck()": "يفحص الاقتباسات غير الموثقة والتباين الأسلوبي والتكرار الداخلي في الملف"
+      };
+      document.querySelectorAll('button').forEach(function(btn) {
+        var oc = btn.getAttribute('onclick');
+        if (oc && tips[oc]) btn.setAttribute('data-tip', tips[oc]);
+      });
+    })();
+  </script>
+</body>
+</html>
+
   </script>
 </body>
 </html>
