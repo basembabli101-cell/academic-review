@@ -380,17 +380,116 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       </div>
 
       <div class="card">
-        <div class="section-title"><span>٣. مقياس الجاهزية الذاتي</span><span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span></div>
+        <div class="section-title">
+          <span id="readinessTitleText">٣. مقياس الجاهزية الذاتي (للباحث)</span>
+          <span id="readinessPercent" style="font-size:0.88rem; color:var(--accent);">0%</span>
+        </div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="checklist-grid">
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-problem" onchange="updateProgress()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان. <small id="badge-problem" style="color:#059669; font-weight:700;"></small></span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-gap" onchange="updateProgress()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة. <small id="badge-gap" style="color:#059669; font-weight:700;"></small></span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-sources" onchange="updateProgress()"><span>إدراج المصدر الأم وقائمة المصادر والمراجع. <small id="badge-sources" style="color:#059669; font-weight:700;"></small></span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-quran" onchange="updateProgress()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث. <small id="badge-quran" style="color:#059669; font-weight:700;"></small></span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-punct" onchange="updateProgress()"><span>استخدام الفاصلة العربية (،) وخلوّ النص من التكرار. <small id="badge-punct" style="color:#059669; font-weight:700;"></small></span></label>
-          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-cover" onchange="updateProgress()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
+        <div class="checklist-grid" id="dynamicChecklist">
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-problem" onchange="updateMizanReadiness()"><span>وضوح الإشكالية والأسئلة وترابطها مع العنوان. <small id="badge-problem" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-gap" onchange="updateMizanReadiness()"><span>بيان الفجوة البحثية والفرق عن الدراسات السابقة. <small id="badge-gap" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-sources" onchange="updateMizanReadiness()"><span>إدراج المصدر الأم وقائمة المصادر والمراجع. <small id="badge-sources" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-quran" onchange="updateMizanReadiness()"><span>ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث. <small id="badge-quran" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-punct" onchange="updateMizanReadiness()"><span>استخدام الفاصلة العربية (،) وخلوّ النص من التكرار. <small id="badge-punct" style="color:#059669; font-weight:700;"></small></span></label>
+          <label class="check-item"><input type="checkbox" class="ready-chk" id="chk-cover" onchange="updateMizanReadiness()"><span>مراجعة الترجمة الإنجليزية للعنوان على الغلاف.</span></label>
         </div>
         <div id="readinessResultBox" style="display:none; margin-top:0.75rem; padding:0.65rem; border-radius:8px; font-size:0.84rem; font-weight:700; text-align:center;"></div>
+
+        <script>
+          var mizanRoleChecklists = {
+            researcher: {
+              title: "٣. مقياس الجاهزية الذاتي (للباحث)",
+              items: [
+                { id: "chk-problem", badge: "badge-problem", text: "وضوح الإشكالية والأسئلة وترابطها مع العنوان." },
+                { id: "chk-gap", badge: "badge-gap", text: "بيان الفجوة البحثية والفرق عن الدراسات السابقة." },
+                { id: "chk-sources", badge: "badge-sources", text: "إدراج المصدر الأم وقائمة المصادر والمراجع." },
+                { id: "chk-quran", badge: "badge-quran", text: "ضبط الآيات بين ﴿ ﴾ وعزوها وتخريج الأحاديث." },
+                { id: "chk-punct", badge: "badge-punct", text: "استخدام الفاصلة العربية (،) وخلوّ النص من التكرار." },
+                { id: "chk-cover", badge: "", text: "مراجعة الترجمة الإنجليزية للعنوان على الغلاف." }
+              ]
+            },
+            examiner: {
+              title: "٣. معايير إعداد تقرير المناقشة (للمُحكّم)",
+              items: [
+                { id: "", badge: "", text: "فحص أصالة العنوان ومطابقته لمضمون الرسالة ونتائجها." },
+                { id: "", badge: "", text: "حصر مواطن القوة والإضافة العلمية الحقيقية في البحث." },
+                { id: "", badge: "", text: "توثيق الثغرات المنهجية واللغوية بأرقام الصفحات بدقة." },
+                { id: "", badge: "", text: "التحقق من أمانة النقل والرجوع إلى أمهات المصادر الأصيلة." },
+                { id: "", badge: "", text: "صياغة أسئلة مناقشة نقدية عميقة تختبر تمكّن الباحث." },
+                { id: "", badge: "", text: "تحرير التوصية الختامية (الإجازة / التعديل) بلغة رسمية." }
+              ]
+            },
+            supervisor: {
+              title: "٣. مقياس الإجازة الأكاديمية (للمُشرف العلمي)",
+              items: [
+                { id: "", badge: "", text: "التزام الباحث بخطة البحث المعتمدة وحدودها المنهجية." },
+                { id: "", badge: "", text: "التوازن الكمي والمنطقي بين فصول الرسالة ومباحثها." },
+                { id: "", badge: "", text: "سلامة التحليل العلمي أو الإحصائي وربط النتائج بالأسئلة." },
+                { id: "", badge: "", text: "معالجة الطالب لكافة الملاحظات الإشرافية السابقة." },
+                { id: "", badge: "", text: "سلامة اللغة وعلامات الترقيم وتنسيق الحواشي والمصادر." },
+                { id: "", badge: "", text: "اكتمال شروط تشكيل لجنة المناقشة والحكم على الرسالة." }
+              ]
+            },
+            authority: {
+              title: "٣. مقياس مطابقة التعديلات (للجهة المشرفة)",
+              items: [
+                { id: "", badge: "", text: "إرفاق النسختين (قبل المناقشة وبعدها) وتقرير اللجنة." },
+                { id: "", badge: "", text: "التحقق من تنفيذ جميع التعديلات الجوهرية المطلوبة." },
+                { id: "", badge: "", text: "فحص نسبة التعديل الفعلي وتصويب العنوان (إن طُلب)." },
+                { id: "", badge: "", text: "التأكد من استكمال المصادر والتوثيقات الناقصة." },
+                { id: "", badge: "", text: "خلوّ المواضع المعدّلة من أخطاء لغوية أو طباعية جديدة." },
+                { id: "", badge: "", text: "توقيع المشرف واللجنة على نموذج إجازة النسخة النهائية." }
+              ]
+            }
+          };
+
+          function switchMizanChecklist(roleKey) {
+            var cfg = mizanRoleChecklists[roleKey] || mizanRoleChecklists.researcher;
+            var titleEl = document.getElementById('readinessTitleText');
+            var listEl = document.getElementById('dynamicChecklist');
+            if (!titleEl || !listEl) return;
+            titleEl.textContent = cfg.title;
+            var html = '';
+            for (var i = 0; i < cfg.items.length; i++) {
+              var it = cfg.items[i];
+              var idAttr = it.id ? ' id="' + it.id + '"' : '';
+              var badgeHtml = it.badge ? ' <small id="' + it.badge + '" style="color:#059669; font-weight:700;"></small>' : '';
+              html += '<label class="check-item"><input type="checkbox" class="ready-chk"' + idAttr + ' onchange="updateMizanReadiness()"><span>' + it.text + badgeHtml + '</span></label>';
+            }
+            listEl.innerHTML = html;
+            updateMizanReadiness();
+          }
+
+          function updateMizanReadiness() {
+            var chks = document.querySelectorAll('.ready-chk');
+            var done = document.querySelectorAll('.ready-chk:checked');
+            var pct = chks.length > 0 ? Math.round((done.length / chks.length) * 100) : 0;
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('readinessPercent').textContent = pct + '%';
+
+            var box = document.getElementById('readinessResultBox');
+            if (!box) return;
+            if (done.length === 0) { box.style.display = 'none'; return; }
+            box.style.display = 'block';
+            if (pct < 50) {
+              box.style.background = '#fef2f2'; box.style.color = '#b91c1c'; box.style.border = '1px solid #fecaca';
+              box.textContent = '⚠️ نسبة الإنجاز (' + pct + '%): ما زالت هناك بنود أساسية تحتاج إلى استكمال.';
+            } else if (pct < 100) {
+              box.style.background = '#fffbeb'; box.style.color = '#92400e'; box.style.border = '1px solid #fde68a';
+              box.textContent = '⏳ نسبة الإنجاز (' + pct + '%): قاربت على الاكتمال، راجع البنود المتبقية أعلاه.';
+            } else {
+              box.style.background = '#ecfdf5'; box.style.color = '#065f46'; box.style.border = '1px solid #a7f3d0';
+              box.textContent = '✅ نسبة الإنجاز (100%): ممتاز! تم استيفاء كافة المعايير المطلوبة لهذا الدور.';
+            }
+          }
+
+          ['researcher', 'examiner', 'supervisor', 'authority'].forEach(function(r) {
+            var btn = document.getElementById('role-' + r);
+            if (btn) {
+              btn.addEventListener('click', function() { switchMizanChecklist(r); });
+            }
+          });
+        </script>
       </div>
     </div>
   </main>
