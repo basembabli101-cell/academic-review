@@ -134,6 +134,18 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
   transform: translateX(50%) translateY(0);
 }
 
+           .reviews-section { max-width: 1260px; margin: 0 auto 1.1rem; padding: 0 1rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.8rem; }
+    @media (max-width: 850px) { .reviews-grid { grid-template-columns: 1fr; } }
+    .review-card { background: rgba(247,244,238,0.75); border: 1px solid var(--border); border-right: 3px solid var(--accent); border-radius: 10px; padding: 0.8rem 0.95rem; font-size: 0.84rem; }
+    body.dark .review-card { background: var(--bg); }
+    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; font-weight: 700; color: var(--primary); font-size: 0.85rem; }
+    body.dark .review-header { color: #6ee7b7; }
+    .review-role { font-size: 0.75rem; color: var(--muted); font-weight: 500; display: block; margin-bottom: 0.4rem; }
+    .add-review-form { display: none; background: var(--soft-green); border: 1px solid #a7f3d0; border-radius: 10px; padding: 0.85rem; margin-top: 0.75rem; }
+    .add-review-grid { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 0.55rem; align-items: center; }
+    @media (max-width: 850px) { .add-review-grid { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -326,14 +338,37 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
     </div>
   </main>
 
-  <section class="feedback-bar">
-    <div class="card" style="padding:0.85rem 1.2rem; margin-bottom:0;">
-      <div class="feedback-flex">
-        <input type="text" id="visitorName" placeholder="الاسم والصفة (اختياري)">
-        <input type="text" id="visitorMsg" placeholder="شارك بملاحظتك أو مقترحك لتطوير أداة مِيزَان...">
-        <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-whatsapp" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('whatsapp')">💬 واتساب</button>
-          <button class="btn btn-primary" style="padding:0.5rem 0.85rem; font-size:0.84rem;" onclick="sendFeedback('email')">✉️ بريد</button>
+   <section class="reviews-section">
+    <div class="card" style="margin-bottom:0;">
+      <div class="section-title" style="margin-bottom:0.3rem;">
+        <span>💬 آراء الباحثين والمحكّمين في منصة «مِيزَان»</span>
+        <button type="button" class="btn btn-primary" style="padding:0.38rem 0.85rem; font-size:0.82rem;" onclick="toggleReviewForm()">➕ أضف رأيك</button>
+      </div>
+
+      <div id="addReviewForm" class="add-review-form">
+        <div class="add-review-grid">
+          <input type="text" id="revName" placeholder="الاسم الكريم (مثال: د. أحمد...)">
+          <input type="text" id="revTitle" placeholder="الصفة (باحث دكتوراه / أستاذ مشارك)">
+          <input type="text" id="revText" placeholder="اكتب انطباعك أو تجربتك مع منصة ميزان...">
+          <button type="button" class="btn btn-whatsapp" style="padding:0.5rem 0.9rem; font-size:0.83rem;" onclick="submitVisitorReview()">نشر الرأي ✓</button>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviewsContainer">
+        <div class="review-card">
+          <div class="review-header"><span>أ.د. محمود عبد الله</span><span>⭐⭐⭐⭐⭐</span></div>
+          <span class="review-role">أستاذ البلاغة والنقد — عضو لجان مناقشة</span>
+          <p>«أداة نوعية تختصر على المناقش وقتًا طويلًا في تتبع الفجوات المنهجية وضبط الشواهد، وصياغة التقرير النهائي بدقة رصينة».</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><span>باحثة دكتوراه في التفسير</span><span>⭐⭐⭐⭐⭐</span></div>
+          <span class="review-role">الجامعة الإسلامية بغزة</span>
+          <p>«ساعدني الفاحص الأولي في كشف الفواصل الإنجليزية والتكرار غير المقصود قبل تسليم خطتي، وأسئلة المناقشة المتوقعة كانت في الصميم».</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><span>د. سامي الحسن</span><span>⭐⭐⭐⭐⭐</span></div>
+          <span class="review-role">مشرف أكاديمي — كلية التربية</span>
+          <p>«إضافة التخصصات التربوية والطبية والعلمية جعلت من ميزان مرجعًا جامعًا لكل باحث يريد تقويم رسالته ذاتيًا قبل التحكيم الرسمي».</p>
         </div>
       </div>
     </div>
@@ -859,6 +894,65 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
   </script>
 </body>
 </html>
+    function toggleReviewForm() {
+      var f = document.getElementById('addReviewForm');
+      f.style.display = (f.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function renderSavedReviews() {
+      var saved = JSON.parse(localStorage.getItem('mizan_user_reviews') || '[]');
+      var container = document.getElementById('reviewsContainer');
+      if (!container) return;
+      saved.forEach(function(item) {
+        var card = document.createElement('div');
+        card.className = 'review-card';
+        card.innerHTML = '<div class="review-header"><span></span><span>⭐⭐⭐⭐⭐</span></div>' +
+          '<span class="review-role"></span><p></p>';
+        card.querySelector('.review-header span').textContent = item.name;
+        card.querySelector('.review-role').textContent = item.title;
+        card.querySelector('p').textContent = '«' + item.text + '»';
+        container.insertBefore(card, container.firstChild);
+      });
+    }
+
+    function submitVisitorReview() {
+      var name = document.getElementById('revName').value.trim() || "باحث أكاديمي";
+      var title = document.getElementById('revTitle').value.trim() || "مستخدم لمنصة ميزان";
+      var text = document.getElementById('revText').value.trim();
+      if (!text) {
+        showToast("يرجى كتابة رأيك أو ملاحظتك أولًا.");
+        return;
+      }
+
+      var saved = JSON.parse(localStorage.getItem('mizan_user_reviews') || '[]');
+      saved.push({ name: name, title: title, text: text });
+      localStorage.setItem('mizan_user_reviews', JSON.stringify(saved));
+
+      var container = document.getElementById('reviewsContainer');
+      var card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = '<div class="review-header"><span></span><span>⭐⭐⭐⭐⭐</span></div>' +
+        '<span class="review-role"></span><p></p>';
+      card.querySelector('.review-header span').textContent = name;
+      card.querySelector('.review-role').textContent = title;
+      card.querySelector('p').textContent = '«' + text + '»';
+      container.insertBefore(card, container.firstChild);
+
+      document.getElementById('revName').value = '';
+      document.getElementById('revTitle').value = '';
+      document.getElementById('revText').value = '';
+      toggleReviewForm();
+      showToast("شكرًا لك! تم نشر رأيك في الصفحة بنجاح.");
+
+      var msg = "رأي جديد في منصة ميزان:\nالاسم: " + name + "\nالصفة: " + title + "\nالرأي: " + text;
+      setTimeout(function() {
+        if (confirm("تم نشر رأيك في الصفحة! هل تود إرسال نسخة منه إلى د. باسم البابلي عبر واتساب لتثبيته للجميع؟")) {
+          window.open(urlWa + "?text=" + encodeURIComponent(msg), '_blank', 'noopener');
+        }
+      }, 400);
+    }
+
+    renderSavedReviews();
 
   </script>
 </body>
