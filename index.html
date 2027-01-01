@@ -1253,9 +1253,21 @@ return {
       } else if (rLang === 'bi-us') {
         langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية الفصيحة والإنجليزية الأمريكية الأكاديمية (American English - US) معًا.";
       }
+      var uncheckedItems = [];
+      document.querySelectorAll('#dynamicChecklist .check-item').forEach(function(lbl) {
+        var inp = lbl.querySelector('input');
+        if (inp && !inp.checked) {
+          uncheckedItems.push(lbl.textContent.replace('(فُحص آليًا ✓)', '').trim());
+        }
+      });
+      var pctNow = document.getElementById('readinessPercent') ? document.getElementById('readinessPercent').textContent : '0%';
+      var checklistNote = "";
+      if (uncheckedItems.length > 0 && uncheckedItems.length < 6) {
+        checklistNote = "\n- **أولويات الفحص من مقياس الجاهزية (نسبة الإنجاز الحالية " + pctNow + "):** يرجى التركيز بشكل خاص على تدقيق البنود التالية التي لم يؤشّر عليها المستخدم بعد:\n  * " + uncheckedItems.join("\n  * ");
+      }
 
       if (currentRole === 'authority') {
-        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\n" + langRule + "\nالملف: " + docT + " | التدقيق: " + strc + ".\n\n" + document.getElementById('tpl-authority').value;
+        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\n" + langRule + "\nالملف: " + docT + " | التدقيق: " + strc ++ checklistNote ".\n\n" + document.getElementById('tpl-authority').value;
       }
       var dRul = docT.includes("خطة بحث") ? document.getElementById('tpl-plan').value : document.getElementById('tpl-chapter').value;
       var mBody = document.getElementById('tpl-main-body').value.replace("{" + "{DOC_RULES}" + "}", dRul).replace("{" + "{TRACK}" + "}", trTxt).replace("{" + "{TRACK_RULES}" + "}", trRul);
