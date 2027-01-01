@@ -585,8 +585,27 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       <div class="section-title"><span>📝 مولّد المستخلص الأكاديمي (عربي / إنجليزي)</span><button type="button" class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="document.getElementById('abstractModal').style.display='none'">✖ إغلاق</button></div>
       <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">تُجهّز هذه الأداة أمرًا احترافيًا لاستخلاص <strong>المستخلص العربي (Abstract)</strong> وترجمته ترجمة أكاديمية رصينة إلى الإنجليزية مع <strong>الكلمات المفتاحية (Keywords)</strong> فور إرفاق ملف رسالتك:</p>
       <div class="actions-3" style="grid-template-columns: 1fr 1fr;">
-        <button type="button" class="btn btn-claude" onclick="launchAbstractTool('claude')">🚀 افتح Claude لتوليد المستخلص</button>
-        <button type="button" class="btn btn-gemini" onclick="launchAbstractTool('gemini')">✨ نسخ الأمر لـ Gemini</button>
+      <div class="actions-3" style="grid-template-columns: 1fr 1fr;">
+        <button type="button" class="btn btn-claude" onclick="runMizanAbstract('claude')">🚀 افتح Claude لتوليد المستخلص</button>
+        <button type="button" class="btn btn-gemini" onclick="runMizanAbstract('gemini')">✨ نسخ الأمر لـ Gemini</button>
+      </div>
+      <script>
+        function runMizanAbstract(plat) {
+          var spec = document.getElementById('specialty').value;
+          var body = document.getElementById('tpl-abstract').value;
+          var prompt = "أنت أستاذ أكاديمي في **" + spec + "**.\n" + body;
+          if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(function(){});
+          document.getElementById('abstractModal').style.display = 'none';
+          if (plat === 'claude') {
+            var uC = String.fromCharCode(104,116,116,112,115,58,47,47,99,108,97,117,100,101,46,97,105,47,110,101,119,63,113,61);
+            window.open(uC + encodeURIComponent(prompt), '_blank', 'noopener');
+          } else {
+            alert("تم نسخ أمر المستخلص! ألصقه في Gemini (Ctrl+V) وأرفق ملفك.");
+            var uG = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,109,105,110,105,46,103,111,111,103,108,101,46,99,111,109);
+            window.open(uG, '_blank', 'noopener');
+          }
+        }
+      </script>
       </div>
     </div>
   </div>
