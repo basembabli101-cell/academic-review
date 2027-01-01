@@ -288,6 +288,16 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
           </div>
         </div>
 
+                <div style="margin-bottom:0.8rem;">
+          <label for="reportLang">لغة تقرير التحكيم المطلوبة</label>
+          <select id="reportLang" onchange="updatePrompt()">
+            <option value="auto">تلقائي ذكي (عربي للبحث العربي / ثنائي اللغة عربي-إنجليزي للبحث الإنجليزي)</option>
+            <option value="ar">اللغة العربية الفصيحة فقط</option>
+            <option value="en">اللغة الإنجليزية الأكاديمية فقط (Academic English)</option>
+            <option value="bi">ثنائي اللغة دائمًا (العربية + الإنجليزية معًا)</option>
+          </select>
+        </div>
+
         <div class="actions-3">
           <button class="btn btn-claude" onclick="openClaudeDirect()">🚀 افتح Claude (أرفق 📎)</button>
           <button class="btn btn-gemini" onclick="openGeminiDirect()">✨ نسخ لـ Gemini (Ctrl+V)</button>
@@ -754,7 +764,7 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       updatePrompt();
     }
 
-    function generatePromptText() {
+      function generatePromptText() {
       var spec = document.getElementById('specialty').value;
       var trKey = document.getElementById('studyTrack').value;
       var trEl = document.getElementById('studyTrack');
@@ -764,12 +774,22 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       var rNote = document.getElementById('note-' + currentRole).value;
       var trRul = document.getElementById('tpl-' + trKey).value;
 
+      var rLang = document.getElementById('reportLang') ? document.getElementById('reportLang').value : 'auto';
+      var langRule = "لغة التقرير: اكتب التقرير باللغة العربية الفصيحة.";
+      if (rLang === 'auto') {
+        langRule = "لغة التقرير: اكتشف لغة الملف المرفق؛ إذا كان بالعربية فاكتب التقرير بالعربية الفصيحة، وإذا كان بالإنجليزية فاكتب التقرير باللغة الإنجليزية الأكاديمية الرصينة متبوعًا بملخص وتوصيات شاملة باللغة العربية (ثنائي اللغة).";
+      } else if (rLang === 'en') {
+        langRule = "لغة التقرير: اكتب التقرير كاملًا باللغة الإنجليزية الأكاديمية الرصينة (Academic English).";
+      } else if (rLang === 'bi') {
+        langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية والإنجليزية معًا (ثنائي اللغة).";
+      }
+
       if (currentRole === 'authority') {
-        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\nالملف: " + docT + " | التدقيق: " + strc + ".\n\n" + document.getElementById('tpl-authority').value;
+        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\n" + langRule + "\nالملف: " + docT + " | التدقيق: " + strc + ".\n\n" + document.getElementById('tpl-authority').value;
       }
       var dRul = docT.includes("خطة بحث") ? document.getElementById('tpl-plan').value : document.getElementById('tpl-chapter').value;
       var mBody = document.getElementById('tpl-main-body').value.replace("{" + "{DOC_RULES}" + "}", dRul).replace("{" + "{TRACK}" + "}", trTxt).replace("{" + "{TRACK_RULES}" + "}", trRul);
-      return "أنت بروفيسور ومحكم علمي في: **" + spec + "**.\nالمسار: " + trTxt + " | الملف: " + docT + " | الصرامة: " + strc + ".\n" + rNote + "\n\n" + mBody;
+      return "أنت بروفيسور ومحكم علمي في: **" + spec + "**.\nالمسار: " + trTxt + " | الملف: " + docT + " | الصرامة: " + strc + ".\n" + rNote + "\n" + langRule + "\n\n" + mBody;
     }
 
     var urlClaude = String.fromCharCode(104,116,116,112,115,58,47,47,99,108,97,117,100,101,46,97,105,47,110,101,119,63,113,61);
