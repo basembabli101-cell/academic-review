@@ -355,7 +355,7 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
   💡 <strong>تنبيه:</strong> في <strong>Claude</strong> يُكتب الأمر تلقائيًا وأرفق ملفك (📎)؛ في <strong>Gemini</strong> ألصق (<strong>Ctrl+V</strong>) وأرفق ملفك، وبعد صدور التقرير يمكنك تصديره بضغطة زر إلى مستندات Google أو نسخه إلى أداة <strong>«تصدير Word»</strong> بالأعلى.
 </div>
 
-        <button type="button" class="toggle-prompt-btn" onclick="togglePromptPreview()">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
+<button type="button" class="toggle-prompt-btn" onclick="var p=document.getElementById('promptPreview'); if(typeof updatePrompt==='function') updatePrompt(); p.style.display=(p.style.display==='block')?'none':'block';">👁️ إظهار / إخفاء نص الموجه البرمجي المولّد</button>
         <div id="promptPreview" class="prompt-preview"></div>
       </div>
     </div>
