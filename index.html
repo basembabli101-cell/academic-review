@@ -290,11 +290,13 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
 
                 <div style="margin-bottom:0.8rem;">
           <label for="reportLang">لغة تقرير التحكيم المطلوبة</label>
-          <select id="reportLang" onchange="updatePrompt()">
-            <option value="auto">تلقائي ذكي (عربي للبحث العربي / ثنائي اللغة عربي-إنجليزي للبحث الإنجليزي)</option>
+           <select id="reportLang" onchange="updatePrompt()">
+            <option value="auto">تلقائي ذكي (عربي للعربية / ثنائي اللغة للإنجليزية مع فحص اتساق اللهجة)</option>
             <option value="ar">اللغة العربية الفصيحة فقط</option>
-            <option value="en">اللغة الإنجليزية الأكاديمية فقط (Academic English)</option>
-            <option value="bi">ثنائي اللغة دائمًا (العربية + الإنجليزية معًا)</option>
+            <option value="en-uk">الإنجليزية البريطانية الأكاديمية (British English - UK)</option>
+            <option value="en-us">الإنجليزية الأمريكية الأكاديمية (American English - US)</option>
+            <option value="bi-uk">ثنائي اللغة (العربية + الإنجليزية البريطانية UK)</option>
+            <option value="bi-us">ثنائي اللغة (العربية + الإنجليزية الأمريكية US)</option>
           </select>
         </div>
 
@@ -464,6 +466,7 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
   <textarea id="tpl-english" style="display:none">- **معايير مسار اللغة الإنجليزية والترجمة وآدابها (إلزامي):**
   1. **في دراسات الترجمة:** فحص دقة تحليل استراتيجيات الترجمة، وتكافؤ المعنى الثقافي والاصطلاحي، والمقارنة الموضوعية بين النص المصدر (ST) والنص الهدف (TT).
   2. **في اللغويات والأدب:** سلامة توظيف النظريات اللغوية أو النقدية الحديثة، ودقة التوثيق وفق نظام (APA أو MLA) المعتمد في القسم.</textarea>
+  3. **تمييز اللهجة واتساقها (UK vs. US):** التحقق من التزام الباحث بلهجة واحدة طوال البحث (البريطانية British English أو الأمريكية American English) في الهجاء (مثل -our/-or و -ise/-ize) وعلامات الترقيم، ورصد أي خلط هجائي في جدول الملاحظات.
 
   <textarea id="tpl-social" style="display:none">- **معايير مسار الدراسات الميدانية والتربوية والإدارية والإعلامية والاجتماعية (إلزامي):**
   1. **منهجية الدراسة الميدانية:** التحقق من دقة تحديد مجتمع الدراسة وحجم العينة وطريقة اختيارها، وصدق وثبات أدوات الدراسة (الاستبانة، المقابلة، الاختبار، بطاقة الملاحظة).
@@ -623,10 +626,26 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       var hasGap = /(الدراسات السابقة|الفجوة البحثية|تتميز هذه الدراسة|أوجه الاتفاق)/.test(full);
       var hasSrc = /(المصادر والمراجع|قائمة المصادر|المراجع العربية)/.test(full);
       var hasQrn = full.indexOf('﴿') !== -1 && full.indexOf('﴾') !== -1;
+   
+      var ukWords = (full.match(/\b(colour|behaviour|favour|honour|labour|analyse|organise|recognise|centre|theatre|metre|litre|defence|offence|licence|programme|travelling|cancelled)\b/gi) || []).length;
+      var usWords = (full.match(/\b(color|behavior|favor|honor|labor|analyze|organize|recognize|center|theater|meter|liter|defense|offense|license|program|traveling|canceled)\b/gi) || []).length;
 
-      return { words: words, paras: paragraphs.length, dupRate: parseFloat(dupRate), badCommas: commas, extraSpaces: spaces, sentenceSet: new Set(sents), hasProblem: hasProb, hasGap: hasGap, hasSources: hasSrc, hasQuran: hasQrn };
+return {
+        words: words,
+        paras: paragraphs.length,
+        dupRate: parseFloat(dupRate),
+        badCommas: commas,
+        extraSpaces: spaces,
+        sentenceSet: new Set(sents),
+        hasProblem: hasProb,
+        hasGap: hasGap,
+        hasSources: hasSrc,
+        hasQuran: hasQrn,
+        ukWords: ukWords,
+        usWords: usWords
+      };
     }
-
+    
     async function processMainFile(file) {
       if (!file) return;
       var disp = document.getElementById('fileNameDisplay');
@@ -651,6 +670,14 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
         if (res.words > 12000) notes.push("⚠️ الملف كبير؛ يُنصح بتقسيمه.");
         if (res.dupRate > 5) notes.push("⚠️ تكرار داخلي: " + res.dupRate + "%.");
         if (res.badCommas > 0) notes.push("⚠️ رُصدت (" + res.badCommas + ") فاصلة (,) إنجليزية.");
+     if (res.ukWords > 0 && res.usWords > 0) {
+       notes.push("⚠️ خلط في اللهجة الإنجليزية (" + res.ukWords + " كلمة بريطانية UK مقابل " + res.usWords + " أمريكية US).");
+     } else if (res.ukWords > 0) {
+       notes.push("🇬🇧 اللهجة المرصودة: إنجليزية بريطانية (UK).");
+     } else if (res.usWords > 0) {
+       notes.push("🇺🇸 اللهجة المرصودة: إنجليزية أمريكية (US).");
+     }
+
         if (notes.length === 0) notes.push("✅ الملف متوازن وخالٍ من التكرار والفواصل الخاطئة.");
         banner.innerHTML = notes.join(" ") + " <strong>(أرفق الملف 📎 في المنصة)</strong>.";
 
@@ -777,11 +804,15 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       var rLang = document.getElementById('reportLang') ? document.getElementById('reportLang').value : 'auto';
       var langRule = "لغة التقرير: اكتب التقرير باللغة العربية الفصيحة.";
       if (rLang === 'auto') {
-        langRule = "لغة التقرير: اكتشف لغة الملف المرفق؛ إذا كان بالعربية فاكتب التقرير بالعربية الفصيحة، وإذا كان بالإنجليزية فاكتب التقرير باللغة الإنجليزية الأكاديمية الرصينة متبوعًا بملخص وتوصيات شاملة باللغة العربية (ثنائي اللغة).";
-      } else if (rLang === 'en') {
-        langRule = "لغة التقرير: اكتب التقرير كاملًا باللغة الإنجليزية الأكاديمية الرصينة (Academic English).";
-      } else if (rLang === 'bi') {
-        langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية والإنجليزية معًا (ثنائي اللغة).";
+        langRule = "لغة التقرير: اكتشف لغة الملف المرفق؛ إذا كان بالعربية فاكتب التقرير بالعربية الفصيحة، وإذا كان بالإنجليزية فاكتب التقرير بالإنجليزية الأكاديمية الرصينة متبوعًا بملخص وتوصيات شاملة باللغة العربية، مع فحص اتساق التزام الباحث بلهجة واحدة (بريطانية أو أمريكية) دون خلط بينهما.";
+      } else if (rLang === 'en-uk') {
+        langRule = "لغة التقرير: اكتب التقرير كاملًا بالإنجليزية البريطانية الأكاديمية (British English - UK Spelling & Conventions)، ودقّق التزام البحث بالمعايير البريطانية.";
+      } else if (rLang === 'en-us') {
+        langRule = "لغة التقرير: اكتب التقرير كاملًا بالإنجليزية الأمريكية الأكاديمية (American English - US Spelling & Conventions)، ودقّق التزام البحث بالمعايير الأمريكية.";
+      } else if (rLang === 'bi-uk') {
+        langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية الفصيحة والإنجليزية البريطانية الأكاديمية (British English - UK) معًا.";
+      } else if (rLang === 'bi-us') {
+        langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية الفصيحة والإنجليزية الأمريكية الأكاديمية (American English - US) معًا.";
       }
 
       if (currentRole === 'authority') {
