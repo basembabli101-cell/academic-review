@@ -440,12 +440,17 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
 
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-box">
-      <div class="section-title"><span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span><button class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('wordModal')">✖ إغلاق</button></div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:</p>
-      <textarea id="reportPasteArea" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
-      <div style="margin-top:0.8rem;">
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="mizanExportWordNow()">⬇️ تحميل ملف Word الآن</button>
+      <div class="section-title">
+        <span>📄 تصدير تقرير التحكيم إلى ملف Word منسق</span>
+        <button type="button" class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="document.getElementById('wordModal').style.display='none'">✖ إغلاق</button>
       </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:</p>
+      <textarea id="mizanWordInput" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
+      <div style="margin-top:0.8rem;">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="var t=document.getElementById('mizanWordInput').value; if(!t.trim()){alert('يرجى لصق النص أولًا');return;} var b=new Blob(['\ufeff<html dir=rtl><body style=font-family:Arial;direction:rtl;text-align:right;line-height:1.8><h1>مِيزَان التحكيم العلمي</h1><p>د. باسم عبد الرحمن البابلي</p><hr>'+t.replace(/\n/g,'<br>')+'</body></html>'],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Mizan_Report.doc'; a.click(); document.getElementById('wordModal').style.display='none';">⬇️ تحميل ملف Word الآن</button>
+      </div>
+    </div>
+  </div>
       <script>
         function mizanExportWordNow() {
           var box = document.getElementById('reportPasteArea');
