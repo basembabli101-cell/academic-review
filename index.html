@@ -468,18 +468,26 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
             document.getElementById('readinessPercent').textContent = pct + '%';
 
             var box = document.getElementById('readinessResultBox');
-            if (!box) return;
-            if (done.length === 0) { box.style.display = 'none'; return; }
-            box.style.display = 'block';
-            if (pct < 50) {
-              box.style.background = '#fef2f2'; box.style.color = '#b91c1c'; box.style.border = '1px solid #fecaca';
-              box.textContent = '⚠️ نسبة الإنجاز (' + pct + '%): ما زالت هناك بنود أساسية تحتاج إلى استكمال.';
-            } else if (pct < 100) {
-              box.style.background = '#fffbeb'; box.style.color = '#92400e'; box.style.border = '1px solid #fde68a';
-              box.textContent = '⏳ نسبة الإنجاز (' + pct + '%): قاربت على الاكتمال، راجع البنود المتبقية أعلاه.';
-            } else {
-              box.style.background = '#ecfdf5'; box.style.color = '#065f46'; box.style.border = '1px solid #a7f3d0';
-              box.textContent = '✅ نسبة الإنجاز (100%): ممتاز! تم استيفاء كافة المعايير المطلوبة لهذا الدور.';
+            if (box) {
+              if (done.length === 0) {
+                box.style.display = 'none';
+              } else {
+                box.style.display = 'block';
+                if (pct < 50) {
+                  box.style.background = '#fef2f2'; box.style.color = '#b91c1c'; box.style.border = '1px solid #fecaca';
+                  box.textContent = '⚠️ نسبة الإنجاز (' + pct + '%): ما زالت هناك بنود أساسية تحتاج إلى استكمال.';
+                } else if (pct < 100) {
+                  box.style.background = '#fffbeb'; box.style.color = '#92400e'; box.style.border = '1px solid #fde68a';
+                  box.textContent = '⏳ نسبة الإنجاز (' + pct + '%): قاربت على الاكتمال، راجع البنود المتبقية أعلاه.';
+                } else {
+                  box.style.background = '#ecfdf5'; box.style.color = '#065f46'; box.style.border = '1px solid #a7f3d0';
+                  box.textContent = '✅ نسبة الإنجاز (100%): ممتاز! تم استيفاء كافة المعايير المطلوبة لهذا الدور.';
+                }
+              }
+            }
+
+            if (typeof updatePrompt === 'function') {
+              updatePrompt();
             }
           }
 
@@ -1230,7 +1238,7 @@ return {
       updatePrompt();
     }
 
-      function generatePromptText() {
+    function generatePromptText() {
       var spec = document.getElementById('specialty').value;
       var trKey = document.getElementById('studyTrack').value;
       var trEl = document.getElementById('studyTrack');
@@ -1253,32 +1261,36 @@ return {
       } else if (rLang === 'bi-us') {
         langRule = "لغة التقرير: صُغ التقرير كاملًا باللغتين العربية الفصيحة والإنجليزية الأمريكية الأكاديمية (American English - US) معًا.";
       }
+
       var uncheckedItems = [];
+      var checkedCount = 0;
       document.querySelectorAll('#dynamicChecklist .check-item').forEach(function(lbl) {
         var inp = lbl.querySelector('input');
-        if (inp && !inp.checked) {
-          uncheckedItems.push(lbl.textContent.replace('(فُحص آليًا ✓)', '').trim());
+        var cleanTxt = lbl.textContent.replace('(فُحص آليًا ✓)', '').trim();
+        if (inp && inp.checked) {
+          checkedCount++;
+        } else if (inp) {
+          uncheckedItems.push(cleanTxt);
         }
       });
+
       var pctNow = document.getElementById('readinessPercent') ? document.getElementById('readinessPercent').textContent : '0%';
       var checklistNote = "";
-      if (uncheckedItems.length > 0 && uncheckedItems.length < 6) {
-        checklistNote = "\n- **أولويات الفحص من مقياس الجاهزية (نسبة الإنجاز الحالية " + pctNow + "):** يرجى التركيز بشكل خاص على تدقيق البنود التالية التي لم يؤشّر عليها المستخدم بعد:\n  * " + uncheckedItems.join("\n  * ");
+      if (checkedCount > 0 && uncheckedItems.length > 0) {
+        checklistNote = "\n- **تنبيه من مقياس الجاهزية الذاتي (نسبة الإنجاز الحالية: " + pctNow + "):** يرجى التركيز بشكل خاص في تقريرك على تدقيق البنود التالية التي لم تُستوفَ أو لم يُؤشَّر عليها بعد:\n  * " + uncheckedItems.join("\n  * ");
+      } else if (checkedCount === 6) {
+        checklistNote = "\n- **تنبيه من مقياس الجاهزية الذاتي (نسبة الإنجاز: 100%):** أتمّ المستخدم مراجعة كافة المعايير الأولية، لذا ركّز في تقريرك على النقد المنهجي والعمق العلمي الدقيق.";
       }
 
       if (currentRole === 'authority') {
-        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\n" + langRule + "\nالملف: " + docT + " | التدقيق: " + strc ++ checklistNote ".\n\n" + document.getElementById('tpl-authority').value;
+        return "أنت محكم علمي في: **" + spec + "**.\n" + rNote + "\n" + langRule + "\nالملف: " + docT + " | التدقيق: " + strc + "." + checklistNote + "\n\n" + document.getElementById('tpl-authority').value;
       }
+
       var dRul = docT.includes("خطة بحث") ? document.getElementById('tpl-plan').value : document.getElementById('tpl-chapter').value;
       var mBody = document.getElementById('tpl-main-body').value.replace("{" + "{DOC_RULES}" + "}", dRul).replace("{" + "{TRACK}" + "}", trTxt).replace("{" + "{TRACK_RULES}" + "}", trRul);
-      return "أنت بروفيسور ومحكم علمي في: **" + spec + "**.\nالمسار: " + trTxt + " | الملف: " + docT + " | الصرامة: " + strc + ".\n" + rNote + "\n" + langRule + "\n\n" + mBody;
+      return "أنت بروفيسور ومحكم علمي في: **" + spec + "**.\nالمسار: " + trTxt + " | الملف: " + docT + " | الصرامة: " + strc + ".\n" + rNote + "\n" + langRule + checklistNote + "\n\n" + mBody;
     }
-
-    var urlClaude = String.fromCharCode(104,116,116,112,115,58,47,47,99,108,97,117,100,101,46,97,105,47,110,101,119,63,113,61);
-    var urlGemini = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,109,105,110,105,46,103,111,111,103,108,101,46,99,111,109);
-    var urlSadeed = String.fromCharCode(104,116,116,112,115,58,47,47,109,116,114,48,53,57,55,49,56,52,57,56,55,45,100,101,115,105,103,110,46,103,105,116,104,117,98,46,105,111,47,97,114,97,98,105,99,45,112,114,111,111,102,114,101,97,100,105,110,103,45,108,105,98,114,97,114,121,47);
-    var urlWa = String.fromCharCode(104,116,116,112,115,58,47,47,119,97,46,109,101,47,57,55,48,53,57,56,57,57,54,48,51,48);
-
+    
     function openPlagiarismCheck() {
       var spec = document.getElementById('specialty').value;
       var p = "أنت خبير فحص الأمانة العلمية في: **" + spec + "**.\n\n" + document.getElementById('tpl-plag').value;
