@@ -447,10 +447,59 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem;">انسخ تقرير التحكيم من <strong>Claude</strong> أو <strong>Gemini</strong> وألصقه أدناه لتحميله فورًا كملف Word (<code>.doc</code>) مروّس وجاهز للطباعة:</p>
       <textarea id="mizanWordInput" rows="8" placeholder="ألصق هنا نص تقرير التحكيم الكامل..."></textarea>
       <div style="margin-top:0.8rem;">
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="var t=document.getElementById('mizanWordInput').value; if(!t.trim()){alert('يرجى لصق النص أولًا');return;} var b=new Blob(['\ufeff<html dir=rtl><body style=font-family:Arial;direction:rtl;text-align:right;line-height:1.8><h1>مِيزَان التحكيم العلمي</h1><p>د. باسم عبد الرحمن البابلي</p><hr>'+t.replace(/\n/g,'<br>')+'</body></html>'],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Mizan_Report.doc'; a.click(); document.getElementById('wordModal').style.display='none';">⬇️ تحميل ملف Word الآن</button>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="runMizanWordExport()">⬇️ تحميل ملف Word الآن</button>
       </div>
     </div>
   </div>
+  <script>
+    function runMizanWordExport() {
+      var el = document.getElementById('mizanWordInput');
+      var raw = el ? el.value.trim() : '';
+      if (!raw) {
+        alert("يرجى لصق نص التقرير أولًا.");
+        return;
+      }
+      var lines = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").split('\n');
+      var out = [];
+      var tbl = false;
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i].trim();
+        if (ln.charAt(0) === '|' && ln.lastIndexOf('|') > 0) {
+          if (/^\|[\s\-:|]+\|$/.test(ln)) continue;
+          var cells = ln.slice(1, -1).split('|');
+          if (!tbl) {
+            out.push('<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;">');
+            out.push('<tr style="background:#143628;color:#fff;">');
+            for (var c = 0; c < cells.length; c++) out.push('<th>' + cells[c].trim() + '</th>');
+            out.push('</tr>');
+            tbl = true;
+          } else {
+            out.push('<tr>');
+            for (var c = 0; c < cells.length; c++) out.push('<td>' + cells[c].trim() + '</td>');
+            out.push('</tr>');
+          }
+        } else {
+          if (tbl) { out.push('</table>'); tbl = false; }
+          if (ln.indexOf('### ') === 0) out.push('<h3 style="color:#143628;">' + ln.slice(4) + '</h3>');
+          else if (ln.length > 0) out.push('<p>' + ln.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>') + '</p>');
+        }
+      }
+      if (tbl) out.push('</table>');
+      var head = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head>';
+      var body = '<body style="font-family:Arial;direction:rtl;text-align:right;line-height:1.8;">';
+      var title = '<h1 style="color:#143628;text-align:center;">مِيزَان التحكيم العلمي</h1>';
+      var sub = '<p style="text-align:center;">د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p><hr>';
+      var full = head + body + title + sub + out.join('') + '</body></html>';
+      var blob = new Blob(['\ufeff', full], { type: 'application/msword' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Mizan_Report.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      document.getElementById('wordModal').style.display = 'none';
+    }
+  </script>
       <script>
         function mizanExportWordNow() {
           var box = document.getElementById('reportPasteArea');
