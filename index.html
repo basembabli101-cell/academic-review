@@ -1092,6 +1092,62 @@ return {
     }
 
     renderSavedReviews();
+    function downloadReportAsWord() {
+      var raw = document.getElementById('reportPasteArea').value.trim();
+      if (!raw) {
+        alert("يرجى لصق نص التقرير أولًا.");
+        return;
+      }
+      var lines = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").split('\n');
+      var html = [];
+      var inTable = false;
+
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        if (line.indexOf('|') === 0 && line.lastIndexOf('|') > 0) {
+          if (/^\|[\s\-:|]+\|$/.test(line)) continue;
+          var cells = line.slice(1, -1).split('|');
+          if (!inTable) {
+            html.push('<table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;margin:12px 0;font-size:13pt;">');
+            html.push('<tr style="background-color:#143628;color:#ffffff;font-weight:bold;">');
+            for (var c = 0; c < cells.length; c++) html.push('<th>' + cells[c].trim().replace(/\*\*(.*?)\*\*/g, '$1') + '</th>');
+            html.push('</tr>');
+            inTable = true;
+          } else {
+            html.push('<tr>');
+            for (var c = 0; c < cells.length; c++) html.push('<td>' + cells[c].trim().replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') + '</td>');
+            html.push('</tr>');
+          }
+        } else {
+          if (inTable) { html.push('</table>'); inTable = false; }
+          if (line.indexOf('### ') === 0) {
+            html.push('<h3 style="color:#143628;border-bottom:1px solid #c59b27;padding-bottom:4px;">' + line.slice(4).replace(/\*\*(.*?)\*\*/g, '$1') + '</h3>');
+          } else if (line.indexOf('## ') === 0) {
+            html.push('<h2 style="color:#143628;">' + line.slice(3).replace(/\*\*(.*?)\*\*/g, '$1') + '</h2>');
+          } else if (line.indexOf('# ') === 0) {
+            html.push('<h1 style="color:#143628;">' + line.slice(2).replace(/\*\*(.*?)\*\*/g, '$1') + '</h1>');
+          } else if (line === '---') {
+            html.push('<hr>');
+          } else if (line.length > 0) {
+            html.push('<p>' + line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') + '</p>');
+          }
+        }
+      }
+      if (inTable) html.push('</table>');
+
+      var doc = '<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head><body style="font-family:Traditional Arabic,Arial;direction:rtl;text-align:right;line-height:1.75;padding:20px;"><h1 style="color:#143628;text-align:center;">⚖️ مِيزَان التحكيم العلمي</h1><p style="text-align:center;color:#555;">إعداد وتصميم: د. باسم عبد الرحمن البابلي — الجامعة الإسلامية بغزة</p><hr style="border:1px solid #c59b27;"><div style="font-size:14pt;">' + html.join('') + '</div></body></html>';
+
+      var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Mizan_Academic_Report.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      document.getElementById('wordModal').style.display = 'none';
+    }
 
   </script>
 </body>
