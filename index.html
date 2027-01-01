@@ -924,18 +924,7 @@ return {
     }
 
     function compareFiles(type, event) { processCompareFile(type, event.target.files[0]); }
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      var isDark = document.body.classList.contains('dark');
-      localStorage.setItem('mizan_dark_mode', isDark ? '1' : '0');
-    }
-
-    (function restoreDarkMode() {
-      if (localStorage.getItem('mizan_dark_mode') === '1') {
-        document.body.classList.add('dark');
-      }
-    })();
-
+  
     function downloadReportAsWord() {
       var raw = document.getElementById('reportPasteArea').value.trim();
       if (!raw) {
