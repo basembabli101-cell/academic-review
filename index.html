@@ -627,11 +627,13 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       <div class="grid-2" style="margin-bottom:0.6rem;">
         <div>
           <label for="citeStyle">نظام التوثيق</label>
-          <select id="citeStyle" onchange="buildMizanCitation()">
+           <select id="citeStyle" onchange="buildMizanCitation()">
             <option value="ar">النظام العربي التراثي والأكاديمي (للحواشي)</option>
-            <option value="apa">نظام APA (التربية، الإدارة، الإعلام، الاجتماع)</option>
-            <option value="mla">نظام MLA (اللغة الإنجليزية والآداب)</option>
-            <option value="vancouver">نظام Vancouver / العلمي (الطب والعلوم)</option>
+            <option value="apa">نظام APA (التربية، النفس، الإدارة، الإعلام، الاجتماع)</option>
+            <option value="chicago">نظام شيكاغو Chicago (التاريخ، الحضارة، العلوم الإنسانية)</option>
+            <option value="harvard">نظام هارفارد Harvard (الاقتصاد، العلوم الإدارية والصحية)</option>
+            <option value="mla">نظام MLA (اللغة الإنجليزية والترجمة والآداب)</option>
+            <option value="vancouver">نظام فانكوفر Vancouver (الطب والتمريض والعلوم)</option>
           </select>
         </div>
         <div>
@@ -707,6 +709,14 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
         }
       } else if (st === 'apa') {
         res = au + " (" + yr + "). " + ti + (ex ? " (" + ex + ")" : "") + ". " + pb + (pg ? ", " + pg : "") + ".";
+      } else if (st === 'chicago') {
+        if (tp === 'journal') {
+          res = au + ". \"" + ti + ".\" " + pb + (ex ? " " + ex : "") + " (" + yr + ")" + (pg ? ": " + pg : "") + ".";
+        } else {
+          res = au + ". " + ti + ". " + (ex ? ex + ". " : "") + pb + ", " + yr + (pg ? ", " + pg : "") + ".";
+        }
+      } else if (st === 'harvard') {
+        res = au + " (" + yr + ") '" + ti + "', " + (ex ? ex + ", " : "") + pb + (pg ? ", p. " + pg : "") + ".";
       } else if (st === 'mla') {
         res = au + ". " + ti + ". " + (ex ? ex + ", " : "") + pb + ", " + yr + (pg ? ", " + pg : "") + ".";
       } else {
