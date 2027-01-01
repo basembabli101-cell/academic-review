@@ -201,6 +201,7 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
 <p>منصة أكاديمية شاملة لتحكيم الرسائل العلمية والأبحاث وفحص المتشابهات في كافة التخصصات الإنسانية والتطبيقية والطبية</p>
       </div>
       <div class="top-tools">
+     <button type="button" class="mini-btn" onclick="document.getElementById('citeModal').style.display='flex'">📚 مُولّد التوثيق</button>
         <button class="mini-btn" onclick="openSadeedDirect()">✍️ تدقيق سَدِيد</button>
 <button class="mini-btn" onclick="document.getElementById('abstractModal').style.display='flex'">📝 مولّد المستخلص</button>
 <button class="mini-btn" onclick="document.getElementById('guideModal').style.display='flex'">📖 دليل الباحث</button>
@@ -616,6 +617,113 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       </table>
     </div>
   </div>
+  <div class="modal-backdrop" id="citeModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>📚 مُولّد التوثيق الببليوغرافي الفوري</span>
+        <button type="button" class="mini-btn" style="color:var(--text); border-color:var(--border);" onclick="document.getElementById('citeModal').style.display='none'">✖ إغلاق</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0.6rem;">
+        <div>
+          <label for="citeStyle">نظام التوثيق</label>
+          <select id="citeStyle" onchange="buildMizanCitation()">
+            <option value="ar">النظام العربي التراثي والأكاديمي (للحواشي)</option>
+            <option value="apa">نظام APA (التربية، الإدارة، الإعلام، الاجتماع)</option>
+            <option value="mla">نظام MLA (اللغة الإنجليزية والآداب)</option>
+            <option value="vancouver">نظام Vancouver / العلمي (الطب والعلوم)</option>
+          </select>
+        </div>
+        <div>
+          <label for="citeType">نوع المصدر</label>
+          <select id="citeType" onchange="buildMizanCitation()">
+            <option value="book">كتاب مطبوع / محقّق</option>
+            <option value="journal">بحث في مجلة علمية محكّمة</option>
+            <option value="thesis">رسالة جامعية (ماجستير / دكتوراه)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0.6rem;">
+        <div>
+          <label for="cAuthor">اسم المؤلف / الباحث (بالرفع في العربي)</label>
+          <input type="text" id="cAuthor" placeholder="مثال: ابن هشام الأنصاري / أو Smith, J." oninput="buildMizanCitation()">
+        </div>
+        <div>
+          <label for="cTitle">عنوان الكتاب / البحث / الرسالة</label>
+          <input type="text" id="cTitle" placeholder="مثال: مغني اللبيب عن كتب الأعاريب" oninput="buildMizanCitation()">
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0.6rem;">
+        <div>
+          <label for="cPub">دار النشر / اسم المجلة / الجامعة</label>
+          <input type="text" id="cPub" placeholder="مثال: دار الفكر / أو الجامعة الإسلامية بغزة" oninput="buildMizanCitation()">
+        </div>
+        <div>
+          <label for="cExtra">المحقق / المجلد والعدد (اختياري)</label>
+          <input type="text" id="cExtra" placeholder="مثال: تحقيق: محمد محيي الدين عبد الحميد" oninput="buildMizanCitation()">
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0.7rem;">
+        <div>
+          <label for="cYear">المدينة وسنة النشر</label>
+          <input type="text" id="cYear" placeholder="مثال: دمشق، 1964م / أو 2025" oninput="buildMizanCitation()">
+        </div>
+        <div>
+          <label for="cPage">الجزء والصفحة</label>
+          <input type="text" id="cPage" placeholder="مثال: 1/45 / أو ص 112" oninput="buildMizanCitation()">
+        </div>
+      </div>
+
+      <div style="background:var(--soft-green); border:1px solid #a7f3d0; border-radius:8px; padding:0.75rem; margin-bottom:0.7rem;">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.25rem; font-weight:700;">الصيغة المنسقة الجاهزة:</div>
+        <div id="citeOutput" style="font-size:0.9rem; font-weight:700; color:var(--primary); line-height:1.6;">اكتب بيانات المصدر أعلاه لتظهر صيغة التوثيق هنا تلقائيًا...</div>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="copyMizanCitation()">📋 نسخ صيغة التوثيق</button>
+    </div>
+  </div>
+  <script>
+    function buildMizanCitation() {
+      var st = document.getElementById('citeStyle').value;
+      var tp = document.getElementById('citeType').value;
+      var au = document.getElementById('cAuthor').value.trim() || "اسم المؤلف";
+      var ti = document.getElementById('cTitle').value.trim() || "عنوان المصدر";
+      var pb = document.getElementById('cPub').value.trim() || "جهة النشر";
+      var ex = document.getElementById('cExtra').value.trim();
+      var yr = document.getElementById('cYear').value.trim() || "السنة";
+      var pg = document.getElementById('cPage').value.trim();
+      var res = "";
+
+      if (st === 'ar') {
+        if (tp === 'book') {
+          res = au + "، " + ti + (ex ? "، " + ex : "") + "، " + pb + "، " + yr + (pg ? "، " + pg : "") + ".";
+        } else if (tp === 'journal') {
+          res = au + "، «" + ti + "»، " + pb + (ex ? "، " + ex : "") + "، " + yr + (pg ? "، " + pg : "") + ".";
+        } else {
+          res = au + "، " + ti + " (رسالة علمية غير منشورة)، " + pb + "، " + yr + (pg ? "، " + pg : "") + ".";
+        }
+      } else if (st === 'apa') {
+        res = au + " (" + yr + "). " + ti + (ex ? " (" + ex + ")" : "") + ". " + pb + (pg ? ", " + pg : "") + ".";
+      } else if (st === 'mla') {
+        res = au + ". " + ti + ". " + (ex ? ex + ", " : "") + pb + ", " + yr + (pg ? ", " + pg : "") + ".";
+      } else {
+        res = au + ". " + ti + ". " + pb + "; " + yr + (ex ? " (" + ex + ")" : "") + (pg ? ":" + pg : "") + ".";
+      }
+      document.getElementById('citeOutput').textContent = res;
+    }
+
+    function copyMizanCitation() {
+      var txt = document.getElementById('citeOutput').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() {
+          alert("تم نسخ صيغة التوثيق بنجاح!");
+        });
+      }
+    }
+  </script>
 
   <footer><strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026</footer>
   <div id="toast" class="toast">تم النسخ بنجاح!</div>
