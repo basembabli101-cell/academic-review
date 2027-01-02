@@ -841,6 +841,43 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       }
     }
   </script>
+  <section style="max-width:1260px; margin:0 auto 1.1rem; padding:0 1rem;">
+    <div class="card" style="padding:0.85rem 1.2rem; margin-bottom:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+      <div>
+        <strong style="color:var(--primary); font-size:0.95rem;">📣 انشر الفائدة لطلاب الدراسات العليا والباحثين:</strong>
+        <span style="display:block; font-size:0.8rem; color:var(--muted);">شارك رابط منصة «مِيزَان التحكيم العلمي» في مجموعات البحث العلمي والجامعات</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button type="button" class="btn btn-whatsapp" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="shareMizanPlatform('wa')">💬 واتساب</button>
+        <button type="button" class="btn" style="background-color:#0088cc; color:#fff; padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="shareMizanPlatform('tg')">✈️ تيليجرام</button>
+        <button type="button" class="btn" style="background-color:#1877f2; color:#fff; padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="shareMizanPlatform('fb')">📘 فيسبوك</button>
+        <button type="button" class="btn btn-primary" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="shareMizanPlatform('copy')">🔗 نسخ الرابط التعريفي</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    function shareMizanPlatform(channel) {
+      var pageUrl = window.location.href;
+      var shareText = "⚖️ أنصح الباحثين وطلاب الدراسات العليا بتجربة منصة «مِيزَان التحكيم العلمي» — إعداد د. باسم عبد الرحمن البابلي (الجامعة الإسلامية بغزة)؛ أداة مجانية ذكية لتحكيم الرسائل والأبحاث وفحص المتشابهات والتوثيق في كافة التخصصات:\n" + pageUrl;
+
+      if (channel === 'wa') {
+        var uWa = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,119,104,97,116,115,97,112,112,46,99,111,109,47,115,101,110,100,63,116,101,120,116,61);
+        window.open(uWa + encodeURIComponent(shareText), '_blank', 'noopener');
+      } else if (channel === 'tg') {
+        var uTg = String.fromCharCode(104,116,116,112,115,58,47,47,116,46,109,101,47,115,104,97,114,101,47,117,114,108,63,117,114,108,61);
+        window.open(uTg + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent(shareText), '_blank', 'noopener');
+      } else if (channel === 'fb') {
+        var uFb = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46,102,97,99,101,98,111,111,107,46,99,111,109,47,115,104,97,114,101,114,47,115,104,97,114,101,114,46,112,104,112,63,117,61);
+        window.open(uFb + encodeURIComponent(pageUrl), '_blank', 'noopener');
+      } else {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(shareText).then(function() {
+            alert("تم نسخ الرابط مع الرسالة التعريفية للمنصة! يمكنك لصقه الآن في أي مجموعة أو محادثة.");
+          });
+        }
+      }
+    }
+  </script>
 
   <footer><strong>مِيزَان التحكيم العلمي</strong> — إعداد وتصميم: <strong>د. باسم عبد الرحمن البابلي</strong> | أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة، فلسطين (<span dir="ltr">00970598996030</span>) &copy; 2026</footer>
   <div id="toast" class="toast">تم النسخ بنجاح!</div>
