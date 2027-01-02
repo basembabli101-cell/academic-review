@@ -1770,6 +1770,21 @@ return {
         var el = document.querySelector(item.sel);
         if (el) el.setAttribute('data-tip', item.txt);
       });
+      // 9. Translate Share Bar
+      var shareBtns = document.querySelectorAll('[onclick*="shareMizanPlatform"]');
+      if (shareBtns.length > 0) {
+        var shareCard = shareBtns[0].closest('.card');
+        if (shareCard) {
+          var sStrong = shareCard.querySelector('strong');
+          var sSpan = shareCard.querySelector('span');
+          if (sStrong) sStrong.textContent = "📣 Share the Benefit with Graduate Students & Researchers:";
+          if (sSpan) sSpan.textContent = "Share MIZAN Academic Reviewer in research groups & universities";
+        }
+        var sbEn = ["💬 WhatsApp", "✈️ Telegram", "📘 Facebook", "🔗 Copy Link"];
+        shareBtns.forEach(function(b, idx) {
+          if (sbEn[idx]) b.textContent = sbEn[idx];
+        });
+      }
 
       var rSel = document.getElementById('reportLang');
       if (rSel && rSel.value === 'auto') {
