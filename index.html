@@ -333,6 +333,15 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       .tools-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+  <style id="fix-en-title-line">
+    html[dir="ltr"] .brand {
+      max-width: 100% !important;
+    }
+    html[dir="ltr"] .header-right .brand h1 {
+      white-space: nowrap !important;
+      font-size: 1.65rem !important;
+    }
+  </style>
 
 </head>
 <body>
