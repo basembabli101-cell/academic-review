@@ -252,9 +252,19 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       <div class="live-counters">
         <div class="counter-pill"><span class="c-lbl">طلب تحكيم</span><span class="c-num" id="reviewCounter">0</span></div>
         <div class="counter-pill"><span class="c-lbl">زيارة</span><span class="c-num" id="visitCounter">1</span></div>
+        <button type="button" class="mini-btn" id="uiLangToggleBtn" style="width:100%; text-align:center; padding:0.22rem 0.5rem; font-size:0.75rem; border-color:rgba(253,230,138,0.45);" onclick="toggleMizanUILang()" data-tip="تبديل لغة واجهة المنصة بالكامل بين العربية والإنجليزية">🌐 EN</button>
       </div>
-<button type="button" class="mini-btn" id="uiLangToggleBtn" onclick="toggleMizanUILang()" title="Switch Interface Language">🌐 EN</button>
       <div class="author-bar">
+        <div class="author-info">
+          <strong>د. باسم عبد الرحمن البابلي</strong>
+          <span>أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة</span>
+        </div>
+        <div style="display:flex; gap:0.35rem; align-items:center;">
+          <a class="mini-btn" href="#" onclick="openWhatsAppDirect(event)">💬 واتساب</a>
+          <a class="mini-btn" href="mailto:basem_babli@hotmail.com">✉️ بريد</a>
+          <button type="button" class="mini-btn" onclick="document.body.classList.toggle('dark'); this.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';" title="تبديل الوضع الليلي">🌙</button>
+        </div>
+      </div>
         <div class="author-info">
           <strong>د. باسم عبد الرحمن البابلي</strong>
           <span>أستاذ مشارك في النحو والصرف — الجامعة الإسلامية بغزة</span>
