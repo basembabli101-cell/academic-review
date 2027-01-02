@@ -211,6 +211,7 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
         <div class="counter-pill"><span class="c-lbl">طلب تحكيم</span><span class="c-num" id="reviewCounter">0</span></div>
         <div class="counter-pill"><span class="c-lbl">زيارة</span><span class="c-num" id="visitCounter">1</span></div>
       </div>
+<button type="button" class="mini-btn" id="uiLangToggleBtn" onclick="toggleMizanUILang()" title="Switch Interface Language">🌐 EN</button>
       <div class="author-bar">
         <div class="author-info">
           <strong>د. باسم عبد الرحمن البابلي</strong>
@@ -1597,5 +1598,81 @@ return {
     }
 
   </script>
+  <script>
+    var mizanCurrentUILang = 'ar';
+    var mizanDictEN = {
+      brandTitle: "⚖️ MIZAN Academic Reviewer",
+      brandSub: "Smart platform for thesis & research review, similarity check, and citation across all disciplines",
+      authorName: "Dr. Basem Abdulrahman Al-Babili",
+      authorRole: "Associate Professor of Arabic Grammar & Morphology — Islamic University of Gaza",
+      sec1Title: "1. Specialized Review Track & Instant Launch",
+      sec2Title: "2. Preliminary File Inspector (Size + Duplication + Dialect)",
+      roleRes: "🎓 Researcher",
+      roleExm: "⚖️ Examiner / Reviewer",
+      roleSup: "👨‍🏫 Supervisor",
+      roleAuth: "🏛️ Graduate Council",
+      lblSpec: "Academic Discipline",
+      lblTrack: "Methodological Track",
+      lblDoc: "Document Type",
+      lblStrict: "Review Strictness",
+      lblLang: "Required Report Language",
+      btnClaude: "🚀 Open Claude (Attach 📎)",
+      btnGemini: "✨ Copy for Gemini (Ctrl+V)",
+      btnPlag: "🔍 Plagiarism Check",
+      uploadMain: "📄 Drag & drop (.docx / .txt) file here or click to inspect",
+      uploadSub: "Detects internal repetition, punctuation, and UK/US English dialect locally in your browser"
+    };
+
+    function toggleMizanUILang() {
+      var btn = document.getElementById('uiLangToggleBtn');
+      var isToEn = (mizanCurrentUILang === 'ar');
+      mizanCurrentUILang = isToEn ? 'en' : 'ar';
+
+      document.documentElement.dir = isToEn ? 'ltr' : 'rtl';
+      document.documentElement.lang = isToEn ? 'en' : 'ar';
+      if (btn) btn.textContent = isToEn ? '🌐 عربي' : '🌐 EN';
+
+      var h1 = document.querySelector('.brand h1');
+      var bp = document.querySelector('.brand p');
+      var aStrong = document.querySelector('.author-info strong');
+      var aSpan = document.querySelector('.author-info span');
+
+      if (isToEn) {
+        if (h1) h1.textContent = mizanDictEN.brandTitle;
+        if (bp) bp.textContent = mizanDictEN.brandSub;
+        if (aStrong) aStrong.textContent = mizanDictEN.authorName;
+        if (aSpan) aSpan.textContent = mizanDictEN.authorRole;
+
+        document.getElementById('role-researcher').textContent = mizanDictEN.roleRes;
+        document.getElementById('role-examiner').textContent = mizanDictEN.roleExm;
+        document.getElementById('role-supervisor').textContent = mizanDictEN.roleSup;
+        document.getElementById('role-authority').textContent = mizanDictEN.roleAuth;
+
+        var lbls = { specialty: mizanDictEN.lblSpec, studyTrack: mizanDictEN.lblTrack, docType: mizanDictEN.lblDoc, strictness: mizanDictEN.lblStrict, reportLang: mizanDictEN.lblLang };
+        for (var k in lbls) {
+          var l = document.querySelector('label[for="' + k + '"]');
+          if (l) l.textContent = lbls[k];
+        }
+
+        document.querySelector('.btn-claude').textContent = mizanDictEN.btnClaude;
+        document.querySelector('.btn-gemini').textContent = mizanDictEN.btnGemini;
+        document.querySelector('.btn-plag').textContent = mizanDictEN.btnPlag;
+
+        var uBox = document.querySelector('#mainDropZone div');
+        var uSub = document.getElementById('fileNameDisplay');
+        if (uBox) uBox.innerHTML = "<strong>" + mizanDictEN.uploadMain + "</strong>";
+        if (uSub) uSub.textContent = mizanDictEN.uploadSub;
+
+        var rLangSel = document.getElementById('reportLang');
+        if (rLangSel && rLangSel.value === 'auto') {
+          rLangSel.value = 'en-uk';
+          if (typeof updatePrompt === 'function') updatePrompt();
+        }
+      } else {
+        location.reload();
+      }
+    }
+  </script>
+
 </body>
 </html>
