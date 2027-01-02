@@ -1778,6 +1778,22 @@ return {
       }
     }
   </script>
+  <script>
+    (function fixArabicTopTooltips() {
+      var arTips = [
+        { sel: '[onclick*="openSadeedDirect"]', txt: "يفتح منصة سَدِيد للتدقيق اللغوي وضبط الآيات وعلامات الترقيم قبل التحكيم" },
+        { sel: '[onclick*="abstractModal"]', txt: "يولّد مستخلصًا أكاديميًا باللغتين العربية والإنجليزية مع الكلمات المفتاحية" },
+        { sel: '[onclick*="guideModal"]', txt: "يعرض قواعد التوثيق الأكاديمي وضبط الآيات وعلامات الترقيم" },
+        { sel: '[onclick*="citeModal"]', txt: "يولّد صيغ التوثيق الببليوغرافي الفوري (العربي، APA، شيكاغو، هارفارد، MLA، فانكوفر)" },
+        { sel: '[onclick*="wordModal"]', txt: "يحوّل تقرير التحكيم المنسوخ إلى ملف Word منسق بالجداول وجاهز للطباعة" },
+        { sel: '#uiLangToggleBtn', txt: "تبديل لغة واجهة المنصة بالكامل بين العربية والإنجليزية (EN / عربي)" }
+      ];
+      arTips.forEach(function(item) {
+        var el = document.querySelector(item.sel);
+        if (el) el.setAttribute('data-tip', item.txt);
+      });
+    })();
+  </script>
 
 </body>
 </html>
