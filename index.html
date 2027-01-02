@@ -1600,76 +1600,148 @@ return {
   </script>
   <script>
     var mizanCurrentUILang = 'ar';
-    var mizanDictEN = {
-      brandTitle: "⚖️ MIZAN Academic Reviewer",
-      brandSub: "Smart platform for thesis & research review, similarity check, and citation across all disciplines",
-      authorName: "Dr. Basem Abdulrahman Al-Babili",
-      authorRole: "Associate Professor of Arabic Grammar & Morphology — Islamic University of Gaza",
-      sec1Title: "1. Specialized Review Track & Instant Launch",
-      sec2Title: "2. Preliminary File Inspector (Size + Duplication + Dialect)",
-      roleRes: "🎓 Researcher",
-      roleExm: "⚖️ Examiner / Reviewer",
-      roleSup: "👨‍🏫 Supervisor",
-      roleAuth: "🏛️ Graduate Council",
-      lblSpec: "Academic Discipline",
-      lblTrack: "Methodological Track",
-      lblDoc: "Document Type",
-      lblStrict: "Review Strictness",
-      lblLang: "Required Report Language",
-      btnClaude: "🚀 Open Claude (Attach 📎)",
-      btnGemini: "✨ Copy for Gemini (Ctrl+V)",
-      btnPlag: "🔍 Plagiarism Check",
-      uploadMain: "📄 Drag & drop (.docx / .txt) file here or click to inspect",
-      uploadSub: "Detects internal repetition, punctuation, and UK/US English dialect locally in your browser"
-    };
 
     function toggleMizanUILang() {
       var btn = document.getElementById('uiLangToggleBtn');
       var isToEn = (mizanCurrentUILang === 'ar');
-      mizanCurrentUILang = isToEn ? 'en' : 'ar';
+      if (!isToEn) { location.reload(); return; }
+      mizanCurrentUILang = 'en';
 
-      document.documentElement.dir = isToEn ? 'ltr' : 'rtl';
-      document.documentElement.lang = isToEn ? 'en' : 'ar';
-      if (btn) btn.textContent = isToEn ? '🌐 عربي' : '🌐 EN';
+      document.documentElement.dir = 'ltr';
+      document.documentElement.lang = 'en';
+      if (btn) btn.textContent = '🌐 عربي';
 
-      var h1 = document.querySelector('.brand h1');
-      var bp = document.querySelector('.brand p');
-      var aStrong = document.querySelector('.author-info strong');
-      var aSpan = document.querySelector('.author-info span');
+      // 1. Header & Author
+      document.querySelector('.brand h1').textContent = "⚖️ MIZAN Academic Reviewer";
+      document.querySelector('.brand p').textContent = "Smart platform for thesis & research review, similarity check, and citation across all disciplines";
+      document.querySelector('.author-info strong').textContent = "Dr. Basem Abdulrahman Al-Babili";
+      document.querySelector('.author-info span').textContent = "Associate Professor of Arabic Grammar & Morphology — Islamic University of Gaza";
 
-      if (isToEn) {
-        if (h1) h1.textContent = mizanDictEN.brandTitle;
-        if (bp) bp.textContent = mizanDictEN.brandSub;
-        if (aStrong) aStrong.textContent = mizanDictEN.authorName;
-        if (aSpan) aSpan.textContent = mizanDictEN.authorRole;
+      // Top Tools & Counters
+      var topBtns = document.querySelectorAll('.top-tools button');
+      var topEn = ["✍️ Sadeed Proofreader", "📝 Abstract Generator", "📖 Researcher Guide", "📚 Citation Generator", "📄 Export Word"];
+      topBtns.forEach(function(b, idx) { if (topEn[idx]) b.textContent = topEn[idx]; });
 
-        document.getElementById('role-researcher').textContent = mizanDictEN.roleRes;
-        document.getElementById('role-examiner').textContent = mizanDictEN.roleExm;
-        document.getElementById('role-supervisor').textContent = mizanDictEN.roleSup;
-        document.getElementById('role-authority').textContent = mizanDictEN.roleAuth;
+      var cLbls = document.querySelectorAll('.counter-pill .c-lbl');
+      if (cLbls[0]) cLbls[0].textContent = "Reviews";
+      if (cLbls[1]) cLbls[1].textContent = "Visits";
 
-        var lbls = { specialty: mizanDictEN.lblSpec, studyTrack: mizanDictEN.lblTrack, docType: mizanDictEN.lblDoc, strictness: mizanDictEN.lblStrict, reportLang: mizanDictEN.lblLang };
-        for (var k in lbls) {
-          var l = document.querySelector('label[for="' + k + '"]');
-          if (l) l.textContent = lbls[k];
-        }
+      var aLinks = document.querySelectorAll('.author-bar a');
+      if (aLinks[0]) aLinks[0].textContent = "💬 WhatsApp";
+      if (aLinks[1]) aLinks[1].textContent = "✉️ Email";
 
-        document.querySelector('.btn-claude').textContent = mizanDictEN.btnClaude;
-        document.querySelector('.btn-gemini').textContent = mizanDictEN.btnGemini;
-        document.querySelector('.btn-plag').textContent = mizanDictEN.btnPlag;
+      // 2. Section Titles & Roles
+      var secTitles = document.querySelectorAll('.section-title span');
+      if (secTitles[0]) secTitles[0].textContent = "1. Specialized Review Track & Instant Launch";
+      var copyBtn = document.querySelector('.section-title button');
+      if (copyBtn) copyBtn.textContent = "📋 Copy Prompt";
 
-        var uBox = document.querySelector('#mainDropZone div');
-        var uSub = document.getElementById('fileNameDisplay');
-        if (uBox) uBox.innerHTML = "<strong>" + mizanDictEN.uploadMain + "</strong>";
-        if (uSub) uSub.textContent = mizanDictEN.uploadSub;
+      document.getElementById('role-researcher').textContent = "🎓 Researcher";
+      document.getElementById('role-examiner').textContent = "⚖️ Examiner";
+      document.getElementById('role-supervisor').textContent = "👨‍🏫 Supervisor";
+      document.getElementById('role-authority').textContent = "🏛️ Council";
+      document.getElementById('roleDesc').innerHTML = "<strong>Researcher Mode:</strong> Focuses on detecting methodological gaps, fixing errors, and preparing for defense questions.";
 
-        var rLangSel = document.getElementById('reportLang');
-        if (rLangSel && rLangSel.value === 'auto') {
-          rLangSel.value = 'en-uk';
-          if (typeof updatePrompt === 'function') updatePrompt();
-        }
-      } else {
-        location.reload();
+      // 3. Labels & Dropdown Options
+      var lblMap = { specialty: "Academic Discipline", studyTrack: "Methodological Track", docType: "Document Type", strictness: "Review Strictness", reportLang: "Required Report Language" };
+      for (var k in lblMap) {
+        var el = document.querySelector('label[for="' + k + '"]');
+        if (el) el.textContent = lblMap[k];
+      }
+
+      var optEn = {
+        "اللغة العربية (النحو والصرف)": "Arabic Language (Grammar & Morphology)",
+        "اللغة العربية (البلاغة والنقد الأدبي)": "Arabic Language (Rhetoric & Literary Criticism)",
+        "اللغة العربية (الأدب القديم والحديث)": "Arabic Language (Classical & Modern Literature)",
+        "اللغة الإنجليزية والترجمة وآدابها": "English Language, Translation & Literature",
+        "الدراسات الإسلامية (التفسير وعلوم القرآن)": "Islamic Studies (Tafsir & Quranic Sciences)",
+        "الدراسات الإسلامية (الحديث وعلومه)": "Islamic Studies (Hadith & Its Sciences)",
+        "الدراسات الإسلامية (الفقه وأصوله)": "Islamic Studies (Fiqh & Usul al-Fiqh)",
+        "الدراسات الإسلامية (العقيدة والفكر الإسلامي)": "Islamic Studies (Aqeedah & Islamic Thought)",
+        "الصحافة والإعلام": "Journalism & Mass Communication",
+        "التاريخ والحضارة": "History & Civilization",
+        "الجغرافيا ونظم المعلومات الجغرافية": "Geography & GIS",
+        "الخدمة الاجتماعية وعلم الاجتماع": "Social Work & Sociology",
+        "التربية وعلومها (المناهج وطرق التدريس / أصول التربية)": "Education Sciences (Curriculum & Foundations)",
+        "علم النفس والإرشاد التربوي": "Psychology & Educational Counseling",
+        "الإدارة والاقتصاد والمحاسبة": "Management, Economics & Accounting",
+        "الطب البشري والعلوم السريرية": "Human Medicine & Clinical Sciences",
+        "التمريض والعلوم الصحية": "Nursing & Health Sciences",
+        "الصيدلة والعلوم المخبرية": "Pharmacy & Laboratory Sciences",
+        "العلوم (الرياضيات والفيزياء)": "Sciences (Mathematics & Physics)",
+        "العلوم (الكيمياء والأحياء والتكنولوجيا الحيوية)": "Sciences (Chemistry, Biology & Biotechnology)",
+        "العلوم (الحاسوب وتكنولوجيا المعلومات والهندسة)": "Sciences (Computer Science, IT & Engineering)",
+        "general": "Theoretical / Descriptive Analytical Study (General)",
+        "manuscript": "Classical Manuscript Verification (Tahqiq)",
+        "grammar": "Grammatical / Morphological Study",
+        "rhetoric": "Rhetorical / Critical Textual Analysis",
+        "fiqh": "Comparative Jurisprudence (Fiqh) Study",
+        "tafsir": "Quranic Exegesis / Hadith Authentication Study",
+        "english": "English Linguistics, Translation & Comparative Literature",
+        "social": "Empirical / Educational / Administrative / Media Study",
+        "history": "Historical / Geographical & Spatial Analysis",
+        "medical": "Medical / Clinical / Nursing & Biostatistics Study",
+        "science": "Experimental & Applied Natural Sciences",
+        "خطة بحث (ماجستير أو دكتوراه)": "Research Proposal (Master's / PhD)",
+        "فصل أو مبحث من رسالة علمية": "Thesis Chapter or Section",
+        "مقدمة وخاتمة ونتائج رسالة": "Introduction, Conclusion & Findings",
+        "رسالة علمية كاملة أو بحث محكّم": "Full Thesis / Peer-Reviewed Paper",
+        "نقدي صارم (يحاكي لجان المناقشة والسمنار لكشف أدق الثغرات)": "Strict Critical (Simulates Defense Committee)",
+        "أكاديمي قياسي (متوازن بين النقد والتوجيه)": "Standard Academic (Balanced)",
+        "توجيهي بنّاء (مناسب للمراحل الأولى)": "Constructive Guidance (Early Stage)",
+        "auto": "Smart Auto (Arabic for AR / Bilingual for EN)",
+        "ar": "Classical Arabic Only",
+        "en-uk": "British English (UK Academic)",
+        "en-us": "American English (US Academic)",
+        "bi-uk": "Bilingual (Arabic + British English UK)",
+        "bi-us": "Bilingual (Arabic + American English US)"
+      };
+
+      document.querySelectorAll('select option').forEach(function(o) {
+        if (optEn[o.value]) o.textContent = optEn[o.value];
+      });
+
+      // 4. Action Buttons & Inspector
+      document.querySelector('.btn-claude').textContent = "🚀 Open Claude (Attach 📎)";
+      document.querySelector('.btn-gemini').textContent = "✨ Copy for Gemini (Ctrl+V)";
+      document.querySelector('.btn-plag').textContent = "🔍 Plagiarism Check";
+      document.querySelector('.note-box').innerHTML = "💡 <strong>Tip:</strong> In <strong>Claude</strong>, prompt auto-fills—just attach your file (📎); in <strong>Gemini</strong>, paste (<strong>Ctrl+V</strong>) and attach your file.";
+      document.querySelector('.toggle-prompt-btn').textContent = "👁️ Show / Hide Generated Prompt";
+
+      var card2Title = document.querySelectorAll('.dashboard > div:nth-child(2) .section-title')[0];
+      if (card2Title) card2Title.textContent = "2. Preliminary File Inspector (Size + Duplication + Dialect)";
+      document.querySelector('#mainDropZone div').innerHTML = "📄 <strong>Drag & drop (.docx / .txt) file here or click to inspect</strong>";
+      document.getElementById('fileNameDisplay').textContent = "Detects internal repetition, punctuation, and UK/US dialect locally in your browser";
+
+      var statLbls = document.querySelectorAll('.stat-label');
+      var statEn = ["Words", "Pages", "Duplication", "Bad Commas", "Extra Spaces"];
+      statLbls.forEach(function(s, idx) { if (statEn[idx]) s.textContent = statEn[idx]; });
+
+      // 5. Readiness Checklist
+      var rTitle = document.getElementById('readinessTitleText');
+      if (rTitle) rTitle.textContent = "3. Self-Readiness Scale (Researcher)";
+      var chkEn = [
+        "Clarity of research problem, questions, and alignment with title.",
+        "Clear research gap and distinction from previous studies.",
+        "Inclusion of primary core sources and complete bibliography.",
+        "Proper formatting and referencing of Quranic verses and Hadiths.",
+        "Proper punctuation and freedom from internal text repetition.",
+        "Accuracy of English title translation on the cover page."
+      ];
+      document.querySelectorAll('#dynamicChecklist .check-item span').forEach(function(sp, idx) {
+        if (chkEn[idx]) sp.textContent = chkEn[idx];
+      });
+
+      // 6. Reviews & Footer
+      var revTitle = document.querySelector('.reviews-section .section-title span');
+      if (revTitle) revTitle.textContent = "💬 Researchers & Reviewers Feedback on MIZAN";
+      var revBtn = document.querySelector('.reviews-section .section-title button');
+      if (revBtn) revBtn.textContent = "➕ Add Review";
+
+      var rSel = document.getElementById('reportLang');
+      if (rSel && rSel.value === 'auto') {
+        rSel.value = 'en-uk';
+        if (typeof updatePrompt === 'function') updatePrompt();
       }
     }
   </script>
