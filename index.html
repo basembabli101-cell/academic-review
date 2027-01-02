@@ -358,23 +358,23 @@ body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
       </div>
 
       <!-- الجناح الثاني: شبكة الأزرار والعدادات المنظمة -->
+      <!-- الجناح الثاني: الصف العلوي للعدادات والتحكم، والصف السفلي للأزرار التعريفية -->
       <div class="header-left">
-        <div class="tools-grid">
-          <button type="button" class="mini-btn" onclick="document.body.classList.toggle('dark'); this.textContent = document.body.classList.contains('dark') ? '☀️ نهاري' : '🌙 ليلي';" title="تبديل الوضع الليلي">🌙 ليلي</button>
-        <div class="counters-row">
+        <div class="counters-row" style="grid-template-columns: 1fr 1fr 0.75fr 0.75fr;">
           <div class="counter-pill"><span class="c-lbl">طلب تحكيم</span><span class="c-num" id="reviewCounter">0</span></div>
-          <div class="counter-pill"><span class="c-lbl">زيارة</span><span class="c-num" id="visitCounter">1</span></div> 
+          <div class="counter-pill"><span class="c-lbl">زيارة</span><span class="c-num" id="visitCounter">1</span></div>
+          <button type="button" class="mini-btn" style="text-align:center; padding:0.25rem;" onclick="document.body.classList.toggle('dark'); this.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';" title="تبديل الوضع الليلي">🌙</button>
+          <button type="button" class="mini-btn lang-switch-btn" id="uiLangToggleBtn" onclick="toggleMizanUILang()">🌐 EN</button>
+        </div>
+        <div class="tools-grid">
           <button type="button" class="mini-btn" onclick="openSadeedDirect()">✍️ تدقيق سَدِيد</button>
           <button type="button" class="mini-btn" onclick="document.getElementById('abstractModal').style.display='flex'">📝 مولّد المستخلص</button>
           <button type="button" class="mini-btn" onclick="document.getElementById('guideModal').style.display='flex'">📖 دليل الباحث</button>
           <button type="button" class="mini-btn" onclick="document.getElementById('citeModal').style.display='flex'">📚 مُولّد التوثيق</button>
           <button type="button" class="mini-btn" onclick="document.getElementById('wordModal').style.display='flex'">📄 تصدير Word</button>
         </div>
-
-          <button type="button" class="mini-btn lang-switch-btn" id="uiLangToggleBtn" onclick="toggleMizanUILang()">🌐 EN</button>
-        </div>
       </div>
-    </div>
+
   </header>
 
   <section style="max-width:1260px; margin:0.85rem auto 0; padding:0 1rem;">
