@@ -1737,6 +1737,39 @@ return {
       if (revTitle) revTitle.textContent = "💬 Researchers & Reviewers Feedback on MIZAN";
       var revBtn = document.querySelector('.reviews-section .section-title button');
       if (revBtn) revBtn.textContent = "➕ Add Review";
+      // 7. Translate Optgroups in Specialty
+      var grpEn = {
+        "اللغة العربية واللغات": "Arabic Language & Foreign Languages",
+        "الدراسات الإسلامية": "Islamic Studies",
+        "العلوم الإنسانية والاجتماعية": "Humanities & Social Sciences",
+        "العلوم التربوية والإدارية": "Educational & Administrative Sciences",
+        "الطب والعلوم الصحية": "Medicine & Health Sciences",
+        "العلوم الطبيعية والتطبيقية": "Natural & Applied Sciences"
+      };
+      document.querySelectorAll('optgroup').forEach(function(g) {
+        if (grpEn[g.label]) g.label = grpEn[g.label];
+      });
+
+      // 8. Translate Hover Tooltips (data-tip)
+      var tipsEn = [
+        { sel: '[onclick*="openSadeedDirect"]', txt: "Opens Sadeed platform for proofreading & Quranic formatting" },
+        { sel: '[onclick*="abstractModal"]', txt: "Generates bilingual (Arabic/English) academic abstracts & keywords" },
+        { sel: '[onclick*="guideModal"]', txt: "Displays quick academic citation & formatting rules" },
+        { sel: '[onclick*="citeModal"]', txt: "Generates instant citations (Arabic, APA, Chicago, Harvard, MLA, Vancouver)" },
+        { sel: '[onclick*="wordModal"]', txt: "Converts copied review report into a formatted Word document" },
+        { sel: '[onclick*="copyPrompt"]', txt: "Copies the generated prompt to clipboard" },
+        { sel: '#role-researcher', txt: "Tailors review to help researchers fix gaps & prepare for defense" },
+        { sel: '#role-examiner', txt: "Formats report as an official defense committee evaluation" },
+        { sel: '#role-supervisor', txt: "Focuses on thesis maturity & required revisions before defense" },
+        { sel: '#role-authority', txt: "Compares pre- and post-defense versions & tracks revisions" },
+        { sel: '.btn-claude', txt: "Opens Claude with prompt pre-filled; just attach your file (📎)" },
+        { sel: '.btn-gemini', txt: "Copies prompt & opens Gemini; paste (Ctrl+V) and attach file" },
+        { sel: '.btn-plag', txt: "Checks for unquoted citations, style shifts & internal duplication" }
+      ];
+      tipsEn.forEach(function(item) {
+        var el = document.querySelector(item.sel);
+        if (el) el.setAttribute('data-tip', item.txt);
+      });
 
       var rSel = document.getElementById('reportLang');
       if (rSel && rSel.value === 'auto') {
